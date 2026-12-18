@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>辰光 Agent — 数据统计</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ============ 导航轨 ============ -->
+  <aside class="rail">
+    <a class="rail__brand" href="02-dashboard.html">
+      <svg class="rail__mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="25" height="25" rx="7" stroke="#2a6a94"/>
+        <path d="M5.5 17h15" stroke="#bcd9f6" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M8 17a5 5 0 0 1 10 0" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M13 5.5v2.2M6.6 8.2l1.6 1.6M19.4 8.2l-1.6 1.6" stroke="#bcd9f6" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span class="rail__name">辰光<em> AGENT</em></span>
+    </a>
+
+    <nav class="rail__scroll">
+      <a class="nav__item" href="02-dashboard.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        <span>工作台</span>
+      </a>
+
+      <p class="nav__label">构建</p>
+
+      <a class="nav__item" href="03-agents.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M9 13v2M15 13v2"/></svg>
+        <span>Agent 管理</span>
+        <span class="nav__count">10</span>
+      </a>
+
+      <a class="nav__item" href="06-models.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+        <span>模型管理</span>
+      </a>
+
+      <a class="nav__item" href="08-prompts.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6"/><path d="M9 13h6M9 17h4"/></svg>
+        <span>Prompt 管理</span>
+      </a>
+
+      <a class="nav__item" href="10-knowledge.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+        <span>知识库</span>
+      </a>
+
+      <a class="nav__item" href="12-tools.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg>
+        <span>工具管理</span>
+      </a>
+
+      <p class="nav__label">观测</p>
+
+      <a class="nav__item" href="13-conversations.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
+        <span>对话日志</span>
+      </a>
+
+      <a class="nav__item nav__item--active" href="14-analytics.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
+        <span>数据统计</span>
+      </a>
+
+      <p class="nav__label">治理</p>
+
+      <div class="nav__group">
+        <button class="nav__group-head" type="button" data-nav-group aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3M19 12h3M12 2v3M12 19v3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>系统管理</span>
+          <svg class="nav__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <div class="nav__sub">
+          <a class="nav__item" href="15-users.html"><span>用户管理</span></a>
+          <a class="nav__item" href="16-roles.html"><span>角色管理</span></a>
+          <a class="nav__item" href="17-permissions.html"><span>权限管理</span></a>
+          <a class="nav__item" href="18-api-keys.html"><span>API 密钥</span></a>
+          <a class="nav__item" href="19-audit.html"><span>审计日志</span></a>
+          <a class="nav__item" href="20-alerts.html"><span>告警规则</span></a>
+          <a class="nav__item" href="21-settings.html"><span>系统配置</span></a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="rail__foot">
+      <button class="rail__user" type="button" data-dropdown="#user-menu">
+        <span class="avatar">周</span>
+        <span class="rail__user-meta">
+          <span class="rail__user-name">周庭安</span>
+          <span class="rail__user-role">超级管理员</span>
+        </span>
+      </button>
+      <div class="pop hidden user-pop-rail" id="user-menu">
+        <a class="pop__item" href="22-profile.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          个人中心
+        </a>
+        <a class="pop__item" href="23-personal-settings.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M2 12h3M19 12h3M12 2v3M12 19v3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/></svg>
+          个人设置
+        </a>
+        <div class="pop__sep"></div>
+        <a class="pop__item pop__item--danger" href="01-login.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+          退出登录
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ 主区 ============ -->
+  <div class="main">
+
+    <header class="topbar">
+      <nav class="crumbs" aria-label="面包屑">
+        <a href="02-dashboard.html">首页</a>
+        <span class="crumbs__sep">/</span>
+        <span class="crumbs__current">数据统计</span>
+      </nav>
+
+      <div class="topbar__right">
+        <label class="topbar__search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" placeholder="搜索 Agent、知识库、工具…" aria-label="全局搜索">
+          <kbd>/</kbd>
+        </label>
+        <button class="icon-btn" type="button" aria-label="通知">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+        </button>
+        <button class="icon-btn" type="button" aria-label="帮助">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4v.3M12 17h.01"/></svg>
+        </button>
+        <span class="avatar avatar--navy">周</span>
+      </div>
+    </header>
+
+    <main class="canvas">
+
+      <!-- 标签页容器：页头标签 + 三个面板 -->
+      <div data-tabs>
+
+        <div class="page-head enter">
+          <div class="page-head__text">
+            <h1 class="t-display">数据统计</h1>
+            <p class="page-head__sub">按 Agent、模型与供应商汇总调用量、Token 消耗与费用；效果评估则追踪 Prompt 在评测集上的通过率与得分变化。</p>
+          </div>
+          <div class="page-head__actions">
+            <div class="tabs tabs--plain" role="tablist" aria-label="统计维度">
+              <button class="tab tab--active" type="button" role="tab" data-tab="usage" aria-selected="true">用量</button>
+              <button class="tab" type="button" role="tab" data-tab="costs" aria-selected="false">费用</button>
+              <button class="tab" type="button" role="tab" data-tab="evaluation" aria-selected="false">效果评估</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== 用量 ==================== -->
+        <div data-panel="usage">
+          <section class="kpi enter mb-5" aria-label="用量指标">
+            <div class="kpi__item">
+              <p class="kpi__label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>
+                今日调用量
+              </p>
+              <p class="kpi__value num">10.6<small>万次</small></p>
+              <p class="kpi__foot"><span class="delta delta--up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>+12.6%</span> 较昨日</p>
+              <span class="spark" data-spark="calls" data-spark-color="var(--brand)"></span>
+            </div>
+            <div class="kpi__item">
+              <p class="kpi__label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/></svg>
+                今日 Token 消耗
+              </p>
+              <p class="kpi__value num">7.1<small>百万</small></p>
+              <p class="kpi__foot"><span class="delta delta--down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>+6.4%</span> 较昨日</p>
+              <span class="spark" data-spark="tokens" data-spark-color="#c9761a"></span>
+            </div>
+            <div class="kpi__item">
+              <p class="kpi__label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                平均响应延迟
+              </p>
+              <p class="kpi__value num">1,080<small>ms</small></p>
+              <p class="kpi__foot"><span class="delta delta--up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>-8.2%</span> 较昨日</p>
+              <span class="spark" data-spark="latency" data-spark-color="#0f8fa3"></span>
+            </div>
+            <div class="kpi__item">
+              <p class="kpi__label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M9 13v2M15 13v2"/></svg>
+                活跃 Agent
+              </p>
+              <p class="kpi__value num">5<small>个</small></p>
+              <p class="kpi__foot"><span class="delta delta--up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>+3</span> 较上周</p>
+              <span class="spark" data-spark="agents" data-spark-color="var(--mint)"></span>
+            </div>
+          </section>
+
+          <section class="panel enter mb-5">
+            <div class="panel__head">
+              <div>
+                <h2 class="panel__title">按 Agent 用量</h2>
+                <p class="panel__sub">今日 · 按调用次数排序</p>
+              </div>
+              <div class="panel__actions">
+                <button class="btn btn--outline btn--sm" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+                  导出
+                </button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="table table--zebra">
+                <thead>
+                  <tr>
+                    <th class="col-name-36">Agent</th>
+                    <th class="ta-r">调用次数</th>
+                    <th class="ta-r">Token</th>
+                    <th class="ta-r">成功率</th>
+                    <th class="ta-r">平均延迟</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div class="cell-lead">
+                        <span class="kind-icon kind-icon--navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M9 13v2M15 13v2"/></svg></span>
+                        <span>
+                          <a class="cell-lead__name" href="04-agent-detail.html">工单分类器</a>
+                          <span class="cell-lead__sub mono">v3.1 · qwen-max</span>
+                        </span>
+                      </div>
+                    </td>
+                    <td class="num ta-r">42,680</td>
+                    <td class="num ta-r">0.86 百万</td>
+                    <td class="num ta-r">99.8%</td>
+                    <td class="num mono ta-r">340 ms</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="cell-lead">
+                        <span class="kind-icon kind-icon--navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M9 13v2M15 13v2"/></svg></span>
+                        <span>
+                          <a class="cell-lead__name" href="04-agent-detail.html">智能客服助手</a>
+                          <span class="cell-lead__sub mono">v2.4 · gpt-4o</span>
+                        </span>
+                      </div>
+                    </td>
+                    <td class="num ta-r">18,420</td>
+                    <td class="num ta-r">1.62 百万</td>
+                    <td class="num ta-r">99.4%</td>
+                    <td class="num mono ta-r">1,240 ms</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="cell-lead">
+                        <span class="kind-icon kind-icon--navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M9 13v2M15 13v2"/></svg></span>
+                        <span>
+                          <a class="cell-lead__name" href="04-agent-detail.html">知识问答门户</a>
+                          <span class="cell-lead__sub mono">v1.3 · claude-sonnet-4</span>
+                        </span>
+                      </div>
+                    </td>
+                    <td class="num ta-r">15,690</td>
+                    <td class="num ta-r">1.28 百万</td>
+                    <td class="num ta-r">99.1%</td>
+                    <td class="num mono ta-r">890 ms</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="cell-lead">
+                        <span class="kind-icon kind-icon--navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M9 13v2M15 13v2"/></svg></span>
+                        <span>
+                          <a class="cell-lead__name" href="04-agent-detail.html">合同审查专员</a>
+                          <span class="cell-lead__sub mono">v1.8 · claude-opus-4</span>
+                        </span>
+                      </div>
+                    </td>
+                    <td class="num ta-r">9,210</td>
+                    <td class="num ta-r">2.14 百万</td>
+                    <td class="num ta-r">98.6%</td>
+                    <td class="num mono ta-r">2,180 ms</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="cell-lead">
+                        <span class="kind-icon kind-icon--navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M9 13v2M15 13v2"/></svg></span>
+                        <span>
+                          <a class="cell-lead__name" href="04-agent-detail.html">招聘筛选助手</a>
+                          <span class="cell-lead__sub mono">v2.2 · gpt-4o-mini</span>
+                        </span>
+                      </div>
+                    </td>
+                    <td class="num ta-r">7,740</td>
+                    <td class="num ta-r">0.16 百万</td>
+                    <td class="num ta-r">98.8%</td>
+                    <td class="num mono ta-r">210 ms</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="cell-lead">
+                        <span class="kind-icon kind-icon--navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M9 13v2M15 13v2"/></svg></span>
+                        <span>
+                          <a class="cell-lead__name" href="04-agent-detail.html">运维巡检机器人</a>
+                          <span class="cell-lead__sub mono">v1.5 · deepseek-chat</span>
+                        </span>
+                      </div>
+                    </td>
+                    <td class="num ta-r">6,380</td>
+                    <td class="num ta-r">0.52 百万</td>
+                    <td class="num ta-r">99.2%</td>
+                    <td class="num mono ta-r">760 ms</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="cell-lead">
+                        <span class="kind-icon kind-icon--navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M9 13v2M15 13v2"/></svg></span>
+                        <span>
+                          <a class="cell-lead__name" href="04-agent-detail.html">代码评审助手</a>
+                          <span class="cell-lead__sub mono">v2.0 · deepseek-chat</span>
+                        </span>
+                      </div>
+                    </td>
+                    <td class="num ta-r">3,120</td>
+                    <td class="num ta-r">0.18 百万</td>
+                    <td class="num ta-r">97.9%</td>
+                    <td class="num mono ta-r">1,640 ms</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="cell-lead">
+                        <span class="kind-icon kind-icon--navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M9 13v2M15 13v2"/></svg></span>
+                        <span>
+                          <a class="cell-lead__name" href="04-agent-detail.html">营销文案工坊</a>
+                          <span class="cell-lead__sub mono">v1.1 · qwen-max</span>
+                        </span>
+                      </div>
+                    </td>
+                    <td class="num ta-r">2,410</td>
+                    <td class="num ta-r">0.34 百万</td>
+                    <td class="num ta-r">93.8%</td>
+                    <td class="num mono ta-r">3,320 ms</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="cell-lead">
+                        <span class="kind-icon kind-icon--navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M9 13v2M15 13v2"/></svg></span>
+                        <span>
+                          <a class="cell-lead__name" href="04-agent-detail.html">投研摘要生成</a>
+                          <span class="cell-lead__sub mono">v0.9 · gpt-4o-mini</span>
+                        </span>
+                      </div>
+                    </td>
+                    <td class="num ta-r">—</td>
+                    <td class="num ta-r">—</td>
+                    <td class="num ta-r">—</td>
+                    <td class="num mono ta-r">—</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="cell-lead">
+                        <span class="kind-icon kind-icon--navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M9 13v2M15 13v2"/></svg></span>
+                        <span>
+                          <a class="cell-lead__name" href="04-agent-detail.html">数据洞察 Copilot</a>
+                          <span class="cell-lead__sub mono">v1.0 · gpt-4o</span>
+                        </span>
+                      </div>
+                    </td>
+                    <td class="num ta-r">—</td>
+                    <td class="num ta-r">—</td>
+                    <td class="num ta-r">—</td>
+                    <td class="num mono ta-r">—</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="pager">
+              <span class="pager__info">共 <b class="mono">10</b> 个 Agent · 按调用次数排序</span>
+              <nav class="pager__nav" aria-label="分页">
+                <button class="pager__btn" type="button" aria-disabled="true" aria-label="上一页">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <button class="pager__btn pager__btn--active" type="button">1</button>
+                <button class="pager__btn" type="button" aria-disabled="true" aria-label="下一页">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+              </nav>
+            </div>
+          </section>
+
+          <section class="panel enter">
+            <div class="panel__head">
+              <div>
+                <h2 class="panel__title">按模型用量</h2>
+                <p class="panel__sub">今日调用 · 费用为本月累计</p>
+              </div>
+              <div class="panel__actions">
+                <button class="btn btn--outline btn--sm" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M6 12h12M10 18h4"/></svg>
+                  筛选
+                </button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="table table--zebra">
+                <thead>
+                  <tr>
+                    <th class="col-name-36">模型</th>
+                    <th>供应商</th>
+                    <th class="ta-r">调用次数</th>
+                    <th class="ta-r">Token</th>
+                    <th class="ta-r">费用</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div class="cell-lead">
+                        <span class="kind-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span>
+                        <span>
+                          <a class="cell-lead__name" href="06-models.html">qwen-max</a>
+                          <span class="cell-lead__sub mono">md_05 · 32K</span>
+                        </span>
+                      </div>
+                    </td>
+                    <td>阿里云百炼</td>
+                    <td class="num ta-r">45,090</td>
+                    <td class="num ta-r">1.20 百万</td>
+                    <td class="num ta-r">¥ 412.60</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="cell-lead">
+                        <span class="kind-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span>
+                        <span>
+                          <a class="cell-lead__name" href="06-models.html">gpt-4o</a>
+                          <span class="cell-lead__sub mono">md_01 · 128K</span>
+                        </span>
+                      </div>
+                    </td>
+                    <td>OpenAI</td>
+                    <td class="num ta-r">18,420</td>
+                    <td class="num ta-r">1.62 百万</td>
+                    <td class="num ta-r">¥ 4,214.00</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="cell-lead">
+                        <span class="kind-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span>
+                        <span>
+                          <a class="cell-lead__name" href="06-models.html">claude-sonnet-4</a>
+                          <span class="cell-lead__sub mono">md_04 · 200K</span>
+                        </span>
+                      </div>
+                    </td>
+                    <td>Anthropic</td>
+                    <td class="num ta-r">15,690</td>
+                    <td class="num ta-r">1.28 百万</td>
+                    <td class="num ta-r">¥ 2,186.50</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="cell-lead">
+                        <span class="kind-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span>
+                        <span>
+                          <a class="cell-lead__name" href="06-models.html">deepseek-chat</a>
+                          <span class="cell-lead__sub mono">md_06 · 64K</span>
+                        </span>
+                      </div>
+                    </td>
+                    <td>DeepSeek</td>
+                    <td class="num ta-r">9,500</td>
+                    <td class="num ta-r">0.70 百万</td>
+                    <td class="num ta-r">¥ 96.40</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="cell-lead">
+                        <span class="kind-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span>
+                        <span>
+                          <a class="cell-lead__name" href="06-models.html">claude-opus-4</a>
+                          <span class="cell-lead__sub mono">md_03 · 200K</span>
+                        </span>
+                      </div>
+                    </td>
+                    <td>Anthropic</td>
+                    <td class="num ta-r">9,210</td>
+                    <td class="num ta-r">2.14 百万</td>
+                    <td class="num ta-r">¥ 3,420.00</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="cell-lead">
+                        <span class="kind-icon kind-icon--slate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span>
+                        <span>
+                          <a class="cell-lead__name" href="06-models.html">gpt-4o-mini</a>
+                          <span class="cell-lead__sub mono">md_02 · 128K</span>
+                        </span>
+                      </div>
+                    </td>
+                    <td>OpenAI</td>
+                    <td class="num ta-r">7,740</td>
+                    <td class="num ta-r">0.16 百万</td>
+                    <td class="num ta-r">¥ 142.80</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="pager">
+              <span class="pager__info">共 <b class="mono">9</b> 个模型 · 仅展示有调用的模型</span>
+              <nav class="pager__nav" aria-label="分页">
+                <button class="pager__btn" type="button" aria-disabled="true" aria-label="上一页">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <button class="pager__btn pager__btn--active" type="button">1</button>
+                <button class="pager__btn" type="button" aria-disabled="true" aria-label="下一页">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+              </nav>
+            </div>
+          </section>
+        </div>
+
+        <!-- ==================== 费用 ==================== -->
+        <div class="hidden" data-panel="costs">
+          <section class="kpi enter mb-5" aria-label="费用指标">
+            <div class="kpi__item">
+              <p class="kpi__label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                本月总费用
+              </p>
+              <p class="kpi__value num">¥ 10,472<small>元</small></p>
+              <p class="kpi__foot"><span class="delta delta--down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>+9.2%</span> 环比上月</p>
+            </div>
+            <div class="kpi__item">
+              <p class="kpi__label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg>
+                环比增幅
+              </p>
+              <p class="kpi__value num">+9.2<small>%</small></p>
+              <p class="kpi__foot"><span class="delta delta--down">+884</span> 元 · 较 11 月</p>
+            </div>
+            <div class="kpi__item">
+              <p class="kpi__label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                单次平均成本
+              </p>
+              <p class="kpi__value num">¥ 0.081<small>元 / 次</small></p>
+              <p class="kpi__foot"><span class="delta delta--up">-4.1%</span> 较上周</p>
+            </div>
+            <div class="kpi__item">
+              <p class="kpi__label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                预算占用
+              </p>
+              <p class="kpi__value num">67<small>%</small></p>
+              <p class="kpi__foot"><span class="delta delta--flat">¥ 10,472 / ¥ 15,600</span></p>
+              <div class="meter mt-3"><div class="meter__fill"></div></div>
+            </div>
+          </section>
+
+          <div class="grid grid--2 enter mb-5">
+
+            <!-- 左：按模型费用 -->
+            <section class="panel">
+              <div class="panel__head">
+                <div>
+                  <h2 class="panel__title">按模型费用</h2>
+                  <p class="panel__sub">本月 · 单位：元</p>
+                </div>
+                <div class="panel__actions">
+                  <span class="badge badge--plain">Top 6</span>
+                </div>
+              </div>
+              <div class="panel__body">
+                <div class="bar-list" data-bar-list>
+                  <div class="bar-row">
+                    <span class="bar-row__name mono">gpt-4o</span>
+                    <div class="bar-row__track"><div class="bar-row__fill" data-value="4214"></div></div>
+                    <span class="bar-row__val">¥ 4,214</span>
+                  </div>
+                  <div class="bar-row">
+                    <span class="bar-row__name mono">claude-opus-4</span>
+                    <div class="bar-row__track"><div class="bar-row__fill" data-value="3420"></div></div>
+                    <span class="bar-row__val">¥ 3,420</span>
+                  </div>
+                  <div class="bar-row">
+                    <span class="bar-row__name mono">claude-sonnet-4</span>
+                    <div class="bar-row__track"><div class="bar-row__fill" data-value="2186"></div></div>
+                    <span class="bar-row__val">¥ 2,186</span>
+                  </div>
+                  <div class="bar-row">
+                    <span class="bar-row__name mono">qwen-max</span>
+                    <div class="bar-row__track"><div class="bar-row__fill" data-value="412"></div></div>
+                    <span class="bar-row__val">¥ 412</span>
+                  </div>
+                  <div class="bar-row">
+                    <span class="bar-row__name mono">gpt-4o-mini</span>
+                    <div class="bar-row__track"><div class="bar-row__fill" data-value="142"></div></div>
+                    <span class="bar-row__val">¥ 142</span>
+                  </div>
+                  <div class="bar-row">
+                    <span class="bar-row__name mono">deepseek-chat</span>
+                    <div class="bar-row__track"><div class="bar-row__fill" data-value="96"></div></div>
+                    <span class="bar-row__val">¥ 96</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 右：供应商占比 -->
+            <section class="panel">
+              <div class="panel__head">
+                <div>
+                  <h2 class="panel__title">供应商占比</h2>
+                  <p class="panel__sub">本月费用按供应商拆分</p>
+                </div>
+              </div>
+              <div class="panel__body">
+                <div class="row row--gap-5 panel__body--center">
+                  <div class="spark-box">
+                    <svg class="donut" width="168" height="168" viewBox="0 0 168 168" role="img" aria-label="供应商费用占比环形图">
+                      <circle class="donut__track" cx="84" cy="84" r="62" fill="none" stroke-width="14"/>
+                      <circle cx="84" cy="84" r="62" fill="none" stroke="var(--brand)" stroke-width="14" stroke-dasharray="163.61 225.95" stroke-dashoffset="0" transform="rotate(-90 84 84)"/>
+                      <circle cx="84" cy="84" r="62" fill="none" stroke="var(--aqua)" stroke-width="14" stroke-dasharray="124.66 264.90" stroke-dashoffset="-163.61" transform="rotate(-90 84 84)"/>
+                      <circle cx="84" cy="84" r="62" fill="none" stroke="var(--brand-200)" stroke-width="14" stroke-dasharray="54.54 335.02" stroke-dashoffset="-288.27" transform="rotate(-90 84 84)"/>
+                      <circle cx="84" cy="84" r="62" fill="none" stroke="var(--mint)" stroke-width="14" stroke-dasharray="27.27 362.29" stroke-dashoffset="-342.81" transform="rotate(-90 84 84)"/>
+                      <circle cx="84" cy="84" r="62" fill="none" stroke="var(--slate)" stroke-width="14" stroke-dasharray="19.48 370.08" stroke-dashoffset="-370.08" transform="rotate(-90 84 84)"/>
+                      <text x="84" y="82" text-anchor="middle" font-size="21" font-weight="620" fill="#0d2135" font-family="Cascadia Mono, monospace">¥10,472</text>
+                      <text x="84" y="100" text-anchor="middle" font-size="11" fill="#6b8399">本月费用</text>
+                    </svg>
+                  </div>
+                  <div class="stack stack--gap-2 grow">
+                    <div class="legend__item"><span class="legend__swatch legend__swatch--brand"></span>OpenAI<b class="mono grow legend-val">42%</b></div>
+                    <div class="legend__item"><span class="legend__swatch legend__swatch--aqua"></span>Anthropic<b class="mono grow legend-val">32%</b></div>
+                    <div class="legend__item"><span class="legend__swatch legend__swatch--brand-200"></span>阿里云百炼<b class="mono grow legend-val">14%</b></div>
+                    <div class="legend__item"><span class="legend__swatch legend__swatch--mint"></span>DeepSeek<b class="mono grow legend-val">7%</b></div>
+                    <div class="legend__item"><span class="legend__swatch legend__swatch--slate"></span>其他<b class="mono grow legend-val">5%</b></div>
+                  </div>
+                </div>
+                <p class="t-xs t-muted mt-4 note-line">占比按本月出账金额计算，向量模型与本地推理集群费用计入「其他」。</p>
+              </div>
+            </section>
+
+          </div>
+
+          <section class="panel enter">
+            <div class="panel__head">
+              <div>
+                <h2 class="panel__title">费用明细</h2>
+                <p class="panel__sub">本月 · 按日汇总</p>
+              </div>
+              <div class="panel__actions">
+                <button class="btn btn--outline btn--sm" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+                  导出账单
+                </button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="table table--zebra">
+                <thead>
+                  <tr>
+                    <th>日期</th>
+                    <th class="ta-r">调用次数</th>
+                    <th class="ta-r">Token 消耗</th>
+                    <th class="ta-r">模型调用</th>
+                    <th class="ta-r">向量检索</th>
+                    <th class="ta-r">合计</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="mono">2026-12-18</td>
+                    <td class="num ta-r">10.6 万</td>
+                    <td class="num ta-r">7.1 百万</td>
+                    <td class="num ta-r">¥ 452</td>
+                    <td class="num ta-r">¥ 96</td>
+                    <td class="num ta-r">¥ 548</td>
+                  </tr>
+                  <tr>
+                    <td class="mono">2026-12-17</td>
+                    <td class="num ta-r">9.4 万</td>
+                    <td class="num ta-r">6.6 百万</td>
+                    <td class="num ta-r">¥ 421</td>
+                    <td class="num ta-r">¥ 88</td>
+                    <td class="num ta-r">¥ 509</td>
+                  </tr>
+                  <tr>
+                    <td class="mono">2026-12-16</td>
+                    <td class="num ta-r">8.1 万</td>
+                    <td class="num ta-r">5.4 百万</td>
+                    <td class="num ta-r">¥ 388</td>
+                    <td class="num ta-r">¥ 80</td>
+                    <td class="num ta-r">¥ 468</td>
+                  </tr>
+                  <tr>
+                    <td class="mono">2026-12-15</td>
+                    <td class="num ta-r">9.3 万</td>
+                    <td class="num ta-r">6.2 百万</td>
+                    <td class="num ta-r">¥ 396</td>
+                    <td class="num ta-r">¥ 84</td>
+                    <td class="num ta-r">¥ 480</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="pager">
+              <span class="pager__info">共 <b class="mono">18</b> 条 · 每页 20 条</span>
+              <nav class="pager__nav" aria-label="分页">
+                <button class="pager__btn" type="button" aria-disabled="true" aria-label="上一页">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <button class="pager__btn pager__btn--active" type="button">1</button>
+                <button class="pager__btn" type="button" aria-disabled="true" aria-label="下一页">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+              </nav>
+            </div>
+          </section>
+        </div>
+
+        <!-- ==================== 效果评估 ==================== -->
+        <div class="hidden" data-panel="evaluation">
+          <section class="kpi enter mb-5" aria-label="评估指标">
+            <div class="kpi__item">
+              <p class="kpi__label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                评估任务数
+              </p>
+              <p class="kpi__value num">5<small>个</small></p>
+              <p class="kpi__foot"><span class="delta delta--flat">本周新增 2 个</span></p>
+            </div>
+            <div class="kpi__item">
+              <p class="kpi__label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
+                平均通过率
+              </p>
+              <p class="kpi__value num">91.4<small>%</small></p>
+              <p class="kpi__foot"><span class="delta delta--up">+2.1%</span> 较上周</p>
+            </div>
+            <div class="kpi__item">
+              <p class="kpi__label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2L5.8 21 7 14.2 2 9.3l6.9-1L12 2Z"/></svg>
+                平均得分
+              </p>
+              <p class="kpi__value num">88.0<small>分</small></p>
+              <p class="kpi__foot"><span class="delta delta--up">+1.6</span> 分 · 较上轮</p>
+            </div>
+            <div class="kpi__item">
+              <p class="kpi__label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                最近运行
+              </p>
+              <p class="kpi__value num">10:24<small>今天</small></p>
+              <p class="kpi__foot"><span class="delta delta--flat">5 / 5 全部完成</span></p>
+            </div>
+          </section>
+
+          <section class="panel enter">
+            <div class="panel__head">
+              <div>
+                <h2 class="panel__title">评估任务</h2>
+                <p class="panel__sub">按最近一次运行结果展示</p>
+              </div>
+              <div class="panel__actions">
+                <button class="btn btn--outline btn--sm" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M6 12h12M10 18h4"/></svg>
+                  筛选
+                </button>
+                <button class="btn btn--primary btn--sm" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                  新建评估
+                </button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="table table--zebra">
+                <thead>
+                  <tr>
+                    <th class="col-name-36">任务名</th>
+                    <th>数据集</th>
+                    <th>指标</th>
+                    <th class="ta-r">得分</th>
+                    <th>状态</th>
+                    <th>运行时间</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div class="cell-lead">
+                        <span class="kind-icon kind-icon--mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6"/><path d="M9 13h6M9 17h4"/></svg></span>
+                        <span>
+                          <span class="cell-lead__name">客服意图识别</span>
+                          <span class="cell-lead__sub mono">prompt pt_101 · v4</span>
+                        </span>
+                      </div>
+                    </td>
+                    <td>意图分类集 · 420 例</td>
+                    <td>准确率 / F1</td>
+                    <td class="num ta-r">94.2</td>
+                    <td><span class="badge badge--run"><span class="badge__dot"></span>已完成</span></td>
+                    <td class="mono">今天 10:24</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="cell-lead">
+                        <span class="kind-icon kind-icon--mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6"/><path d="M9 13h6M9 17h4"/></svg></span>
+                        <span>
+                          <span class="cell-lead__name">合同风险条款抽取</span>
+                          <span class="cell-lead__sub mono">prompt pt_102 · v7</span>
+                        </span>
+                      </div>
+                    </td>
+                    <td>合同标注集 · 260 例</td>
+                    <td>召回率 / 字段一致</td>
+                    <td class="num ta-r">89.7</td>
+                    <td><span class="badge badge--run"><span class="badge__dot"></span>已完成</span></td>
+                    <td class="mono">今天 09:48</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="cell-lead">
+                        <span class="kind-icon kind-icon--mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6"/><path d="M9 13h6M9 17h4"/></svg></span>
+                        <span>
+                          <span class="cell-lead__name">工单摘要</span>
+                          <span class="cell-lead__sub mono">prompt pt_103 · v2</span>
+                        </span>
+                      </div>
+                    </td>
+                    <td>工单摘要集 · 380 例</td>
+                    <td>ROUGE-L</td>
+                    <td class="num ta-r">86.1</td>
+                    <td><span class="badge badge--run"><span class="badge__dot"></span>已完成</span></td>
+                    <td class="mono">今天 08:30</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="cell-lead">
+                        <span class="kind-icon kind-icon--mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6"/><path d="M9 13h6M9 17h4"/></svg></span>
+                        <span>
+                          <span class="cell-lead__name">投研观点提炼</span>
+                          <span class="cell-lead__sub mono">prompt pt_104 · v1</span>
+                        </span>
+                      </div>
+                    </td>
+                    <td>投研报告集 · 150 例</td>
+                    <td>人工评分</td>
+                    <td class="num ta-r">78.4</td>
+                    <td><span class="badge badge--warn"><span class="badge__dot"></span>需复核</span></td>
+                    <td class="mono">昨天 17:20</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="cell-lead">
+                        <span class="kind-icon kind-icon--mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6"/><path d="M9 13h6M9 17h4"/></svg></span>
+                        <span>
+                          <span class="cell-lead__name">代码缺陷说明生成</span>
+                          <span class="cell-lead__sub mono">prompt pt_105 · v3</span>
+                        </span>
+                      </div>
+                    </td>
+                    <td>缺陷样本集 · 210 例</td>
+                    <td>BLEU / 人工评分</td>
+                    <td class="num ta-r">91.5</td>
+                    <td><span class="badge badge--run"><span class="badge__dot"></span>已完成</span></td>
+                    <td class="mono">昨天 16:02</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="pager">
+              <span class="pager__info">共 <b class="mono">5</b> 条 · 每页 20 条</span>
+              <nav class="pager__nav" aria-label="分页">
+                <button class="pager__btn" type="button" aria-disabled="true" aria-label="上一页">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <button class="pager__btn pager__btn--active" type="button">1</button>
+                <button class="pager__btn" type="button" aria-disabled="true" aria-label="下一页">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+              </nav>
+            </div>
+          </section>
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script src="js/mock-data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1311 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>辰光 Agent — 权限管理</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ============ 导航轨 ============ -->
+  <aside class="rail">
+    <a class="rail__brand" href="02-dashboard.html">
+      <svg class="rail__mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="25" height="25" rx="7" stroke="#2a6a94"/>
+        <path d="M5.5 17h15" stroke="#bcd9f6" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M8 17a5 5 0 0 1 10 0" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M13 5.5v2.2M6.6 8.2l1.6 1.6M19.4 8.2l-1.6 1.6" stroke="#bcd9f6" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span class="rail__name">辰光<em> AGENT</em></span>
+    </a>
+
+    <nav class="rail__scroll">
+      <a class="nav__item" href="02-dashboard.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        <span>工作台</span>
+      </a>
+
+      <p class="nav__label">构建</p>
+
+      <a class="nav__item" href="03-agents.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M9 13v2M15 13v2"/></svg>
+        <span>Agent 管理</span>
+        <span class="nav__count">10</span>
+      </a>
+
+      <a class="nav__item" href="06-models.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+        <span>模型管理</span>
+      </a>
+
+      <a class="nav__item" href="08-prompts.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6"/><path d="M9 13h6M9 17h4"/></svg>
+        <span>Prompt 管理</span>
+      </a>
+
+      <a class="nav__item" href="10-knowledge.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+        <span>知识库</span>
+      </a>
+
+      <a class="nav__item" href="12-tools.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg>
+        <span>工具管理</span>
+      </a>
+
+      <p class="nav__label">观测</p>
+
+      <a class="nav__item" href="13-conversations.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
+        <span>对话日志</span>
+      </a>
+
+      <a class="nav__item" href="14-analytics.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
+        <span>数据统计</span>
+      </a>
+
+      <p class="nav__label">治理</p>
+
+      <div class="nav__group nav__group--open">
+        <button class="nav__group-head" type="button" data-nav-group aria-expanded="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3M19 12h3M12 2v3M12 19v3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>系统管理</span>
+          <svg class="nav__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <div class="nav__sub">
+          <a class="nav__item" href="15-users.html"><span>用户管理</span></a>
+          <a class="nav__item" href="16-roles.html"><span>角色管理</span></a>
+          <a class="nav__item nav__item--active" href="17-permissions.html"><span>权限管理</span></a>
+          <a class="nav__item" href="18-api-keys.html"><span>API 密钥</span></a>
+          <a class="nav__item" href="19-audit.html"><span>审计日志</span></a>
+          <a class="nav__item" href="20-alerts.html"><span>告警规则</span></a>
+          <a class="nav__item" href="21-settings.html"><span>系统配置</span></a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="rail__foot">
+      <button class="rail__user" type="button" data-dropdown="#user-menu">
+        <span class="avatar">周</span>
+        <span class="rail__user-meta">
+          <span class="rail__user-name">周庭安</span>
+          <span class="rail__user-role">超级管理员</span>
+        </span>
+      </button>
+      <div class="pop hidden user-pop-rail" id="user-menu">
+        <a class="pop__item" href="22-profile.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          个人中心
+        </a>
+        <a class="pop__item" href="23-personal-settings.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M2 12h3M19 12h3M12 2v3M12 19v3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/></svg>
+          个人设置
+        </a>
+        <div class="pop__sep"></div>
+        <a class="pop__item pop__item--danger" href="01-login.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+          退出登录
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ 主区 ============ -->
+  <div class="main">
+
+    <header class="topbar">
+      <nav class="crumbs" aria-label="面包屑">
+        <a href="02-dashboard.html">首页</a>
+        <span class="crumbs__sep">/</span>
+        <span>系统管理</span>
+        <span class="crumbs__sep">/</span>
+        <span class="crumbs__current">权限管理</span>
+      </nav>
+
+      <div class="topbar__right">
+        <label class="topbar__search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" placeholder="搜索 Agent、知识库、工具…" aria-label="全局搜索">
+          <kbd>/</kbd>
+        </label>
+        <button class="icon-btn" type="button" aria-label="通知">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+        </button>
+        <button class="icon-btn" type="button" aria-label="帮助">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4v.3M12 17h.01"/></svg>
+        </button>
+        <span class="avatar avatar--navy">周</span>
+      </div>
+    </header>
+
+    <main class="canvas">
+
+      <div class="page-head enter">
+        <div class="page-head__text">
+          <h1 class="t-display">权限管理</h1>
+          <p class="page-head__sub">维护平台权限点与模块归属，编码遵循「模块:动作」约定。内置权限构成 RBAC 基线，受保护不可删除。</p>
+        </div>
+        <div class="page-head__actions">
+          <button class="btn btn--primary" type="button" data-open="#new-perm" data-permission="permission:create">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+            新建权限
+          </button>
+        </div>
+      </div>
+
+      <section class="kpi enter mb-5" aria-label="权限指标">
+        <div class="kpi__item">
+          <p class="kpi__label">权限点总数</p>
+          <p class="kpi__value num">64<small>项</small></p>
+          <p class="kpi__foot"><span class="delta delta--up">+6</span> 较上月</p>
+          <span class="spark" data-spark="agents" data-spark-color="var(--brand)"></span>
+        </div>
+        <div class="kpi__item">
+          <p class="kpi__label">模块数</p>
+          <p class="kpi__value num">10<small>个</small></p>
+          <p class="kpi__foot"><span class="delta delta--flat">覆盖</span> 8 个核心 + 2 个治理模块</p>
+          <span class="spark" data-spark="calls" data-spark-color="var(--aqua)"></span>
+        </div>
+        <div class="kpi__item">
+          <p class="kpi__label">内置权限</p>
+          <p class="kpi__value num">54<small>项</small></p>
+          <p class="kpi__foot"><span class="delta delta--flat">84.4%</span> 平台基线</p>
+          <span class="spark" data-spark="tokens" data-spark-color="var(--mint)"></span>
+        </div>
+        <div class="kpi__item">
+          <p class="kpi__label">已分配角色数</p>
+          <p class="kpi__value num">5<small>个</small></p>
+          <p class="kpi__foot"><span class="delta delta--flat">5 / 5</span> 角色已配置</p>
+          <span class="spark" data-spark="latency" data-spark-color="var(--brand)"></span>
+        </div>
+      </section>
+
+      <section class="panel enter">
+        <!-- 筛选栏 -->
+        <div class="filters">
+          <div class="chip-set" data-chip-set="#perm-rows" data-count-target="#perm-count">
+            <button class="chip chip--active" type="button" data-value="all" aria-pressed="true">全部<span class="chip__n">64</span></button>
+            <button class="chip" type="button" data-value="user" aria-pressed="false">用户<span class="chip__n">5</span></button>
+            <button class="chip" type="button" data-value="role" aria-pressed="false">角色<span class="chip__n">6</span></button>
+            <button class="chip" type="button" data-value="permission" aria-pressed="false">权限<span class="chip__n">5</span></button>
+            <button class="chip" type="button" data-value="agent" aria-pressed="false">Agent<span class="chip__n">9</span></button>
+            <button class="chip" type="button" data-value="model" aria-pressed="false">模型<span class="chip__n">5</span></button>
+            <button class="chip" type="button" data-value="provider" aria-pressed="false">供应商<span class="chip__n">6</span></button>
+            <button class="chip" type="button" data-value="prompt" aria-pressed="false">Prompt<span class="chip__n">7</span></button>
+            <button class="chip" type="button" data-value="knowledge" aria-pressed="false">知识库<span class="chip__n">8</span></button>
+            <button class="chip" type="button" data-value="tool" aria-pressed="false">工具<span class="chip__n">8</span></button>
+            <button class="chip" type="button" data-value="system" aria-pressed="false">系统<span class="chip__n">5</span></button>
+          </div>
+
+          <label class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" placeholder="按权限编码或名称搜索" aria-label="搜索权限" data-search-target="#perm-rows">
+          </label>
+
+          <div class="filters__spacer"></div>
+
+          <button class="btn btn--outline btn--sm" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+            导出
+          </button>
+        </div>
+
+        <!-- 数据表 -->
+        <div class="table-wrap">
+          <table class="table table--zebra">
+            <thead>
+              <tr>
+                <th>权限编码</th>
+                <th>权限名称</th>
+                <th>描述</th>
+                <th>所属模块</th>
+                <th>内置标记</th>
+                <th class="col-actions">操作</th>
+              </tr>
+            </thead>
+            <tbody id="perm-rows">
+              <!-- Agent -->
+              <tr data-state="agent" data-search-text="agent:list 查看 Agent 列表 查看 Agent 列表与基础信息 Agent 内置">
+                <td><span class="mono">agent:list</span></td>
+                <td>查看 Agent 列表</td>
+                <td>查看 Agent 列表与基础信息</td>
+                <td><span class="badge badge--plain">Agent</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="agent" data-search-text="agent:read 查看 Agent 详情 查看 Agent 配置、版本与运行详情 Agent 内置">
+                <td><span class="mono">agent:read</span></td>
+                <td>查看 Agent 详情</td>
+                <td>查看 Agent 配置、版本与运行详情</td>
+                <td><span class="badge badge--plain">Agent</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="agent" data-search-text="agent:create 新建 Agent 创建 Agent 草稿并配置基础信息 Agent 内置">
+                <td><span class="mono">agent:create</span></td>
+                <td>新建 Agent</td>
+                <td>创建 Agent 草稿并配置基础信息</td>
+                <td><span class="badge badge--plain">Agent</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="agent" data-search-text="agent:update 编辑 Agent 修改 Agent 配置、模型与提示词 Agent 内置">
+                <td><span class="mono">agent:update</span></td>
+                <td>编辑 Agent</td>
+                <td>修改 Agent 配置、模型与提示词</td>
+                <td><span class="badge badge--plain">Agent</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="agent" data-search-text="agent:delete 删除 Agent 删除草稿或已停止的 Agent 内置">
+                <td><span class="mono">agent:delete</span></td>
+                <td>删除 Agent</td>
+                <td>删除草稿或已停止的 Agent</td>
+                <td><span class="badge badge--plain">Agent</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="agent" data-search-text="agent:start 启动 Agent 启动 Agent 运行实例 内置">
+                <td><span class="mono">agent:start</span></td>
+                <td>启动 Agent</td>
+                <td>启动 Agent 运行实例</td>
+                <td><span class="badge badge--plain">Agent</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="agent" data-search-text="agent:stop 停止 Agent 停止正在运行的 Agent 内置">
+                <td><span class="mono">agent:stop</span></td>
+                <td>停止 Agent</td>
+                <td>停止正在运行的 Agent</td>
+                <td><span class="badge badge--plain">Agent</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="agent" data-search-text="agent:publish 发布 Agent 发布 Agent 版本并生成不可变快照 内置">
+                <td><span class="mono">agent:publish</span></td>
+                <td>发布 Agent</td>
+                <td>发布 Agent 版本并生成不可变快照</td>
+                <td><span class="badge badge--plain">Agent</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="agent" data-search-text="agent:rollback 回滚版本 将 Agent 回滚到指定历史版本 内置">
+                <td><span class="mono">agent:rollback</span></td>
+                <td>回滚版本</td>
+                <td>将 Agent 回滚到指定历史版本</td>
+                <td><span class="badge badge--plain">Agent</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+
+              <!-- 模型 -->
+              <tr data-state="model" data-search-text="model:list 查看模型列表 查看已接入的模型清单与状态 模型 内置">
+                <td><span class="mono">model:list</span></td>
+                <td>查看模型列表</td>
+                <td>查看已接入的模型清单与状态</td>
+                <td><span class="badge badge--plain">模型</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="model" data-search-text="model:read 查看模型详情 查看模型参数、价格与绑定情况 内置">
+                <td><span class="mono">model:read</span></td>
+                <td>查看模型详情</td>
+                <td>查看模型参数、价格与绑定情况</td>
+                <td><span class="badge badge--plain">模型</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="model" data-search-text="model:create 接入模型 登记新模型并配置调用参数 内置">
+                <td><span class="mono">model:create</span></td>
+                <td>接入模型</td>
+                <td>登记新模型并配置调用参数</td>
+                <td><span class="badge badge--plain">模型</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="model" data-search-text="model:update 编辑模型 修改模型价格、上下文与状态 内置">
+                <td><span class="mono">model:update</span></td>
+                <td>编辑模型</td>
+                <td>修改模型价格、上下文与状态</td>
+                <td><span class="badge badge--plain">模型</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="model" data-search-text="model:delete 下线模型 删除未绑定 Agent 的模型 内置">
+                <td><span class="mono">model:delete</span></td>
+                <td>下线模型</td>
+                <td>删除未绑定 Agent 的模型</td>
+                <td><span class="badge badge--plain">模型</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+
+              <!-- 供应商 -->
+              <tr data-state="provider" data-search-text="provider:list 查看供应商列表 查看模型供应商与连接状态 供应商 内置">
+                <td><span class="mono">provider:list</span></td>
+                <td>查看供应商列表</td>
+                <td>查看模型供应商与连接状态</td>
+                <td><span class="badge badge--plain">供应商</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="provider" data-search-text="provider:read 查看供应商详情 查看端点、凭据掩码与配额 内置">
+                <td><span class="mono">provider:read</span></td>
+                <td>查看供应商详情</td>
+                <td>查看端点、凭据掩码与配额</td>
+                <td><span class="badge badge--plain">供应商</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="provider" data-search-text="provider:create 新增供应商 登记新的模型供应商接入 内置">
+                <td><span class="mono">provider:create</span></td>
+                <td>新增供应商</td>
+                <td>登记新的模型供应商接入</td>
+                <td><span class="badge badge--plain">供应商</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="provider" data-search-text="provider:update 编辑供应商 修改端点、凭据与配额配置 内置">
+                <td><span class="mono">provider:update</span></td>
+                <td>编辑供应商</td>
+                <td>修改端点、凭据与配额配置</td>
+                <td><span class="badge badge--plain">供应商</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="provider" data-search-text="provider:delete 删除供应商 删除无关联模型的供应商 内置">
+                <td><span class="mono">provider:delete</span></td>
+                <td>删除供应商</td>
+                <td>删除无关联模型的供应商</td>
+                <td><span class="badge badge--plain">供应商</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="provider" data-search-text="provider:test 连接测试 对供应商执行连通性与延迟测试 内置">
+                <td><span class="mono">provider:test</span></td>
+                <td>连接测试</td>
+                <td>对供应商执行连通性与延迟测试</td>
+                <td><span class="badge badge--plain">供应商</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+
+              <!-- Prompt -->
+              <tr data-state="prompt" data-search-text="prompt:list 查看 Prompt 列表 查看 Prompt 模板与版本概览 内置">
+                <td><span class="mono">prompt:list</span></td>
+                <td>查看 Prompt 列表</td>
+                <td>查看 Prompt 模板与版本概览</td>
+                <td><span class="badge badge--plain">Prompt</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="prompt" data-search-text="prompt:read 查看 Prompt 详情 查看模板内容、变量与版本记录 内置">
+                <td><span class="mono">prompt:read</span></td>
+                <td>查看 Prompt 详情</td>
+                <td>查看模板内容、变量与版本记录</td>
+                <td><span class="badge badge--plain">Prompt</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="prompt" data-search-text="prompt:create 新建 Prompt 创建新的 Prompt 模板 内置">
+                <td><span class="mono">prompt:create</span></td>
+                <td>新建 Prompt</td>
+                <td>创建新的 Prompt 模板</td>
+                <td><span class="badge badge--plain">Prompt</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="prompt" data-search-text="prompt:update 编辑 Prompt 修改模板内容与变量定义 内置">
+                <td><span class="mono">prompt:update</span></td>
+                <td>编辑 Prompt</td>
+                <td>修改模板内容与变量定义</td>
+                <td><span class="badge badge--plain">Prompt</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="prompt" data-search-text="prompt:delete 删除 Prompt 删除未被引用的 Prompt 模板 内置">
+                <td><span class="mono">prompt:delete</span></td>
+                <td>删除 Prompt</td>
+                <td>删除未被引用的 Prompt 模板</td>
+                <td><span class="badge badge--plain">Prompt</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="prompt" data-search-text="prompt:publish 发布版本 发布 Prompt 新版本并生成快照 内置">
+                <td><span class="mono">prompt:publish</span></td>
+                <td>发布版本</td>
+                <td>发布 Prompt 新版本并生成快照</td>
+                <td><span class="badge badge--plain">Prompt</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="prompt" data-search-text="prompt:rollback 回滚版本 回滚到历史 Prompt 版本 内置">
+                <td><span class="mono">prompt:rollback</span></td>
+                <td>回滚版本</td>
+                <td>回滚到历史 Prompt 版本</td>
+                <td><span class="badge badge--plain">Prompt</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+
+              <!-- 知识库 -->
+              <tr data-state="knowledge" data-search-text="knowledge:list 查看知识库列表 查看知识库及文档统计 知识库 内置">
+                <td><span class="mono">knowledge:list</span></td>
+                <td>查看知识库列表</td>
+                <td>查看知识库及文档统计</td>
+                <td><span class="badge badge--plain">知识库</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="knowledge" data-search-text="knowledge:read 查看知识库详情 查看文档、分段与检索配置 内置">
+                <td><span class="mono">knowledge:read</span></td>
+                <td>查看知识库详情</td>
+                <td>查看文档、分段与检索配置</td>
+                <td><span class="badge badge--plain">知识库</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="knowledge" data-search-text="knowledge:create 新建知识库 创建知识库并配置分段策略 内置">
+                <td><span class="mono">knowledge:create</span></td>
+                <td>新建知识库</td>
+                <td>创建知识库并配置分段策略</td>
+                <td><span class="badge badge--plain">知识库</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="knowledge" data-search-text="knowledge:update 编辑知识库 修改名称、描述与检索策略 内置">
+                <td><span class="mono">knowledge:update</span></td>
+                <td>编辑知识库</td>
+                <td>修改名称、描述与检索策略</td>
+                <td><span class="badge badge--plain">知识库</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="knowledge" data-search-text="knowledge:config 配置检索策略 调整检索模式、权重与重排 内置">
+                <td><span class="mono">knowledge:config</span></td>
+                <td>配置检索策略</td>
+                <td>调整检索模式、权重与重排</td>
+                <td><span class="badge badge--plain">知识库</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="knowledge" data-search-text="knowledge:delete 删除知识库 删除知识库及其向量索引 内置">
+                <td><span class="mono">knowledge:delete</span></td>
+                <td>删除知识库</td>
+                <td>删除知识库及其向量索引</td>
+                <td><span class="badge badge--plain">知识库</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="knowledge" data-search-text="knowledge:doc_upload 上传文档 上传文档并触发解析入库 内置">
+                <td><span class="mono">knowledge:doc_upload</span></td>
+                <td>上传文档</td>
+                <td>上传文档并触发解析入库</td>
+                <td><span class="badge badge--plain">知识库</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="knowledge" data-search-text="knowledge:retrieval_test 检索测试 执行检索测试并查看命中分段 内置">
+                <td><span class="mono">knowledge:retrieval_test</span></td>
+                <td>检索测试</td>
+                <td>执行检索测试并查看命中分段</td>
+                <td><span class="badge badge--plain">知识库</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+
+              <!-- 工具 -->
+              <tr data-state="tool" data-search-text="tool:list 查看工具列表 查看工具清单与调用状态 工具 内置">
+                <td><span class="mono">tool:list</span></td>
+                <td>查看工具列表</td>
+                <td>查看工具清单与调用状态</td>
+                <td><span class="badge badge--plain">工具</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="tool" data-search-text="tool:read 查看工具详情 查看工具端点、参数与调用统计 内置">
+                <td><span class="mono">tool:read</span></td>
+                <td>查看工具详情</td>
+                <td>查看工具端点、参数与调用统计</td>
+                <td><span class="badge badge--plain">工具</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="tool" data-search-text="tool:create 新建工具 登记 HTTP、数据库或内置工具 内置">
+                <td><span class="mono">tool:create</span></td>
+                <td>新建工具</td>
+                <td>登记 HTTP、数据库或内置工具</td>
+                <td><span class="badge badge--plain">工具</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="tool" data-search-text="tool:update 编辑工具 修改工具定义与鉴权配置 内置">
+                <td><span class="mono">tool:update</span></td>
+                <td>编辑工具</td>
+                <td>修改工具定义与鉴权配置</td>
+                <td><span class="badge badge--plain">工具</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="tool" data-search-text="tool:delete 删除工具 删除未被 Agent 引用的工具 内置">
+                <td><span class="mono">tool:delete</span></td>
+                <td>删除工具</td>
+                <td>删除未被 Agent 引用的工具</td>
+                <td><span class="badge badge--plain">工具</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="tool" data-search-text="tool:enable 启用工具 启用已停用的工具 内置">
+                <td><span class="mono">tool:enable</span></td>
+                <td>启用工具</td>
+                <td>启用已停用的工具</td>
+                <td><span class="badge badge--plain">工具</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="tool" data-search-text="tool:disable 停用工具 停用工具并阻断调用 内置">
+                <td><span class="mono">tool:disable</span></td>
+                <td>停用工具</td>
+                <td>停用工具并阻断调用</td>
+                <td><span class="badge badge--plain">工具</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="tool" data-search-text="tool:test 调试工具 在调试台发起工具调用测试 内置">
+                <td><span class="mono">tool:test</span></td>
+                <td>调试工具</td>
+                <td>在调试台发起工具调用测试</td>
+                <td><span class="badge badge--plain">工具</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+
+              <!-- 用户 -->
+              <tr data-state="user" data-search-text="user:list 查看用户列表 查看平台用户与账号状态 用户 内置">
+                <td><span class="mono">user:list</span></td>
+                <td>查看用户列表</td>
+                <td>查看平台用户与账号状态</td>
+                <td><span class="badge badge--plain">用户</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="user" data-search-text="user:read 查看用户详情 查看用户资料、角色与登录记录 用户 内置">
+                <td><span class="mono">user:read</span></td>
+                <td>查看用户详情</td>
+                <td>查看用户资料、角色与登录记录</td>
+                <td><span class="badge badge--plain">用户</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="user" data-search-text="user:create 新建用户 创建平台用户账号 内置">
+                <td><span class="mono">user:create</span></td>
+                <td>新建用户</td>
+                <td>创建平台用户账号</td>
+                <td><span class="badge badge--plain">用户</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="user" data-search-text="user:delete 删除用户 删除非当前登录的用户账号 内置">
+                <td><span class="mono">user:delete</span></td>
+                <td>删除用户</td>
+                <td>删除非当前登录的用户账号</td>
+                <td><span class="badge badge--plain">用户</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="user" data-search-text="user:assign_role 分配角色 为用户分配或调整角色 用户 内置">
+                <td><span class="mono">user:assign_role</span></td>
+                <td>分配角色</td>
+                <td>为用户分配或调整角色</td>
+                <td><span class="badge badge--plain">用户</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+
+              <!-- 角色 -->
+              <tr data-state="role" data-search-text="role:list 查看角色列表 查看角色、权限数与成员数 角色 内置">
+                <td><span class="mono">role:list</span></td>
+                <td>查看角色列表</td>
+                <td>查看角色、权限数与成员数</td>
+                <td><span class="badge badge--plain">角色</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="role" data-search-text="role:read 查看角色详情 查看角色描述与权限清单 内置">
+                <td><span class="mono">role:read</span></td>
+                <td>查看角色详情</td>
+                <td>查看角色描述与权限清单</td>
+                <td><span class="badge badge--plain">角色</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="role" data-search-text="role:create 新建角色 创建自定义角色 内置">
+                <td><span class="mono">role:create</span></td>
+                <td>新建角色</td>
+                <td>创建自定义角色</td>
+                <td><span class="badge badge--plain">角色</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="role" data-search-text="role:update 编辑角色 修改角色名称、编码与描述 内置">
+                <td><span class="mono">role:update</span></td>
+                <td>编辑角色</td>
+                <td>修改角色名称、编码与描述</td>
+                <td><span class="badge badge--plain">角色</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="role" data-search-text="role:delete 删除角色 删除自定义角色 内置">
+                <td><span class="mono">role:delete</span></td>
+                <td>删除角色</td>
+                <td>删除自定义角色</td>
+                <td><span class="badge badge--plain">角色</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+              <tr data-state="role" data-search-text="role:assign_permission 分配权限 为角色分配或调整权限点 内置">
+                <td><span class="mono">role:assign_permission</span></td>
+                <td>分配权限</td>
+                <td>为角色分配或调整权限点</td>
+                <td><span class="badge badge--plain">角色</span></td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置权限不可删除</div>
+                </td>
+              </tr>
+
+              <!-- 权限（自定义） -->
+              <tr data-state="permission" data-search-text="permission:list 查看权限列表 查看平台权限点与模块归属 权限 自定义">
+                <td><span class="mono">permission:list</span></td>
+                <td>查看权限列表</td>
+                <td>查看平台权限点与模块归属</td>
+                <td><span class="badge badge--plain">权限</span></td>
+                <td><span class="tag">自定义</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                    <button class="icon-btn icon-btn--danger ic-amber tip" type="button" data-tip="删除" aria-label="删除" data-permission="permission:delete">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="m19 6-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-state="permission" data-search-text="permission:read 查看权限详情 查看权限编码、描述与内置标记 权限 自定义">
+                <td><span class="mono">permission:read</span></td>
+                <td>查看权限详情</td>
+                <td>查看权限编码、描述与内置标记</td>
+                <td><span class="badge badge--plain">权限</span></td>
+                <td><span class="tag">自定义</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                    <button class="icon-btn icon-btn--danger ic-amber tip" type="button" data-tip="删除" aria-label="删除" data-permission="permission:delete">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="m19 6-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-state="permission" data-search-text="permission:create 新建权限 注册自定义权限点 权限 自定义">
+                <td><span class="mono">permission:create</span></td>
+                <td>新建权限</td>
+                <td>注册自定义权限点</td>
+                <td><span class="badge badge--plain">权限</span></td>
+                <td><span class="tag">自定义</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                    <button class="icon-btn icon-btn--danger ic-amber tip" type="button" data-tip="删除" aria-label="删除" data-permission="permission:delete">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="m19 6-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-state="permission" data-search-text="permission:update 编辑权限 修改权限名称、描述与所属模块 权限 自定义">
+                <td><span class="mono">permission:update</span></td>
+                <td>编辑权限</td>
+                <td>修改权限名称、描述与所属模块</td>
+                <td><span class="badge badge--plain">权限</span></td>
+                <td><span class="tag">自定义</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                    <button class="icon-btn icon-btn--danger ic-amber tip" type="button" data-tip="删除" aria-label="删除" data-permission="permission:delete">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="m19 6-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-state="permission" data-search-text="permission:delete 删除权限 删除自定义权限点 权限 自定义">
+                <td><span class="mono">permission:delete</span></td>
+                <td>删除权限</td>
+                <td>删除自定义权限点</td>
+                <td><span class="badge badge--plain">权限</span></td>
+                <td><span class="tag">自定义</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                    <button class="icon-btn icon-btn--danger ic-amber tip" type="button" data-tip="删除" aria-label="删除" data-permission="permission:delete">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="m19 6-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- 系统（自定义） -->
+              <tr data-state="system" data-search-text="system:list 查看系统配置 查看系统参数与平台配置 系统 自定义">
+                <td><span class="mono">system:list</span></td>
+                <td>查看系统配置</td>
+                <td>查看系统参数与平台配置</td>
+                <td><span class="badge badge--plain">系统</span></td>
+                <td><span class="tag">自定义</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                    <button class="icon-btn icon-btn--danger ic-amber tip" type="button" data-tip="删除" aria-label="删除" data-permission="permission:delete">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="m19 6-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-state="system" data-search-text="system:read 查看审计日志 查看系统操作审计记录 系统 自定义">
+                <td><span class="mono">system:read</span></td>
+                <td>查看审计日志</td>
+                <td>查看系统操作审计记录</td>
+                <td><span class="badge badge--plain">系统</span></td>
+                <td><span class="tag">自定义</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                    <button class="icon-btn icon-btn--danger ic-amber tip" type="button" data-tip="删除" aria-label="删除" data-permission="permission:delete">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="m19 6-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-state="system" data-search-text="system:update 修改系统配置 修改系统参数与安全策略 系统 自定义">
+                <td><span class="mono">system:update</span></td>
+                <td>修改系统配置</td>
+                <td>修改系统参数与安全策略</td>
+                <td><span class="badge badge--plain">系统</span></td>
+                <td><span class="tag">自定义</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                    <button class="icon-btn icon-btn--danger ic-amber tip" type="button" data-tip="删除" aria-label="删除" data-permission="permission:delete">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="m19 6-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-state="system" data-search-text="system:api_key_manage 管理 API 密钥 创建、禁用与轮换 API 密钥 系统 自定义">
+                <td><span class="mono">system:api_key_manage</span></td>
+                <td>管理 API 密钥</td>
+                <td>创建、禁用与轮换 API 密钥</td>
+                <td><span class="badge badge--plain">系统</span></td>
+                <td><span class="tag">自定义</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                    <button class="icon-btn icon-btn--danger ic-amber tip" type="button" data-tip="删除" aria-label="删除" data-permission="permission:delete">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="m19 6-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-state="system" data-search-text="system:alert_manage 管理告警规则 配置告警条件与通知渠道 系统 自定义">
+                <td><span class="mono">system:alert_manage</span></td>
+                <td>管理告警规则</td>
+                <td>配置告警条件与通知渠道</td>
+                <td><span class="badge badge--plain">系统</span></td>
+                <td><span class="tag">自定义</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="permission:update" data-open="#new-perm">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                    <button class="icon-btn icon-btn--danger ic-amber tip" type="button" data-tip="删除" aria-label="删除" data-permission="permission:delete">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="m19 6-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 分页 -->
+        <div class="pager">
+          <span class="pager__info">共 <b class="mono" id="perm-count">64</b> 条 · 每页 20 条</span>
+          <nav class="pager__nav" aria-label="分页">
+            <button class="pager__btn" type="button" aria-disabled="true" aria-label="上一页">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button class="pager__btn pager__btn--active" type="button">1</button>
+            <button class="pager__btn" type="button">2</button>
+            <button class="pager__btn" type="button">3</button>
+            <button class="pager__btn" type="button">4</button>
+            <button class="pager__btn" type="button" aria-label="下一页">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </nav>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- 新建权限 -->
+<div class="overlay hidden" id="new-perm" data-dismissible>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="newperm-title">
+    <div class="modal__head">
+      <span class="modal__icon modal__icon--info">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+      </span>
+      <div>
+        <h2 class="modal__title" id="newperm-title">新建权限</h2>
+        <p class="modal__desc">权限编码按「模块:动作」命名，保存后可在角色管理的分配权限弹窗中勾选。</p>
+      </div>
+    </div>
+    <div class="modal__body">
+      <div class="stack stack--gap-3">
+        <div class="field">
+          <label class="field__label" for="np-code">权限编码<span class="req">*</span></label>
+          <input class="input" id="np-code" type="text" placeholder="例如：report:export">
+        </div>
+        <div class="field">
+          <label class="field__label" for="np-name">权限名称<span class="req">*</span></label>
+          <input class="input" id="np-name" type="text" placeholder="例如：导出报表">
+        </div>
+        <div class="field">
+          <label class="field__label" for="np-desc">描述</label>
+          <textarea class="textarea" id="np-desc" placeholder="一句话说明该权限允许执行的操作范围"></textarea>
+        </div>
+        <div class="field">
+          <label class="field__label" for="np-module">所属模块<span class="req">*</span></label>
+          <select class="select" id="np-module">
+            <option selected>用户</option>
+            <option>角色</option>
+            <option>权限</option>
+            <option>Agent</option>
+            <option>模型</option>
+            <option>供应商</option>
+            <option>Prompt</option>
+            <option>知识库</option>
+            <option>工具</option>
+            <option>系统</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="modal__foot">
+      <button class="btn btn--outline" type="button" data-close>取消</button>
+      <button class="btn btn--primary" type="button" data-close data-permission="permission:create">创建权限</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/mock-data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

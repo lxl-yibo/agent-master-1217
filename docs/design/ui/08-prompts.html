@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>辰光 Agent — Prompt 管理</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ============ 导航轨 ============ -->
+  <aside class="rail">
+    <a class="rail__brand" href="02-dashboard.html">
+      <svg class="rail__mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="25" height="25" rx="7" stroke="#2a6a94"/>
+        <path d="M5.5 17h15" stroke="#bcd9f6" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M8 17a5 5 0 0 1 10 0" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M13 5.5v2.2M6.6 8.2l1.6 1.6M19.4 8.2l-1.6 1.6" stroke="#bcd9f6" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span class="rail__name">辰光<em> AGENT</em></span>
+    </a>
+
+    <nav class="rail__scroll">
+      <a class="nav__item" href="02-dashboard.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        <span>工作台</span>
+      </a>
+
+      <p class="nav__label">构建</p>
+
+      <a class="nav__item" href="03-agents.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M9 13v2M15 13v2"/></svg>
+        <span>Agent 管理</span>
+        <span class="nav__count">10</span>
+      </a>
+
+      <a class="nav__item" href="06-models.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+        <span>模型管理</span>
+      </a>
+
+      <a class="nav__item nav__item--active" href="08-prompts.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6"/><path d="M9 13h6M9 17h4"/></svg>
+        <span>Prompt 管理</span>
+      </a>
+
+      <a class="nav__item" href="10-knowledge.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+        <span>知识库</span>
+      </a>
+
+      <a class="nav__item" href="12-tools.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg>
+        <span>工具管理</span>
+      </a>
+
+      <p class="nav__label">观测</p>
+
+      <a class="nav__item" href="13-conversations.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
+        <span>对话日志</span>
+      </a>
+
+      <a class="nav__item" href="14-analytics.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
+        <span>数据统计</span>
+      </a>
+
+      <p class="nav__label">治理</p>
+
+      <div class="nav__group">
+        <button class="nav__group-head" type="button" data-nav-group aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3M19 12h3M12 2v3M12 19v3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>系统管理</span>
+          <svg class="nav__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <div class="nav__sub">
+          <a class="nav__item" href="15-users.html"><span>用户管理</span></a>
+          <a class="nav__item" href="16-roles.html"><span>角色管理</span></a>
+          <a class="nav__item" href="17-permissions.html"><span>权限管理</span></a>
+          <a class="nav__item" href="18-api-keys.html"><span>API 密钥</span></a>
+          <a class="nav__item" href="19-audit.html"><span>审计日志</span></a>
+          <a class="nav__item" href="20-alerts.html"><span>告警规则</span></a>
+          <a class="nav__item" href="21-settings.html"><span>系统配置</span></a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="rail__foot">
+      <button class="rail__user" type="button" data-dropdown="#user-menu">
+        <span class="avatar">周</span>
+        <span class="rail__user-meta">
+          <span class="rail__user-name">周庭安</span>
+          <span class="rail__user-role">超级管理员</span>
+        </span>
+      </button>
+      <div class="pop hidden user-pop-rail" id="user-menu">
+        <a class="pop__item" href="22-profile.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          个人中心
+        </a>
+        <a class="pop__item" href="23-personal-settings.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M2 12h3M19 12h3M12 2v3M12 19v3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/></svg>
+          个人设置
+        </a>
+        <div class="pop__sep"></div>
+        <a class="pop__item pop__item--danger" href="01-login.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+          退出登录
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ 主区 ============ -->
+  <div class="main">
+
+    <header class="topbar">
+      <nav class="crumbs" aria-label="面包屑">
+        <a href="02-dashboard.html">首页</a>
+        <span class="crumbs__sep">/</span>
+        <span class="crumbs__current">Prompt 管理</span>
+      </nav>
+
+      <div class="topbar__right">
+        <label class="topbar__search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" placeholder="搜索 Agent、知识库、工具…" aria-label="全局搜索">
+          <kbd>/</kbd>
+        </label>
+        <button class="icon-btn" type="button" aria-label="通知">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+        </button>
+        <button class="icon-btn" type="button" aria-label="帮助">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4v.3M12 17h.01"/></svg>
+        </button>
+        <span class="avatar avatar--navy">周</span>
+      </div>
+
+    </header>
+
+    <main class="canvas">
+
+      <!-- 页头 -->
+      <div class="page-head enter">
+        <div class="page-head__text">
+          <h1 class="t-display">Prompt 管理</h1>
+          <p class="page-head__sub">集中维护提示词模板与版本。发布后生成快照，Agent 可随版本迭代更新而无需重新编排。</p>
+        </div>
+        <div class="page-head__actions">
+          <button class="btn btn--outline" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+            导入
+          </button>
+          <button class="btn btn--primary" type="button" data-open="#new-prompt">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+            新建 Prompt
+          </button>
+        </div>
+      </div>
+
+      <!-- ============ Prompt 列表 ============ -->
+      <section class="panel enter">
+        <div class="filters">
+          <div class="chip-set" data-chip-set="#prompt-rows" data-count-target="#prompt-count">
+            <button class="chip chip--active" type="button" data-value="all" aria-pressed="true">全部<span class="chip__n">7</span></button>
+            <button class="chip" type="button" data-value="published" aria-pressed="false">已发布<span class="chip__n">4</span></button>
+            <button class="chip" type="button" data-value="draft" aria-pressed="false">草稿<span class="chip__n">2</span></button>
+            <button class="chip" type="button" data-value="archived" aria-pressed="false">已归档<span class="chip__n">1</span></button>
+          </div>
+
+          <label class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" placeholder="按名称、场景或版本搜索" aria-label="搜索 Prompt" data-search-target="#prompt-rows">
+          </label>
+
+          <div class="filters__spacer"></div>
+
+          <a class="btn btn--outline btn--sm" href="09-prompt-version.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            编辑最新模板
+          </a>
+        </div>
+
+        <!-- 批量操作条 -->
+        <div class="bulk-bar hidden" data-bulk-bar>
+          <span>已选择 <b data-bulk-count>0</b> 项</span>
+          <button class="btn btn--outline btn--sm" type="button">批量发布</button>
+          <button class="btn btn--outline btn--sm" type="button">批量归档</button>
+          <button class="btn btn--quiet btn--sm" type="button">取消选择</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table table--zebra">
+            <thead>
+              <tr>
+                <th class="col-check"><input class="check" type="checkbox" aria-label="全选" data-select-all="#prompt-rows"></th>
+                <th class="col-name-36">Prompt</th>
+                <th>场景</th>
+                <th>当前版本</th>
+                <th class="ta-r">预估 tokens</th>
+                <th>状态</th>
+                <th>最近更新</th>
+                <th class="col-actions">操作</th>
+              </tr>
+            </thead>
+            <tbody id="prompt-rows">
+
+              <tr data-state="published" data-search-text="客服意图识别 pt_101 张岚 v4 分类">
+                <td><input class="check" type="checkbox" aria-label="选择 客服意图识别" data-row-check></td>
+                <td>
+                  <div class="cell-lead">
+                    <span class="kind-icon kind-icon--navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6"/><path d="M9 13h6M9 17h4"/></svg></span>
+                    <span>
+                      <a class="cell-lead__name" href="09-prompt-version.html">客服意图识别</a>
+                      <span class="cell-lead__sub mono">pt_101 · by 张岚</span>
+                    </span>
+                  </div>
+                </td>
+                <td><span class="tag">分类</span></td>
+                <td><a class="t-link mono" href="09-prompt-version.html">v4</a></td>
+                <td class="ta-r"><span class="mono">412</span></td>
+                <td><span class="badge badge--published"><span class="badge__dot"></span>已发布</span></td>
+                <td><span class="t-xs t-muted">10 分钟前</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="发布" aria-label="发布"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+                    <a class="icon-btn tip" data-tip="编辑" href="09-prompt-version.html" aria-label="编辑"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></a>
+                    <button class="icon-btn icon-btn--danger tip" type="button" data-tip="删除" data-open="#confirm-del" aria-label="删除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-state="published" data-search-text="合同风险条款抽取 pt_102 李昀 v7 抽取">
+                <td><input class="check" type="checkbox" aria-label="选择 合同风险条款抽取" data-row-check></td>
+                <td>
+                  <div class="cell-lead">
+                    <span class="kind-icon kind-icon--navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6"/><path d="M9 13h6M9 17h4"/></svg></span>
+                    <span>
+                      <a class="cell-lead__name" href="09-prompt-version.html">合同风险条款抽取</a>
+                      <span class="cell-lead__sub mono">pt_102 · by 李昀</span>
+                    </span>
+                  </div>
+                </td>
+                <td><span class="tag">抽取</span></td>
+                <td><a class="t-link mono" href="09-prompt-version.html">v7</a></td>
+                <td class="ta-r"><span class="mono">1,860</span></td>
+                <td><span class="badge badge--published"><span class="badge__dot"></span>已发布</span></td>
+                <td><span class="t-xs t-muted">2 小时前</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="发布" aria-label="发布"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+                    <a class="icon-btn tip" data-tip="编辑" href="09-prompt-version.html" aria-label="编辑"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></a>
+                    <button class="icon-btn icon-btn--danger tip" type="button" data-tip="删除" data-open="#confirm-del" aria-label="删除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-state="draft" data-search-text="工单摘要 pt_103 王铭 v2 摘要">
+                <td><input class="check" type="checkbox" aria-label="选择 工单摘要" data-row-check></td>
+                <td>
+                  <div class="cell-lead">
+                    <span class="kind-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6"/><path d="M9 13h6M9 17h4"/></svg></span>
+                    <span>
+                      <a class="cell-lead__name" href="09-prompt-version.html">工单摘要</a>
+                      <span class="cell-lead__sub mono">pt_103 · by 王铭</span>
+                    </span>
+                  </div>
+                </td>
+                <td><span class="tag">摘要</span></td>
+                <td><a class="t-link mono" href="09-prompt-version.html">v2</a></td>
+                <td class="ta-r"><span class="mono">268</span></td>
+                <td><span class="badge badge--draft"><span class="badge__dot"></span>草稿</span></td>
+                <td><span class="t-xs t-muted">5 小时前</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="发布" aria-label="发布"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+                    <a class="icon-btn tip" data-tip="编辑" href="09-prompt-version.html" aria-label="编辑"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></a>
+                    <button class="icon-btn icon-btn--danger tip" type="button" data-tip="删除" data-open="#confirm-del" aria-label="删除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-state="draft" data-search-text="投研观点提炼 pt_104 陈叙 v1 摘要">
+                <td><input class="check" type="checkbox" aria-label="选择 投研观点提炼" data-row-check></td>
+                <td>
+                  <div class="cell-lead">
+                    <span class="kind-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6"/><path d="M9 13h6M9 17h4"/></svg></span>
+                    <span>
+                      <a class="cell-lead__name" href="09-prompt-version.html">投研观点提炼</a>
+                      <span class="cell-lead__sub mono">pt_104 · by 陈叙</span>
+                    </span>
+                  </div>
+                </td>
+                <td><span class="tag">摘要</span></td>
+                <td><a class="t-link mono" href="09-prompt-version.html">v1</a></td>
+                <td class="ta-r"><span class="mono">940</span></td>
+                <td><span class="badge badge--draft"><span class="badge__dot"></span>草稿</span></td>
+                <td><span class="t-xs t-muted">昨天</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="发布" aria-label="发布"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+                    <a class="icon-btn tip" data-tip="编辑" href="09-prompt-version.html" aria-label="编辑"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></a>
+                    <button class="icon-btn icon-btn--danger tip" type="button" data-tip="删除" data-open="#confirm-del" aria-label="删除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-state="published" data-search-text="代码缺陷说明生成 pt_105 张岚 v3 生成">
+                <td><input class="check" type="checkbox" aria-label="选择 代码缺陷说明生成" data-row-check></td>
+                <td>
+                  <div class="cell-lead">
+                    <span class="kind-icon kind-icon--navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6"/><path d="M9 13h6M9 17h4"/></svg></span>
+                    <span>
+                      <a class="cell-lead__name" href="09-prompt-version.html">代码缺陷说明生成</a>
+                      <span class="cell-lead__sub mono">pt_105 · by 张岚</span>
+                    </span>
+                  </div>
+                </td>
+                <td><span class="tag">生成</span></td>
+                <td><a class="t-link mono" href="09-prompt-version.html">v3</a></td>
+                <td class="ta-r"><span class="mono">720</span></td>
+                <td><span class="badge badge--published"><span class="badge__dot"></span>已发布</span></td>
+                <td><span class="t-xs t-muted">昨天</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="发布" aria-label="发布"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+                    <a class="icon-btn tip" data-tip="编辑" href="09-prompt-version.html" aria-label="编辑"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></a>
+                    <button class="icon-btn icon-btn--danger tip" type="button" data-tip="删除" data-open="#confirm-del" aria-label="删除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-state="published" data-search-text="多轮澄清追问 pt_106 李昀 v5 对话">
+                <td><input class="check" type="checkbox" aria-label="选择 多轮澄清追问" data-row-check></td>
+                <td>
+                  <div class="cell-lead">
+                    <span class="kind-icon kind-icon--navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6"/><path d="M9 13h6M9 17h4"/></svg></span>
+                    <span>
+                      <a class="cell-lead__name" href="09-prompt-version.html">多轮澄清追问</a>
+                      <span class="cell-lead__sub mono">pt_106 · by 李昀</span>
+                    </span>
+                  </div>
+                </td>
+                <td><span class="tag">对话</span></td>
+                <td><a class="t-link mono" href="09-prompt-version.html">v5</a></td>
+                <td class="ta-r"><span class="mono">528</span></td>
+                <td><span class="badge badge--published"><span class="badge__dot"></span>已发布</span></td>
+                <td><span class="t-xs t-muted">3 天前</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="发布" aria-label="发布"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+                    <a class="icon-btn tip" data-tip="编辑" href="09-prompt-version.html" aria-label="编辑"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></a>
+                    <button class="icon-btn icon-btn--danger tip" type="button" data-tip="删除" data-open="#confirm-del" aria-label="删除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-state="archived" data-search-text="敏感信息脱敏 pt_107 王铭 v2 改写">
+                <td><input class="check" type="checkbox" aria-label="选择 敏感信息脱敏" data-row-check></td>
+                <td>
+                  <div class="cell-lead">
+                    <span class="kind-icon kind-icon--slate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6"/><path d="M9 13h6M9 17h4"/></svg></span>
+                    <span>
+                      <a class="cell-lead__name" href="09-prompt-version.html">敏感信息脱敏</a>
+                      <span class="cell-lead__sub mono">pt_107 · by 王铭</span>
+                    </span>
+                  </div>
+                </td>
+                <td><span class="tag">改写</span></td>
+                <td><a class="t-link mono" href="09-prompt-version.html">v2</a></td>
+                <td class="ta-r"><span class="mono">336</span></td>
+                <td><span class="badge badge--plain"><span class="badge__dot"></span>已归档</span></td>
+                <td><span class="t-xs t-muted">1 周前</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="发布" aria-label="发布"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+                    <a class="icon-btn tip" data-tip="编辑" href="09-prompt-version.html" aria-label="编辑"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></a>
+                    <button class="icon-btn icon-btn--danger tip" type="button" data-tip="删除" data-open="#confirm-del" aria-label="删除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 分页 -->
+        <div class="pager">
+          <span class="pager__info">共 <b class="mono" id="prompt-count">7</b> 条 · 每页 20 条</span>
+          <nav class="pager__nav" aria-label="分页">
+            <button class="pager__btn" type="button" aria-disabled="true" aria-label="上一页">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button class="pager__btn pager__btn--active" type="button">1</button>
+            <button class="pager__btn" type="button" aria-disabled="true" aria-label="下一页">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </nav>
+        </div>
+      </section>
+
+      <!-- ============ 版本策略 ============ -->
+      <section class="panel enter mt-5">
+        <div class="panel__head panel__head--plain">
+          <div>
+            <h2 class="panel__title">版本策略</h2>
+            <p class="panel__sub">对所有 Prompt 生效的全局约束，修改后立即保存并写入审计日志</p>
+          </div>
+          <div class="panel__actions">
+            <span class="t-xs t-muted">最近修改 <b>周庭安</b> · <span class="mono">2026-12-16 17:20</span></span>
+          </div>
+        </div>
+        <div class="panel__body panel__body--tight">
+          <div class="set-row">
+            <div class="set-row__text">
+              <p class="set-row__title">发布需二次确认</p>
+              <p class="set-row__desc">发布前展示变更摘要与引用方影响范围，确认后才生成新快照并更新引用该模板的 Agent。</p>
+            </div>
+            <div class="set-row__control">
+              <span class="badge badge--run" id="pol-confirm">已开启</span>
+              <label class="switch"><input type="checkbox" checked data-switch-label="#pol-confirm" data-on="已开启" data-off="已关闭"><span class="switch__track"></span><span class="switch__thumb"></span></label>
+            </div>
+          </div>
+          <div class="set-row">
+            <div class="set-row__text">
+              <p class="set-row__title">保留全部历史版本</p>
+              <p class="set-row__desc">每次发布生成不可变快照，历史版本永久保留并可随时回滚，用于对比评测与问题追溯。</p>
+            </div>
+            <div class="set-row__control">
+              <span class="badge badge--run" id="pol-history">已开启</span>
+              <label class="switch"><input type="checkbox" checked data-switch-label="#pol-history" data-on="已开启" data-off="已关闭"><span class="switch__track"></span><span class="switch__thumb"></span></label>
+            </div>
+          </div>
+          <div class="set-row">
+            <div class="set-row__text">
+              <p class="set-row__title">草稿自动保存</p>
+              <p class="set-row__desc">编辑过程中每 30 秒保存一次草稿，避免误关页面导致未发布的修改丢失。</p>
+            </div>
+            <div class="set-row__control">
+              <span class="badge badge--run" id="pol-autosave">已开启</span>
+              <label class="switch"><input type="checkbox" checked data-switch-label="#pol-autosave" data-on="已开启" data-off="已关闭"><span class="switch__track"></span><span class="switch__thumb"></span></label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- 新建 Prompt 弹窗 -->
+<div class="overlay hidden" id="new-prompt" data-dismissible>
+  <div class="modal modal--wide" role="dialog" aria-modal="true" aria-labelledby="np-title">
+    <div class="modal__head">
+      <span class="modal__icon modal__icon--info">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6"/><path d="M12 11v6M9 14h6"/></svg>
+      </span>
+      <div>
+        <h2 class="modal__title" id="np-title">新建 Prompt</h2>
+        <p class="modal__desc">保存后生成 v1 草稿，可在版本页继续编辑、评测并发布。</p>
+      </div>
+    </div>
+    <div class="modal__body">
+      <div class="stack stack--gap-4">
+        <div class="grid grid--2 tight-gap">
+          <div class="field">
+            <label class="field__label" for="np-name">名称<span class="req">*</span></label>
+            <input class="input" id="np-name" type="text" placeholder="例如：客服意图识别">
+          </div>
+          <div class="field">
+            <label class="field__label" for="np-scene">场景<span class="req">*</span></label>
+            <select class="select" id="np-scene">
+              <option selected>分类</option>
+              <option>抽取</option>
+              <option>摘要</option>
+              <option>生成</option>
+              <option>对话</option>
+              <option>改写</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="np-ver">初始版本</label>
+          <input class="input mono" id="np-ver" type="text" value="v1">
+          <span class="field__hint">版本号按 v1、v2… 递增，每次发布自动生成快照。</span>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="np-sys">系统提示词<span class="req">*</span></label>
+          <textarea class="textarea textarea--code" id="np-sys" placeholder="你是辰光平台的客服意图识别助手。根据 {{query}} 判断用户意图，从 billing / technical / complaint / other 中选择一类，仅输出 JSON。"></textarea>
+          <span class="field__hint">支持 <b class="mono">{{变量}}</b> 占位符，发布前会校验变量是否已在下方登记。</span>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="np-vars">变量说明</label>
+          <textarea class="textarea" id="np-vars" placeholder="每行一条：变量名 · 用途">query · 用户原始问题&#10;context · 知识库检索片段（最多 5 条）</textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal__foot">
+      <button class="btn btn--outline" type="button" data-close>取消</button>
+      <button class="btn btn--primary" type="button" data-close>创建草稿</button>
+    </div>
+  </div>
+</div>
+
+<!-- 删除确认弹窗 -->
+<div class="overlay hidden" id="confirm-del" data-dismissible>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pdel-title">
+    <div class="modal__head">
+      <span class="modal__icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg>
+      </span>
+      <div>
+        <h2 class="modal__title" id="pdel-title">删除 Prompt</h2>
+        <p class="modal__desc">删除后引用该模板的 Agent 将无法获取最新版本，全部历史版本快照一并移除，且无法恢复。</p>
+      </div>
+    </div>
+    <div class="modal__body">
+      <p class="t-sm">请确认要删除的 Prompt：</p>
+      <p class="t-strong mt-2">客服意图识别 <span class="mono t-muted">pt_101 · v4 · by 张岚</span></p>
+      <p class="t-xs t-muted mt-3 prose-note">当前有 2 个运行中的 Agent 引用该模板，删除会导致其下一次调用回退到内置默认提示词，建议先切换引用或归档。</p>
+    </div>
+    <div class="modal__foot">
+      <button class="btn btn--outline" type="button" data-close>取消</button>
+      <button class="btn btn--danger-solid" type="button" data-close>确认删除</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/mock-data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

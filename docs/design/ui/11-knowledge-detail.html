@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>辰光 Agent — 产品手册知识库</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ============ 导航轨 ============ -->
+  <aside class="rail">
+    <a class="rail__brand" href="02-dashboard.html">
+      <svg class="rail__mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="25" height="25" rx="7" stroke="#2a6a94"/>
+        <path d="M5.5 17h15" stroke="#bcd9f6" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M8 17a5 5 0 0 1 10 0" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M13 5.5v2.2M6.6 8.2l1.6 1.6M19.4 8.2l-1.6 1.6" stroke="#bcd9f6" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span class="rail__name">辰光<em> AGENT</em></span>
+    </a>
+
+    <nav class="rail__scroll">
+      <a class="nav__item" href="02-dashboard.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        <span>工作台</span>
+      </a>
+
+      <p class="nav__label">构建</p>
+
+      <a class="nav__item" href="03-agents.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M9 13v2M15 13v2"/></svg>
+        <span>Agent 管理</span>
+        <span class="nav__count">10</span>
+      </a>
+
+      <a class="nav__item" href="06-models.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+        <span>模型管理</span>
+      </a>
+
+      <a class="nav__item" href="08-prompts.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6"/><path d="M9 13h6M9 17h4"/></svg>
+        <span>Prompt 管理</span>
+      </a>
+
+      <a class="nav__item nav__item--active" href="10-knowledge.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+        <span>知识库</span>
+      </a>
+
+      <a class="nav__item" href="12-tools.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg>
+        <span>工具管理</span>
+      </a>
+
+      <p class="nav__label">观测</p>
+
+      <a class="nav__item" href="13-conversations.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
+        <span>对话日志</span>
+      </a>
+
+      <a class="nav__item" href="14-analytics.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
+        <span>数据统计</span>
+      </a>
+
+      <p class="nav__label">治理</p>
+
+      <div class="nav__group">
+        <button class="nav__group-head" type="button" data-nav-group aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3M19 12h3M12 2v3M12 19v3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>系统管理</span>
+          <svg class="nav__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <div class="nav__sub">
+          <a class="nav__item" href="15-users.html"><span>用户管理</span></a>
+          <a class="nav__item" href="16-roles.html"><span>角色管理</span></a>
+          <a class="nav__item" href="17-permissions.html"><span>权限管理</span></a>
+          <a class="nav__item" href="18-api-keys.html"><span>API 密钥</span></a>
+          <a class="nav__item" href="19-audit.html"><span>审计日志</span></a>
+          <a class="nav__item" href="20-alerts.html"><span>告警规则</span></a>
+          <a class="nav__item" href="21-settings.html"><span>系统配置</span></a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="rail__foot">
+      <button class="rail__user" type="button" data-dropdown="#user-menu">
+        <span class="avatar">周</span>
+        <span class="rail__user-meta">
+          <span class="rail__user-name">周庭安</span>
+          <span class="rail__user-role">超级管理员</span>
+        </span>
+      </button>
+      <div class="pop hidden user-pop-rail" id="user-menu">
+        <a class="pop__item" href="22-profile.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          个人中心
+        </a>
+        <a class="pop__item" href="23-personal-settings.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M2 12h3M19 12h3M12 2v3M12 19v3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/></svg>
+          个人设置
+        </a>
+        <div class="pop__sep"></div>
+        <a class="pop__item pop__item--danger" href="01-login.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+          退出登录
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ 主区 ============ -->
+  <div class="main">
+
+    <header class="topbar">
+      <nav class="crumbs" aria-label="面包屑">
+        <a href="02-dashboard.html">首页</a>
+        <span class="crumbs__sep">/</span>
+        <a href="10-knowledge.html">知识库</a>
+        <span class="crumbs__sep">/</span>
+        <span class="crumbs__current">产品手册知识库</span>
+      </nav>
+
+      <div class="topbar__right">
+        <label class="topbar__search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" placeholder="搜索 Agent、知识库、工具…" aria-label="全局搜索">
+          <kbd>/</kbd>
+        </label>
+        <button class="icon-btn" type="button" aria-label="通知">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+        </button>
+        <button class="icon-btn" type="button" aria-label="帮助">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4v.3M12 17h.01"/></svg>
+        </button>
+        <span class="avatar avatar--navy">周</span>
+      </div>
+    </header>
+
+    <main class="canvas">
+
+      <a class="link-action mb-4" href="10-knowledge.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="m15 18-6-6 6-6"/></svg>
+        返回知识库列表
+      </a>
+
+      <!-- 详情页头 -->
+      <section class="panel enter mb-5">
+        <div class="detail-head">
+          <span class="detail-head__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+          </span>
+          <div class="grow">
+            <div class="detail-head__title">
+              <span class="detail-head__name">产品手册知识库</span>
+              <span class="badge badge--run"><span class="badge__dot"></span>就绪</span>
+              <span class="tag mono">kb_01</span>
+            </div>
+            <div class="detail-head__meta">
+              <span>ID <b class="mono">kb_01</b></span>
+              <span>负责人 <b>李昀</b></span>
+              <span>文档 <b class="mono">128</b> 份</span>
+              <span>分段 <b class="mono">8,420</b> 条</span>
+              <span>占用 <b class="mono">412 MB</b></span>
+              <span>最近更新 <b>8 分钟前</b></span>
+            </div>
+          </div>
+          <div class="row row--gap-2 self-center">
+            <button class="btn btn--outline" type="button" data-open="#rebuild-modal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 8v5l3 2"/></svg>
+              重建索引
+            </button>
+            <button class="btn btn--outline" type="button" data-open="#delete-kb">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+              删除
+            </button>
+            <button class="btn btn--primary" type="button" data-open="#upload-modal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+              上传文档
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 指标 -->
+      <section class="kpi enter mb-5" aria-label="知识库指标">
+        <div class="kpi__item">
+          <p class="kpi__label">文档总数</p>
+          <p class="kpi__value num">128<small>份</small></p>
+          <p class="kpi__foot"><span class="delta delta--up">+6</span> 本周</p>
+        </div>
+        <div class="kpi__item">
+          <p class="kpi__label">分段总数</p>
+          <p class="kpi__value num">8,420<small>条</small></p>
+          <p class="kpi__foot"><span class="delta delta--up">+412</span> 本周</p>
+        </div>
+        <div class="kpi__item">
+          <p class="kpi__label">今日检索命中</p>
+          <p class="kpi__value num">28,410<small>次</small></p>
+          <p class="kpi__foot"><span class="delta delta--up">+11.2%</span> 较昨日</p>
+        </div>
+        <div class="kpi__item">
+          <p class="kpi__label">平均召回率</p>
+          <p class="kpi__value num">82.4<small>%</small></p>
+          <p class="kpi__foot"><span class="delta delta--flat">持平</span> 近 7 天</p>
+        </div>
+      </section>
+
+      <!-- 标签页 -->
+      <section class="panel enter" data-tabs>
+        <div class="tabs">
+          <button class="tab tab--active" type="button" data-tab="docs" aria-selected="true">文档<span class="tab__n">6</span></button>
+          <button class="tab" type="button" data-tab="segments" aria-selected="false">分段<span class="tab__n">5</span></button>
+          <button class="tab" type="button" data-tab="retrieve" aria-selected="false">检索测试</button>
+        </div>
+
+        <!-- 文档 -->
+        <div data-panel="docs">
+          <div class="filters">
+            <label class="search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input type="search" placeholder="按文件名或 ID 搜索" aria-label="搜索文档" data-search-target="#doc-rows">
+            </label>
+            <div class="filters__spacer"></div>
+            <button class="btn btn--outline btn--sm" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M6 12h12M10 18h4"/></svg>
+              筛选
+            </button>
+            <button class="btn btn--primary btn--sm" type="button" data-open="#upload-modal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+              上传文档
+            </button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="table table--zebra">
+              <thead>
+                <tr>
+                  <th class="col-check"><input class="check" type="checkbox" aria-label="全选" data-select-all="#doc-rows"></th>
+                  <th class="col-name-36">文档</th>
+                  <th>类型</th>
+                  <th class="ta-r">大小</th>
+                  <th class="ta-r">分段</th>
+                  <th>状态</th>
+                  <th>上传者</th>
+                  <th>上传时间</th>
+                  <th class="col-actions">操作</th>
+                </tr>
+              </thead>
+              <tbody id="doc-rows">
+                <tr data-search-text="辰光平台使用手册 v4.2 dc_8801 PDF 就绪">
+                  <td><input class="check" type="checkbox" aria-label="选择 辰光平台使用手册 v4.2.pdf" data-row-check></td>
+                  <td>
+                    <div class="cell-lead">
+                      <span class="kind-icon kind-icon--aqua"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6"/><path d="M9 13h6M9 17h4"/></svg></span>
+                      <span>
+                        <span class="cell-lead__name">辰光平台使用手册 v4.2.pdf</span>
+                        <span class="cell-lead__sub mono">dc_8801</span>
+                      </span>
+                    </div>
+                  </td>
+                  <td><span class="tag">PDF</span></td>
+                  <td class="mono ta-r nowrap">18.4 MB</td>
+                  <td class="num ta-r">642</td>
+                  <td><span class="badge badge--run"><span class="badge__dot"></span>就绪</span></td>
+                  <td class="nowrap"><span class="row row--gap-2"><span class="avatar avatar--sm">张</span>张岚</span></td>
+                  <td class="nowrap"><span class="mono">2026-12-17 10:12</span></td>
+                  <td>
+                    <div class="row-actions">
+                      <button class="icon-btn tip" type="button" data-tip="预览" aria-label="预览">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                      </button>
+                      <button class="icon-btn tip" type="button" data-tip="重新解析" aria-label="重新解析">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                      </button>
+                      <button class="icon-btn icon-btn--danger tip" type="button" data-tip="删除" aria-label="删除">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr data-search-text="API 接入指南 dc_8802 Markdown 就绪">
+                  <td><input class="check" type="checkbox" aria-label="选择 API 接入指南.md" data-row-check></td>
+                  <td>
+                    <div class="cell-lead">
+                      <span class="kind-icon kind-icon--aqua"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6"/><path d="M9 13h6M9 17h4"/></svg></span>
+                      <span>
+                        <span class="cell-lead__name">API 接入指南.md</span>
+                        <span class="cell-lead__sub mono">dc_8802</span>
+                      </span>
+                    </div>
+                  </td>
+                  <td><span class="tag">Markdown</span></td>
+                  <td class="mono ta-r nowrap">284 KB</td>
+                  <td class="num ta-r">96</td>
+                  <td><span class="badge badge--run"><span class="badge__dot"></span>就绪</span></td>
+                  <td class="nowrap"><span class="row row--gap-2"><span class="avatar avatar--sm avatar--aqua">李</span>李昀</span></td>
+                  <td class="nowrap"><span class="mono">2026-12-17 09:48</span></td>
+                  <td>
+                    <div class="row-actions">
+                      <button class="icon-btn tip" type="button" data-tip="预览" aria-label="预览">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                      </button>
+                      <button class="icon-btn tip" type="button" data-tip="重新解析" aria-label="重新解析">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                      </button>
+                      <button class="icon-btn icon-btn--danger tip" type="button" data-tip="删除" aria-label="删除">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr data-search-text="部署架构说明 dc_8803 Word 就绪">
+                  <td><input class="check" type="checkbox" aria-label="选择 部署架构说明.docx" data-row-check></td>
+                  <td>
+                    <div class="cell-lead">
+                      <span class="kind-icon kind-icon--aqua"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6"/><path d="M9 13h6M9 17h4"/></svg></span>
+                      <span>
+                        <span class="cell-lead__name">部署架构说明.docx</span>
+                        <span class="cell-lead__sub mono">dc_8803</span>
+                      </span>
+                    </div>
+                  </td>
+                  <td><span class="tag">Word</span></td>
+                  <td class="mono ta-r nowrap">4.2 MB</td>
+                  <td class="num ta-r">218</td>
+                  <td><span class="badge badge--run"><span class="badge__dot"></span>就绪</span></td>
+                  <td class="nowrap"><span class="row row--gap-2"><span class="avatar avatar--sm avatar--slate">王</span>王铭</span></td>
+                  <td class="nowrap"><span class="mono">2026-12-16 18:30</span></td>
+                  <td>
+                    <div class="row-actions">
+                      <button class="icon-btn tip" type="button" data-tip="预览" aria-label="预览">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                      </button>
+                      <button class="icon-btn tip" type="button" data-tip="重新解析" aria-label="重新解析">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                      </button>
+                      <button class="icon-btn icon-btn--danger tip" type="button" data-tip="删除" aria-label="删除">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr data-search-text="常见问题汇总 dc_8804 表格 处理中">
+                  <td><input class="check" type="checkbox" aria-label="选择 常见问题汇总.xlsx" data-row-check></td>
+                  <td>
+                    <div class="cell-lead">
+                      <span class="kind-icon kind-icon--aqua"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6"/><path d="M9 13h6M9 17h4"/></svg></span>
+                      <span>
+                        <span class="cell-lead__name">常见问题汇总.xlsx</span>
+                        <span class="cell-lead__sub mono">dc_8804</span>
+                      </span>
+                    </div>
+                  </td>
+                  <td><span class="tag">表格</span></td>
+                  <td class="mono ta-r nowrap">1.6 MB</td>
+                  <td class="num ta-r">148</td>
+                  <td><span class="badge badge--info"><span class="badge__dot"></span>处理中</span></td>
+                  <td class="nowrap"><span class="row row--gap-2"><span class="avatar avatar--sm">张</span>张岚</span></td>
+                  <td class="nowrap"><span class="mono">2026-12-16 15:04</span></td>
+                  <td>
+                    <div class="row-actions">
+                      <button class="icon-btn tip" type="button" data-tip="预览" aria-label="预览">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                      </button>
+                      <button class="icon-btn tip" type="button" data-tip="重新解析" aria-label="重新解析">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                      </button>
+                      <button class="icon-btn icon-btn--danger tip" type="button" data-tip="删除" aria-label="删除">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr data-search-text="安全合规白皮书 dc_8805 PDF 需处理">
+                  <td><input class="check" type="checkbox" aria-label="选择 安全合规白皮书.pdf" data-row-check></td>
+                  <td>
+                    <div class="cell-lead">
+                      <span class="kind-icon kind-icon--aqua"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6"/><path d="M9 13h6M9 17h4"/></svg></span>
+                      <span>
+                        <span class="cell-lead__name">安全合规白皮书.pdf</span>
+                        <span class="cell-lead__sub mono">dc_8805</span>
+                      </span>
+                    </div>
+                  </td>
+                  <td><span class="tag">PDF</span></td>
+                  <td class="mono ta-r nowrap">22.8 MB</td>
+                  <td class="num ta-r">—</td>
+                  <td><span class="badge badge--warn"><span class="badge__dot"></span>需处理</span></td>
+                  <td class="nowrap"><span class="row row--gap-2"><span class="avatar avatar--sm avatar--slate">陈</span>陈叙</span></td>
+                  <td class="nowrap"><span class="mono">2026-12-15 11:26</span></td>
+                  <td>
+                    <div class="row-actions">
+                      <button class="icon-btn tip" type="button" data-tip="预览" aria-label="预览">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                      </button>
+                      <button class="icon-btn tip" type="button" data-tip="重新解析" aria-label="重新解析">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                      </button>
+                      <button class="icon-btn icon-btn--danger tip" type="button" data-tip="删除" aria-label="删除">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr data-search-text="客户案例集 dc_8806 压缩包 待处理">
+                  <td><input class="check" type="checkbox" aria-label="选择 客户案例集.zip" data-row-check></td>
+                  <td>
+                    <div class="cell-lead">
+                      <span class="kind-icon kind-icon--aqua"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6"/><path d="M9 13h6M9 17h4"/></svg></span>
+                      <span>
+                        <span class="cell-lead__name">客户案例集.zip</span>
+                        <span class="cell-lead__sub mono">dc_8806</span>
+                      </span>
+                    </div>
+                  </td>
+                  <td><span class="tag">压缩包</span></td>
+                  <td class="mono ta-r nowrap">48.2 MB</td>
+                  <td class="num ta-r">—</td>
+                  <td><span class="badge badge--plain"><span class="badge__dot"></span>待处理</span></td>
+                  <td class="nowrap"><span class="row row--gap-2"><span class="avatar avatar--sm avatar--aqua">李</span>李昀</span></td>
+                  <td class="nowrap"><span class="mono">2026-12-15 09:10</span></td>
+                  <td>
+                    <div class="row-actions">
+                      <button class="icon-btn tip" type="button" data-tip="预览" aria-label="预览">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                      </button>
+                      <button class="icon-btn tip" type="button" data-tip="重新解析" aria-label="重新解析">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                      </button>
+                      <button class="icon-btn icon-btn--danger tip" type="button" data-tip="删除" aria-label="删除">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pager">
+            <span class="pager__info">共 <b class="mono">128</b> 份 · 每页 20 条</span>
+            <nav class="pager__nav" aria-label="分页">
+              <button class="pager__btn" type="button" aria-disabled="true" aria-label="上一页">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <button class="pager__btn pager__btn--active" type="button">1</button>
+              <button class="pager__btn" type="button">2</button>
+              <button class="pager__btn" type="button">3</button>
+              <button class="pager__btn" type="button" aria-label="下一页">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </nav>
+          </div>
+        </div>
+
+        <!-- 分段 -->
+        <div class="hidden" data-panel="segments">
+          <div class="panel__body">
+            <div class="stack stack--gap-4">
+
+              <div class="panel">
+                <div class="panel__head panel__head--plain">
+                  <div class="grow">
+                    <p class="t-strong">分段 <span class="mono">sg_901</span> <span class="tag">#1</span></p>
+                    <p class="t-xs t-muted">来源 辰光平台使用手册 v4.2.pdf · 章节 1.1 平台构成</p>
+                  </div>
+                  <div class="panel__actions">
+                    <span class="t-xs t-muted"><b class="mono">412</b> 字符 · 命中 <b class="mono">128</b></span>
+                    <button class="btn btn--quiet btn--sm" type="button">编辑</button>
+                  </div>
+                </div>
+                <div class="panel__body panel__body--tight">
+                  <p class="t-sm prose">辰光 Agent 平台由编排控制台、知识中枢与运行时引擎三部分构成。控制台负责 Agent 的配置、发布与监控；知识中枢统一管理文档、分段与向量索引；运行时引擎承担模型路由、工具调用与上下文装配。</p>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="panel__head panel__head--plain">
+                  <div class="grow">
+                    <p class="t-strong">分段 <span class="mono">sg_902</span> <span class="tag">#2</span></p>
+                    <p class="t-xs t-muted">来源 辰光平台使用手册 v4.2.pdf · 章节 3.2 分段策略</p>
+                  </div>
+                  <div class="panel__actions">
+                    <span class="t-xs t-muted"><b class="mono">286</b> 字符 · 命中 <b class="mono">96</b></span>
+                    <button class="btn btn--quiet btn--sm" type="button">编辑</button>
+                  </div>
+                </div>
+                <div class="panel__body panel__body--tight">
+                  <p class="t-sm prose">创建知识库时需选择分段策略。固定长度分段适合结构松散的长文档，语义分段适合章节清晰的规范文本；分段长度建议控制在 300 至 600 字符，重叠比例 10% 至 20%，以兼顾召回率与上下文完整性。</p>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="panel__head panel__head--plain">
+                  <div class="grow">
+                    <p class="t-strong">分段 <span class="mono">sg_903</span> <span class="tag">#3</span></p>
+                    <p class="t-xs t-muted">来源 辰光平台使用手册 v4.2.pdf · 章节 4.1 检索策略</p>
+                  </div>
+                  <div class="panel__actions">
+                    <span class="t-xs t-muted"><b class="mono">508</b> 字符 · 命中 <b class="mono">214</b></span>
+                    <button class="btn btn--quiet btn--sm" type="button">编辑</button>
+                  </div>
+                </div>
+                <div class="panel__body panel__body--tight">
+                  <p class="t-sm prose">检索策略提供向量检索、关键词检索与混合检索三种模式。混合检索通过倒数排名融合（RRF）合并两路结果，在专业术语密集的场景下召回表现优于单一模式；重排模型可进一步提升前 5 条结果的准确率。</p>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="panel__head panel__head--plain">
+                  <div class="grow">
+                    <p class="t-strong">分段 <span class="mono">sg_904</span> <span class="tag">#4</span></p>
+                    <p class="t-xs t-muted">来源 API 接入指南.md · 章节 2.3 文档处理</p>
+                  </div>
+                  <div class="panel__actions">
+                    <span class="t-xs t-muted"><b class="mono">364</b> 字符 · 命中 <b class="mono">42</b></span>
+                    <button class="btn btn--quiet btn--sm" type="button">编辑</button>
+                  </div>
+                </div>
+                <div class="panel__body panel__body--tight">
+                  <p class="t-sm prose">文档上传后进入解析队列，依次执行格式识别、文本抽取、分段与向量化。单文档处理通常在 30 秒内完成，超过 200 页的文档建议拆分上传，避免单次任务超时。</p>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="panel__head panel__head--plain">
+                  <div class="grow">
+                    <p class="t-strong">分段 <span class="mono">sg_905</span> <span class="tag">#5</span></p>
+                    <p class="t-xs t-muted">来源 常见问题汇总.xlsx · 章节 5 排障</p>
+                  </div>
+                  <div class="panel__actions">
+                    <span class="t-xs t-muted"><b class="mono">244</b> 字符 · 命中 <b class="mono">71</b></span>
+                    <button class="btn btn--quiet btn--sm" type="button">编辑</button>
+                  </div>
+                </div>
+                <div class="panel__body panel__body--tight">
+                  <p class="t-sm prose">处理失败的文档可在列表中执行重试。若连续两次失败，请检查文件是否加密、是否包含扫描图片，必要时先转换为可检索的 PDF 再上传。</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          <div class="pager">
+            <span class="pager__info">共 <b class="mono">8,420</b> 条 · 每页 20 条</span>
+            <nav class="pager__nav" aria-label="分页">
+              <button class="pager__btn" type="button" aria-disabled="true" aria-label="上一页">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <button class="pager__btn pager__btn--active" type="button">1</button>
+              <button class="pager__btn" type="button">2</button>
+              <button class="pager__btn" type="button" aria-label="下一页">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </nav>
+          </div>
+        </div>
+
+        <!-- 检索测试 -->
+        <div class="hidden" data-panel="retrieve">
+          <div class="panel__body">
+            <div class="split split--wide">
+
+              <!-- 左：查询与结果 -->
+              <div class="stack stack--gap-5">
+                <div class="panel">
+                  <div class="panel__head panel__head--plain">
+                    <div>
+                      <h2 class="panel__title">查询</h2>
+                      <p class="panel__sub">输入自然语言问题，模拟 Agent 的检索装配</p>
+                    </div>
+                  </div>
+                  <div class="panel__body panel__body--tight">
+                    <div class="stack stack--gap-4">
+                      <div class="field">
+                        <label class="field__label" for="rt-q">检索内容</label>
+                        <input class="input" id="rt-q" type="text" value="分段长度和重叠比例建议是多少？">
+                      </div>
+                      <div class="row row--gap-2">
+                        <button class="btn btn--primary" type="button">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                          执行检索
+                        </button>
+                        <button class="btn btn--outline" type="button">清空</button>
+                        <span class="t-xs t-muted ml-auto">上次检索 2 分钟前 · 命中 <b class="mono">5</b> 条 · 用时 <b class="mono">128 ms</b></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="panel">
+                  <div class="panel__head panel__head--plain">
+                    <div>
+                      <h2 class="panel__title">检索结果</h2>
+                      <p class="panel__sub">混合检索（RRF）· Top K 5 · 已重排</p>
+                    </div>
+                  </div>
+                  <div class="panel__body">
+                    <div class="stack stack--gap-4">
+
+                      <div class="panel">
+                        <div class="panel__head panel__head--plain">
+                          <div class="grow">
+                            <p class="t-strong">分段 <span class="mono">sg_902</span></p>
+                            <p class="t-xs t-muted">来源 辰光平台使用手册 v4.2.pdf · 章节 3.2 分段策略</p>
+                          </div>
+                          <div class="panel__actions">
+                            <span class="badge badge--info">相似度 <b class="mono">0.91</b></span>
+                          </div>
+                        </div>
+                        <div class="panel__body panel__body--tight">
+                          <p class="t-sm prose">创建知识库时需选择分段策略。固定长度分段适合结构松散的长文档，语义分段适合章节清晰的规范文本；分段长度建议控制在 300 至 600 字符，重叠比例 10% 至 20%，以兼顾召回率与上下文完整性。</p>
+                        </div>
+                      </div>
+
+                      <div class="panel">
+                        <div class="panel__head panel__head--plain">
+                          <div class="grow">
+                            <p class="t-strong">分段 <span class="mono">sg_903</span></p>
+                            <p class="t-xs t-muted">来源 辰光平台使用手册 v4.2.pdf · 章节 4.1 检索策略</p>
+                          </div>
+                          <div class="panel__actions">
+                            <span class="badge badge--info">相似度 <b class="mono">0.78</b></span>
+                          </div>
+                        </div>
+                        <div class="panel__body panel__body--tight">
+                          <p class="t-sm prose">检索策略提供向量检索、关键词检索与混合检索三种模式。混合检索通过倒数排名融合（RRF）合并两路结果，在专业术语密集的场景下召回表现优于单一模式；重排模型可进一步提升前 5 条结果的准确率。</p>
+                        </div>
+                      </div>
+
+                      <div class="panel">
+                        <div class="panel__head panel__head--plain">
+                          <div class="grow">
+                            <p class="t-strong">分段 <span class="mono">sg_901</span></p>
+                            <p class="t-xs t-muted">来源 辰光平台使用手册 v4.2.pdf · 章节 1.1 平台构成</p>
+                          </div>
+                          <div class="panel__actions">
+                            <span class="badge badge--plain">相似度 <b class="mono">0.62</b></span>
+                          </div>
+                        </div>
+                        <div class="panel__body panel__body--tight">
+                          <p class="t-sm prose">辰光 Agent 平台由编排控制台、知识中枢与运行时引擎三部分构成。控制台负责 Agent 的配置、发布与监控；知识中枢统一管理文档、分段与向量索引；运行时引擎承担模型路由、工具调用与上下文装配。</p>
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+                  <div class="panel__foot">
+                    <span class="t-xs t-muted">仅展示前 3 条，已按重排得分排序</span>
+                    <a class="link-action ml-auto" href="13-conversations.html">在对话日志中查看完整轨迹</a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 右栏 -->
+              <div class="stack stack--gap-5">
+
+                <section class="panel">
+                  <div class="panel__head panel__head--plain">
+                    <h2 class="panel__title">检索设置</h2>
+                  </div>
+                  <div class="panel__body panel__body--tight">
+                    <div class="stack stack--gap-4">
+                      <div class="field">
+                        <label class="field__label" for="rt-mode">检索模式</label>
+                        <select class="select" id="rt-mode">
+                          <option>向量检索</option>
+                          <option selected>混合检索（向量 + 关键词，RRF 融合）</option>
+                          <option>关键词检索</option>
+                        </select>
+                      </div>
+                      <div class="grid grid--2 tight-gap">
+                        <div class="field">
+                          <label class="field__label" for="rt-topk">Top K</label>
+                          <input class="input mono" id="rt-topk" type="text" value="5">
+                        </div>
+                        <div class="field">
+                          <label class="field__label" for="rt-thres">相似度阈值</label>
+                          <input class="input mono" id="rt-thres" type="text" value="0.72">
+                        </div>
+                      </div>
+                      <div class="field">
+                        <span class="field__label">混合权重（向量 : 关键词）</span>
+                        <input class="slider" type="range" min="0" max="100" value="65" aria-label="混合权重">
+                        <span class="t-xs t-muted">当前 <b class="mono">0.65</b> : <b class="mono">0.35</b></span>
+                      </div>
+                      <div class="set-row">
+                        <div class="set-row__text">
+                          <p class="set-row__title">启用重排模型</p>
+                          <p class="set-row__desc">对召回结果二次排序，会增加约 180ms 延迟。</p>
+                        </div>
+                        <div class="set-row__control">
+                          <span class="badge badge--run" id="rt-rerank">已启用</span>
+                          <label class="switch"><input type="checkbox" checked data-switch-label="#rt-rerank" data-on="已启用" data-off="已停用"><span class="switch__track"></span><span class="switch__thumb"></span></label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="panel">
+                  <div class="panel__head panel__head--plain">
+                    <h2 class="panel__title">命中统计</h2>
+                    <div class="panel__actions">
+                      <span class="t-xs t-muted">本库 · 近 7 天</span>
+                    </div>
+                  </div>
+                  <div class="panel__body panel__body--tight">
+                    <div class="stack stack--gap-4">
+                      <dl class="stack stack--gap-3">
+                        <div class="stat-mini"><dt>召回分段</dt><dd>5</dd></div>
+                        <div class="stat-mini"><dt>平均相似度</dt><dd>0.74</dd></div>
+                        <div class="stat-mini"><dt>重排后 Top1</dt><dd>0.91</dd></div>
+                        <div class="stat-mini"><dt>平均耗时</dt><dd>128 ms</dd></div>
+                      </dl>
+
+                      <hr class="divider">
+
+                      <div class="stack stack--gap-3">
+                        <div>
+                          <div class="row row--between mb-2">
+                            <span class="t-xs t-muted">向量召回覆盖</span>
+                            <span class="mono t-xs">86.2%</span>
+                          </div>
+                          <div class="meter"><div class="meter__fill bar-82"></div></div>
+                        </div>
+                        <div>
+                          <div class="row row--between mb-2">
+                            <span class="t-xs t-muted">关键词召回覆盖</span>
+                            <span class="mono t-xs">54.8%</span>
+                          </div>
+                          <div class="meter"><div class="meter__fill meter__fill--aqua bar-64"></div></div>
+                        </div>
+                        <div>
+                          <div class="row row--between mb-2">
+                            <span class="t-xs t-muted">重排命中率</span>
+                            <span class="mono t-xs">91.0%</span>
+                          </div>
+                          <div class="meter"><div class="meter__fill meter__fill--mint bar-82"></div></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="panel">
+                  <div class="panel__head panel__head--plain">
+                    <h2 class="panel__title">检索日志</h2>
+                  </div>
+                  <div class="panel__body panel__body--tight">
+                    <div class="log">
+                      <div class="log__row"><span class="log__time">10:42:18</span><span class="log__lvl log__lvl--ok">HIT</span><span>5 段 · 0.91 · 128 ms</span></div>
+                      <div class="log__row"><span class="log__time">10:38:04</span><span class="log__lvl log__lvl--ok">HIT</span><span>5 段 · 0.83 · 112 ms</span></div>
+                      <div class="log__row"><span class="log__time">10:31:47</span><span class="log__lvl log__lvl--info">RERANK</span><span>Top5 重排完成 · 提升 2 条</span></div>
+                      <div class="log__row"><span class="log__time">10:22:09</span><span class="log__lvl log__lvl--warn">MISS</span><span>相似度低于阈值 0.72，召回为空</span></div>
+                      <div class="log__row"><span class="log__time">10:15:33</span><span class="log__lvl log__lvl--ok">HIT</span><span>5 段 · 0.88 · 134 ms</span></div>
+                    </div>
+                  </div>
+                </section>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- 上传文档 -->
+<div class="overlay hidden" id="upload-modal" data-dismissible>
+  <div class="modal modal--wide" role="dialog" aria-modal="true" aria-labelledby="up-title">
+    <div class="modal__head">
+      <span class="modal__icon modal__icon--info">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+      </span>
+      <div>
+        <h2 class="modal__title" id="up-title">上传文档</h2>
+        <p class="modal__desc">上传后进入解析队列，依次执行格式识别、文本抽取、分段与向量化。</p>
+      </div>
+    </div>
+    <div class="modal__body">
+      <div class="stack stack--gap-3">
+        <div class="field">
+          <label class="field__label" for="up-file">文件</label>
+          <input class="input" id="up-file" type="text" value="辰光平台运营手册 v2.0.pdf" placeholder="选择或拖入文件">
+          <span class="field__hint">支持 PDF、Word、Markdown、表格与压缩包，单文件不超过 200 MB。</span>
+        </div>
+        <div class="grid grid--2 tight-gap">
+          <div class="field">
+            <label class="field__label" for="up-split">分段策略</label>
+            <select class="select" id="up-split">
+              <option selected>语义分段（按章节与语义边界）</option>
+              <option>固定长度分段（每 512 字符，重叠 15%）</option>
+              <option>按标题层级分段</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field__label" for="up-overlap">重叠比例</label>
+            <input class="input mono" id="up-overlap" type="text" value="15%">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal__foot">
+      <button class="btn btn--outline" type="button" data-close>取消</button>
+      <button class="btn btn--primary" type="button" data-close>开始上传</button>
+    </div>
+  </div>
+</div>
+
+<!-- 重建索引 -->
+<div class="overlay hidden" id="rebuild-modal" data-dismissible>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rb-index-title">
+    <div class="modal__head">
+      <span class="modal__icon modal__icon--info">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 8v5l3 2"/></svg>
+      </span>
+      <div>
+        <h2 class="modal__title" id="rb-index-title">重建索引</h2>
+        <p class="modal__desc">将对全部 8,420 条分段重新向量化，期间检索服务正常，新写入的文档会排队等待。</p>
+      </div>
+    </div>
+    <div class="modal__body">
+      <div class="stack stack--gap-3">
+        <div class="field">
+          <label class="field__label" for="rb-embed">向量模型</label>
+          <select class="select" id="rb-embed">
+            <option selected>bge-large-zh · 本地推理集群 · 512 维</option>
+            <option>text-embedding-3-large · OpenAI · 3072 维</option>
+          </select>
+        </div>
+        <p class="t-xs t-muted prose-note">重建预计耗时 <b class="mono">6 分 20 秒</b>，期间该库的检索结果保持旧索引，不会中断线上 Agent。</p>
+      </div>
+    </div>
+    <div class="modal__foot">
+      <button class="btn btn--outline" type="button" data-close>取消</button>
+      <button class="btn btn--primary" type="button" data-close>确认重建</button>
+    </div>
+  </div>
+</div>
+
+<!-- 删除知识库 -->
+<div class="overlay hidden" id="delete-kb" data-dismissible>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="del-kb-title">
+    <div class="modal__head">
+      <span class="modal__icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg>
+      </span>
+      <div>
+        <h2 class="modal__title" id="del-kb-title">删除知识库</h2>
+        <p class="modal__desc">删除后文档、分段与向量索引一并移除，引用该库的 Agent 将失去检索能力，且无法恢复。</p>
+      </div>
+    </div>
+    <div class="modal__body">
+      <p class="t-sm">请确认要删除的知识库：</p>
+      <p class="t-strong mt-2">产品手册知识库 <span class="mono t-muted">kb_01 · 128 文档 · 8,420 分段</span></p>
+      <p class="t-xs t-muted mt-3 prose-note">
+        当前有 2 个运行中的 Agent（智能客服助手、知识问答门户）引用该库，删除前建议先调整其编排配置。
+      </p>
+    </div>
+    <div class="modal__foot">
+      <button class="btn btn--outline" type="button" data-close>取消</button>
+      <button class="btn btn--danger-solid" type="button" data-close>确认删除</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/mock-data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>辰光 Agent — 工具管理</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ============ 导航轨 ============ -->
+  <aside class="rail">
+    <a class="rail__brand" href="02-dashboard.html">
+      <svg class="rail__mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="25" height="25" rx="7" stroke="#2a6a94"/>
+        <path d="M5.5 17h15" stroke="#bcd9f6" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M8 17a5 5 0 0 1 10 0" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M13 5.5v2.2M6.6 8.2l1.6 1.6M19.4 8.2l-1.6 1.6" stroke="#bcd9f6" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span class="rail__name">辰光<em> AGENT</em></span>
+    </a>
+
+    <nav class="rail__scroll">
+      <a class="nav__item" href="02-dashboard.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        <span>工作台</span>
+      </a>
+
+      <p class="nav__label">构建</p>
+
+      <a class="nav__item" href="03-agents.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M9 13v2M15 13v2"/></svg>
+        <span>Agent 管理</span>
+        <span class="nav__count">10</span>
+      </a>
+
+      <a class="nav__item" href="06-models.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+        <span>模型管理</span>
+      </a>
+
+      <a class="nav__item" href="08-prompts.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6"/><path d="M9 13h6M9 17h4"/></svg>
+        <span>Prompt 管理</span>
+      </a>
+
+      <a class="nav__item" href="10-knowledge.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+        <span>知识库</span>
+      </a>
+
+      <a class="nav__item nav__item--active" href="12-tools.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg>
+        <span>工具管理</span>
+      </a>
+
+      <p class="nav__label">观测</p>
+
+      <a class="nav__item" href="13-conversations.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
+        <span>对话日志</span>
+      </a>
+
+      <a class="nav__item" href="14-analytics.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
+        <span>数据统计</span>
+      </a>
+
+      <p class="nav__label">治理</p>
+
+      <div class="nav__group">
+        <button class="nav__group-head" type="button" data-nav-group aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3M19 12h3M12 2v3M12 19v3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>系统管理</span>
+          <svg class="nav__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <div class="nav__sub">
+          <a class="nav__item" href="15-users.html"><span>用户管理</span></a>
+          <a class="nav__item" href="16-roles.html"><span>角色管理</span></a>
+          <a class="nav__item" href="17-permissions.html"><span>权限管理</span></a>
+          <a class="nav__item" href="18-api-keys.html"><span>API 密钥</span></a>
+          <a class="nav__item" href="19-audit.html"><span>审计日志</span></a>
+          <a class="nav__item" href="20-alerts.html"><span>告警规则</span></a>
+          <a class="nav__item" href="21-settings.html"><span>系统配置</span></a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="rail__foot">
+      <button class="rail__user" type="button" data-dropdown="#user-menu">
+        <span class="avatar">周</span>
+        <span class="rail__user-meta">
+          <span class="rail__user-name">周庭安</span>
+          <span class="rail__user-role">超级管理员</span>
+        </span>
+      </button>
+      <div class="pop hidden user-pop-rail" id="user-menu">
+        <a class="pop__item" href="22-profile.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          个人中心
+        </a>
+        <a class="pop__item" href="23-personal-settings.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M2 12h3M19 12h3M12 2v3M12 19v3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/></svg>
+          个人设置
+        </a>
+        <div class="pop__sep"></div>
+        <a class="pop__item pop__item--danger" href="01-login.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+          退出登录
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ 主区 ============ -->
+  <div class="main">
+
+    <header class="topbar">
+      <nav class="crumbs" aria-label="面包屑">
+        <a href="02-dashboard.html">首页</a>
+        <span class="crumbs__sep">/</span>
+        <span class="crumbs__current">工具管理</span>
+      </nav>
+
+      <div class="topbar__right">
+        <label class="topbar__search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" placeholder="搜索 Agent、知识库、工具…" aria-label="全局搜索">
+          <kbd>/</kbd>
+        </label>
+        <button class="icon-btn" type="button" aria-label="通知">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+        </button>
+        <button class="icon-btn" type="button" aria-label="帮助">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4v.3M12 17h.01"/></svg>
+        </button>
+        <span class="avatar avatar--navy">周</span>
+      </div>
+    </header>
+
+    <main class="canvas">
+
+      <div class="page-head enter">
+        <div class="page-head__text">
+          <h1 class="t-display">工具管理</h1>
+          <p class="page-head__sub">统一注册和管理内置工具、HTTP API 与自定义函数。工具供 Agent 装配调用，可在此查看调用表现、测试连通性并控制启停。</p>
+        </div>
+        <div class="page-head__actions">
+          <button class="btn btn--primary" type="button" data-open="#new-tool" data-permission="tool:create">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+            注册工具
+          </button>
+        </div>
+      </div>
+
+      <section class="kpi enter mb-5" aria-label="工具指标">
+        <div class="kpi__item">
+          <p class="kpi__label">工具总数</p>
+          <p class="kpi__value num">8<small>个</small></p>
+          <p class="kpi__foot"><span class="delta delta--flat">持平</span> 近 7 天</p>
+          <span class="spark" data-spark="agents" data-spark-color="var(--brand)"></span>
+        </div>
+        <div class="kpi__item">
+          <p class="kpi__label">启用中</p>
+          <p class="kpi__value num">6<small>个</small></p>
+          <p class="kpi__foot"><span class="delta delta--flat">75%</span> 启用率</p>
+          <span class="spark" data-spark="calls" data-spark-color="var(--aqua)"></span>
+        </div>
+        <div class="kpi__item">
+          <p class="kpi__label">近 7 天调用</p>
+          <p class="kpi__value num">61,950<small>次</small></p>
+          <p class="kpi__foot"><span class="delta delta--up">+8.6%</span> 较上周</p>
+          <span class="spark" data-spark="tokens" data-spark-color="var(--mint)"></span>
+        </div>
+        <div class="kpi__item">
+          <p class="kpi__label">平均成功率</p>
+          <p class="kpi__value num">98.5<small>%</small></p>
+          <p class="kpi__foot"><span class="delta delta--up">+0.3%</span> 较上周</p>
+          <span class="spark" data-spark="latency" data-spark-color="var(--brand)"></span>
+        </div>
+      </section>
+
+      <section class="panel enter">
+        <!-- 筛选栏 -->
+        <div class="filters">
+          <div class="chip-set" data-chip-set="#tool-rows" data-count-target="#tool-count">
+            <button class="chip chip--active" type="button" data-value="all" aria-pressed="true">全部<span class="chip__n">8</span></button>
+            <button class="chip" type="button" data-value="builtin" aria-pressed="false">内置<span class="chip__n">2</span></button>
+            <button class="chip" type="button" data-value="http" aria-pressed="false">HTTP API<span class="chip__n">4</span></button>
+            <button class="chip" type="button" data-value="function" aria-pressed="false">自定义函数<span class="chip__n">0</span></button>
+            <button class="chip" type="button" data-value="disabled" aria-pressed="false">已禁用<span class="chip__n">2</span></button>
+          </div>
+
+          <label class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" placeholder="按名称、ID 或端点搜索" aria-label="搜索工具" data-search-target="#tool-rows">
+          </label>
+
+          <div class="filters__spacer"></div>
+
+          <button class="btn btn--outline btn--sm" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M6 12h12M10 18h4"/></svg>
+            筛选
+          </button>
+          <button class="btn btn--outline btn--sm" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+            导出
+          </button>
+        </div>
+
+        <!-- 批量操作条 -->
+        <div class="bulk-bar hidden" data-bulk-bar>
+          <span>已选择 <b data-bulk-count>0</b> 项</span>
+          <button class="btn btn--outline btn--sm" type="button" data-permission="tool:enable">批量启用</button>
+          <button class="btn btn--outline btn--sm" type="button" data-permission="tool:disable">批量禁用</button>
+          <button class="btn btn--outline btn--sm" type="button" data-permission="tool:delete">批量删除</button>
+          <button class="btn btn--quiet btn--sm" type="button">取消选择</button>
+        </div>
+
+        <!-- 数据表 -->
+        <div class="table-wrap">
+          <table class="table table--zebra">
+            <thead>
+              <tr>
+                <th class="col-check"><input class="check" type="checkbox" aria-label="全选" data-select-all="#tool-rows"></th>
+                <th>名称</th>
+                <th>类型</th>
+                <th>状态</th>
+                <th class="ta-r">近 7 天调用</th>
+                <th>成功率</th>
+                <th class="ta-r">平均延迟</th>
+                <th>创建者</th>
+                <th class="col-actions">操作</th>
+              </tr>
+            </thead>
+            <tbody id="tool-rows">
+              <tr data-state="builtin" data-search-text="网页搜索 tl_01 内置 GET /tools/web-search 平台内置 已启用">
+                <td><input class="check" type="checkbox" aria-label="选择 网页搜索" data-row-check></td>
+                <td>
+                  <div class="cell-lead">
+                    <span class="kind-icon kind-icon--navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg></span>
+                    <span class="stack">
+                      <span class="row row--gap-2">
+                        <span class="cell-lead__name">网页搜索</span>
+                        <span class="badge badge--plain">内置</span>
+                      </span>
+                      <span class="cell-lead__sub mono">tl_01 · GET /tools/web-search</span>
+                    </span>
+                  </div>
+                </td>
+                <td><span class="tag">内置</span></td>
+                <td><span class="badge badge--run"><span class="badge__dot"></span>已启用</span></td>
+                <td class="num ta-r">24,810</td>
+                <td class="num">99.6%</td>
+                <td class="num ta-r">820 ms</td>
+                <td>平台内置</td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="查看详情" aria-label="查看详情">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                    <button class="icon-btn tip" type="button" data-tip="测试调用" aria-label="测试调用" data-permission="tool:test">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m7 4 13 8-13 8V4Z"/></svg>
+                    </button>
+                    <button class="icon-btn tip" type="button" data-tip="禁用" aria-label="禁用" data-permission="tool:disable">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg>
+                    </button>
+                    <button class="icon-btn tip icon-btn--danger" type="button" data-tip="删除" aria-label="删除" data-permission="tool:delete">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6M14 11v6"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-state="http" data-search-text="天气查询 tl_02 HTTP GET https://api.weather.local/v3/now 张岚 已启用">
+                <td><input class="check" type="checkbox" aria-label="选择 天气查询" data-row-check></td>
+                <td>
+                  <div class="cell-lead">
+                    <span class="kind-icon kind-icon--aqua"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/></svg></span>
+                    <span class="stack">
+                      <span class="row row--gap-2">
+                        <span class="cell-lead__name">天气查询</span>
+                        <span class="badge badge--info">HTTP</span>
+                      </span>
+                      <span class="cell-lead__sub mono">tl_02 · GET https://api.weather.local/v3/now</span>
+                    </span>
+                  </div>
+                </td>
+                <td><span class="tag">HTTP</span></td>
+                <td><span class="badge badge--run"><span class="badge__dot"></span>已启用</span></td>
+                <td class="num ta-r">6,180</td>
+                <td class="num">98.8%</td>
+                <td class="num ta-r">210 ms</td>
+                <td>张岚</td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="查看详情" aria-label="查看详情">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                    <button class="icon-btn tip" type="button" data-tip="测试调用" aria-label="测试调用" data-permission="tool:test">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m7 4 13 8-13 8V4Z"/></svg>
+                    </button>
+                    <button class="icon-btn tip" type="button" data-tip="禁用" aria-label="禁用" data-permission="tool:disable">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg>
+                    </button>
+                    <button class="icon-btn tip icon-btn--danger" type="button" data-tip="删除" aria-label="删除" data-permission="tool:delete">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6M14 11v6"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-state="http" data-search-text="订单系统查询 tl_03 HTTP POST https://oms.internal/api/order/query 李昀 已启用">
+                <td><input class="check" type="checkbox" aria-label="选择 订单系统查询" data-row-check></td>
+                <td>
+                  <div class="cell-lead">
+                    <span class="kind-icon kind-icon--aqua"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/></svg></span>
+                    <span class="stack">
+                      <span class="row row--gap-2">
+                        <span class="cell-lead__name">订单系统查询</span>
+                        <span class="badge badge--info">HTTP</span>
+                      </span>
+                      <span class="cell-lead__sub mono">tl_03 · POST https://oms.internal/api/order/query</span>
+                    </span>
+                  </div>
+                </td>
+                <td><span class="tag">HTTP</span></td>
+                <td><span class="badge badge--run"><span class="badge__dot"></span>已启用</span></td>
+                <td class="num ta-r">18,420</td>
+                <td class="num">99.1%</td>
+                <td class="num ta-r">460 ms</td>
+                <td>李昀</td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="查看详情" aria-label="查看详情">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                    <button class="icon-btn tip" type="button" data-tip="测试调用" aria-label="测试调用" data-permission="tool:test">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m7 4 13 8-13 8V4Z"/></svg>
+                    </button>
+                    <button class="icon-btn tip" type="button" data-tip="禁用" aria-label="禁用" data-permission="tool:disable">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg>
+                    </button>
+                    <button class="icon-btn tip icon-btn--danger" type="button" data-tip="删除" aria-label="删除" data-permission="tool:delete">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6M14 11v6"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-state="builtin" data-search-text="Python 沙箱 tl_04 内置 POST /tools/sandbox 平台内置 已启用">
+                <td><input class="check" type="checkbox" aria-label="选择 Python 沙箱" data-row-check></td>
+                <td>
+                  <div class="cell-lead">
+                    <span class="kind-icon kind-icon--navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg></span>
+                    <span class="stack">
+                      <span class="row row--gap-2">
+                        <span class="cell-lead__name">Python 沙箱</span>
+                        <span class="badge badge--plain">内置</span>
+                      </span>
+                      <span class="cell-lead__sub mono">tl_04 · POST /tools/sandbox</span>
+                    </span>
+                  </div>
+                </td>
+                <td><span class="tag">内置</span></td>
+                <td><span class="badge badge--run"><span class="badge__dot"></span>已启用</span></td>
+                <td class="num ta-r">3,290</td>
+                <td class="num ic-amber">96.2%</td>
+                <td class="num ta-r">1,480 ms</td>
+                <td>平台内置</td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="查看详情" aria-label="查看详情">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                    <button class="icon-btn tip" type="button" data-tip="测试调用" aria-label="测试调用" data-permission="tool:test">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m7 4 13 8-13 8V4Z"/></svg>
+                    </button>
+                    <button class="icon-btn tip" type="button" data-tip="禁用" aria-label="禁用" data-permission="tool:disable">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg>
+                    </button>
+                    <button class="icon-btn tip icon-btn--danger" type="button" data-tip="删除" aria-label="删除" data-permission="tool:delete">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6M14 11v6"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-state="disabled" data-search-text="SQL 只读查询 tl_05 数据库 POST mysql://bi-readonly 王铭 已禁用">
+                <td><input class="check" type="checkbox" aria-label="选择 SQL 只读查询" data-row-check></td>
+                <td>
+                  <div class="cell-lead">
+                    <span class="kind-icon kind-icon--mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span>
+                    <span class="stack">
+                      <span class="row row--gap-2">
+                        <span class="cell-lead__name">SQL 只读查询</span>
+                        <span class="badge badge--published">数据库</span>
+                      </span>
+                      <span class="cell-lead__sub mono">tl_05 · POST mysql://bi-readonly</span>
+                    </span>
+                  </div>
+                </td>
+                <td><span class="tag">数据库</span></td>
+                <td><span class="badge badge--draft"><span class="badge__dot"></span>已禁用</span></td>
+                <td class="num ta-r">940</td>
+                <td class="num">100.0%</td>
+                <td class="num ta-r">320 ms</td>
+                <td>王铭</td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="查看详情" aria-label="查看详情">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                    <button class="icon-btn tip" type="button" data-tip="测试调用" aria-label="测试调用" data-permission="tool:test">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m7 4 13 8-13 8V4Z"/></svg>
+                    </button>
+                    <button class="icon-btn tip" type="button" data-tip="启用" aria-label="启用" data-permission="tool:enable">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg>
+                    </button>
+                    <button class="icon-btn tip icon-btn--danger" type="button" data-tip="删除" aria-label="删除" data-permission="tool:delete">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6M14 11v6"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-state="http" data-search-text="邮件发送 tl_06 HTTP POST https://mail.internal/send 张岚 已启用">
+                <td><input class="check" type="checkbox" aria-label="选择 邮件发送" data-row-check></td>
+                <td>
+                  <div class="cell-lead">
+                    <span class="kind-icon kind-icon--aqua"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/></svg></span>
+                    <span class="stack">
+                      <span class="row row--gap-2">
+                        <span class="cell-lead__name">邮件发送</span>
+                        <span class="badge badge--info">HTTP</span>
+                      </span>
+                      <span class="cell-lead__sub mono">tl_06 · POST https://mail.internal/send</span>
+                    </span>
+                  </div>
+                </td>
+                <td><span class="tag">HTTP</span></td>
+                <td><span class="badge badge--run"><span class="badge__dot"></span>已启用</span></td>
+                <td class="num ta-r">2,160</td>
+                <td class="num">99.8%</td>
+                <td class="num ta-r">640 ms</td>
+                <td>张岚</td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="查看详情" aria-label="查看详情">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                    <button class="icon-btn tip" type="button" data-tip="测试调用" aria-label="测试调用" data-permission="tool:test">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m7 4 13 8-13 8V4Z"/></svg>
+                    </button>
+                    <button class="icon-btn tip" type="button" data-tip="禁用" aria-label="禁用" data-permission="tool:disable">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg>
+                    </button>
+                    <button class="icon-btn tip icon-btn--danger" type="button" data-tip="删除" aria-label="删除" data-permission="tool:delete">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6M14 11v6"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-state="http" data-search-text="企业微信通知 tl_07 HTTP POST https://qyapi.weixin.qq.com/send 李昀 已启用">
+                <td><input class="check" type="checkbox" aria-label="选择 企业微信通知" data-row-check></td>
+                <td>
+                  <div class="cell-lead">
+                    <span class="kind-icon kind-icon--aqua"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/></svg></span>
+                    <span class="stack">
+                      <span class="row row--gap-2">
+                        <span class="cell-lead__name">企业微信通知</span>
+                        <span class="badge badge--info">HTTP</span>
+                      </span>
+                      <span class="cell-lead__sub mono">tl_07 · POST https://qyapi.weixin.qq.com/send</span>
+                    </span>
+                  </div>
+                </td>
+                <td><span class="tag">HTTP</span></td>
+                <td><span class="badge badge--run"><span class="badge__dot"></span>已启用</span></td>
+                <td class="num ta-r">5,740</td>
+                <td class="num">99.9%</td>
+                <td class="num ta-r">180 ms</td>
+                <td>李昀</td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="查看详情" aria-label="查看详情">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                    <button class="icon-btn tip" type="button" data-tip="测试调用" aria-label="测试调用" data-permission="tool:test">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m7 4 13 8-13 8V4Z"/></svg>
+                    </button>
+                    <button class="icon-btn tip" type="button" data-tip="禁用" aria-label="禁用" data-permission="tool:disable">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg>
+                    </button>
+                    <button class="icon-btn tip icon-btn--danger" type="button" data-tip="删除" aria-label="删除" data-permission="tool:delete">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6M14 11v6"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-state="disabled" data-search-text="OCR 识别 tl_08 内置 POST /tools/ocr 平台内置 已禁用">
+                <td><input class="check" type="checkbox" aria-label="选择 OCR 识别" data-row-check></td>
+                <td>
+                  <div class="cell-lead">
+                    <span class="kind-icon kind-icon--navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg></span>
+                    <span class="stack">
+                      <span class="row row--gap-2">
+                        <span class="cell-lead__name">OCR 识别</span>
+                        <span class="badge badge--plain">内置</span>
+                      </span>
+                      <span class="cell-lead__sub mono">tl_08 · POST /tools/ocr</span>
+                    </span>
+                  </div>
+                </td>
+                <td><span class="tag">内置</span></td>
+                <td><span class="badge badge--draft"><span class="badge__dot"></span>已禁用</span></td>
+                <td class="num ta-r">410</td>
+                <td class="num ic-amber">94.4%</td>
+                <td class="num ta-r">2,260 ms</td>
+                <td>平台内置</td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="查看详情" aria-label="查看详情">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                    <button class="icon-btn tip" type="button" data-tip="测试调用" aria-label="测试调用" data-permission="tool:test">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m7 4 13 8-13 8V4Z"/></svg>
+                    </button>
+                    <button class="icon-btn tip" type="button" data-tip="启用" aria-label="启用" data-permission="tool:enable">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg>
+                    </button>
+                    <button class="icon-btn tip icon-btn--danger" type="button" data-tip="删除" aria-label="删除" data-permission="tool:delete">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6M14 11v6"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 分页 -->
+        <div class="pager">
+          <span class="pager__info">共 <b class="mono" id="tool-count">8</b> 条 · 每页 20 条</span>
+          <nav class="pager__nav" aria-label="分页">
+            <button class="pager__btn" type="button" aria-disabled="true" aria-label="上一页">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button class="pager__btn pager__btn--active" type="button">1</button>
+            <button class="pager__btn" type="button" aria-disabled="true" aria-label="下一页">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </nav>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- 注册工具 -->
+<div class="overlay hidden" id="new-tool" data-dismissible>
+  <div class="modal modal--wide" role="dialog" aria-modal="true" aria-labelledby="newtool-title">
+    <div class="modal__head">
+      <span class="modal__icon modal__icon--info">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg>
+      </span>
+      <div>
+        <h2 class="modal__title" id="newtool-title">注册工具</h2>
+        <p class="modal__desc">注册后需在 Agent 编排中显式装配方可调用，启用前建议先完成一次测试调用。</p>
+      </div>
+    </div>
+    <div class="modal__body">
+      <div class="stack stack--gap-3">
+        <div class="field">
+          <label class="field__label" for="tool-name">名称<span class="req">*</span></label>
+          <input class="input" id="tool-name" type="text" placeholder="例如：网页搜索">
+        </div>
+        <div class="field">
+          <label class="field__label" for="tool-desc">描述</label>
+          <textarea class="textarea" id="tool-desc" placeholder="一句话说明工具用途，以及 Agent 何时应调用它"></textarea>
+        </div>
+        <div class="field">
+          <label class="field__label" for="tool-kind">类型</label>
+          <select class="select" id="tool-kind">
+            <option selected>HTTP API（通过 REST 端点调用）</option>
+            <option>内置工具（平台预置）</option>
+            <option>自定义函数（Python 沙箱执行）</option>
+            <option>数据库（只读查询）</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field__label" for="tool-config">配置 JSON</label>
+          <textarea class="textarea textarea--code" id="tool-config" rows="5" placeholder='{"method": "GET", "url": "https://api.example.com/v1/search", "headers": {"Authorization": "Bearer ${TOOL_SECRET}"}, "timeout_ms": 8000}'></textarea>
+          <span class="field__hint">密钥请使用环境变量引用，不要直接写入明文。</span>
+        </div>
+        <div class="field">
+          <label class="field__label" for="tool-params">测试参数</label>
+          <input class="input mono" id="tool-params" type="text" placeholder='{"query": "辰光 Agent 平台"}'>
+        </div>
+      </div>
+    </div>
+    <div class="modal__foot">
+      <button class="btn btn--outline" type="button" data-close>取消</button>
+      <button class="btn btn--primary" type="button" data-close data-permission="tool:create">注册</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/mock-data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

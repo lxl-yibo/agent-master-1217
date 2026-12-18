@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>辰光 Agent — API 密钥</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ============ 导航轨 ============ -->
+  <aside class="rail">
+    <a class="rail__brand" href="02-dashboard.html">
+      <svg class="rail__mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="25" height="25" rx="7" stroke="#2a6a94"/>
+        <path d="M5.5 17h15" stroke="#bcd9f6" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M8 17a5 5 0 0 1 10 0" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M13 5.5v2.2M6.6 8.2l1.6 1.6M19.4 8.2l-1.6 1.6" stroke="#bcd9f6" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span class="rail__name">辰光<em> AGENT</em></span>
+    </a>
+
+    <nav class="rail__scroll">
+      <a class="nav__item" href="02-dashboard.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        <span>工作台</span>
+      </a>
+
+      <p class="nav__label">构建</p>
+
+      <a class="nav__item" href="03-agents.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M9 13v2M15 13v2"/></svg>
+        <span>Agent 管理</span>
+        <span class="nav__count">10</span>
+      </a>
+
+      <a class="nav__item" href="06-models.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+        <span>模型管理</span>
+      </a>
+
+      <a class="nav__item" href="08-prompts.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6"/><path d="M9 13h6M9 17h4"/></svg>
+        <span>Prompt 管理</span>
+      </a>
+
+      <a class="nav__item" href="10-knowledge.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+        <span>知识库</span>
+      </a>
+
+      <a class="nav__item" href="12-tools.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg>
+        <span>工具管理</span>
+      </a>
+
+      <p class="nav__label">观测</p>
+
+      <a class="nav__item" href="13-conversations.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
+        <span>对话日志</span>
+      </a>
+
+      <a class="nav__item" href="14-analytics.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
+        <span>数据统计</span>
+      </a>
+
+      <p class="nav__label">治理</p>
+
+      <div class="nav__group nav__group--open">
+        <button class="nav__group-head" type="button" data-nav-group aria-expanded="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3M19 12h3M12 2v3M12 19v3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>系统管理</span>
+          <svg class="nav__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <div class="nav__sub">
+          <a class="nav__item" href="15-users.html"><span>用户管理</span></a>
+          <a class="nav__item" href="16-roles.html"><span>角色管理</span></a>
+          <a class="nav__item" href="17-permissions.html"><span>权限管理</span></a>
+          <a class="nav__item nav__item--active" href="18-api-keys.html"><span>API 密钥</span></a>
+          <a class="nav__item" href="19-audit.html"><span>审计日志</span></a>
+          <a class="nav__item" href="20-alerts.html"><span>告警规则</span></a>
+          <a class="nav__item" href="21-settings.html"><span>系统配置</span></a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="rail__foot">
+      <button class="rail__user" type="button" data-dropdown="#user-menu">
+        <span class="avatar">周</span>
+        <span class="rail__user-meta">
+          <span class="rail__user-name">周庭安</span>
+          <span class="rail__user-role">超级管理员</span>
+        </span>
+      </button>
+      <div class="pop hidden user-pop-rail" id="user-menu">
+        <a class="pop__item" href="22-profile.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          个人中心
+        </a>
+        <a class="pop__item" href="23-personal-settings.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M2 12h3M19 12h3M12 2v3M12 19v3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/></svg>
+          个人设置
+        </a>
+        <div class="pop__sep"></div>
+        <a class="pop__item pop__item--danger" href="01-login.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+          退出登录
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ 主区 ============ -->
+  <div class="main">
+
+    <header class="topbar">
+      <nav class="crumbs" aria-label="面包屑">
+        <a href="02-dashboard.html">首页</a>
+        <span class="crumbs__sep">/</span>
+        <span>系统管理</span>
+        <span class="crumbs__sep">/</span>
+        <span class="crumbs__current">API 密钥</span>
+      </nav>
+
+      <div class="topbar__right">
+        <label class="topbar__search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" placeholder="搜索 Agent、知识库、工具…" aria-label="全局搜索">
+          <kbd>/</kbd>
+        </label>
+        <button class="icon-btn" type="button" aria-label="通知">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+        </button>
+        <button class="icon-btn" type="button" aria-label="帮助">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4v.3M12 17h.01"/></svg>
+        </button>
+        <span class="avatar avatar--navy">周</span>
+      </div>
+    </header>
+
+    <main class="canvas">
+
+      <div class="page-head enter">
+        <div class="page-head__text">
+          <h1 class="t-display">API 密钥</h1>
+          <p class="page-head__sub">管理调用辰光开放接口的访问凭证，按最小权限原则分配权限范围并定期轮换。</p>
+        </div>
+        <div class="page-head__actions">
+          <button class="btn btn--primary" type="button" data-open="#new-key">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+            创建密钥
+          </button>
+        </div>
+      </div>
+
+      <p class="note-line t-xs t-muted mb-5">本期后端接口未实现，数据来自本地演示数据。页面级权限演示：<span class="mono">api_key:list</span></p>
+
+      <section class="kpi enter mb-5" aria-label="API 密钥指标">
+        <div class="kpi__item">
+          <p class="kpi__label">密钥总数</p>
+          <p class="kpi__value num">4<small>个</small></p>
+          <p class="kpi__foot"><span class="delta delta--up">+2</span> 本月新增</p>
+          <span class="spark" data-spark="agents" data-spark-color="var(--brand)"></span>
+        </div>
+        <div class="kpi__item">
+          <p class="kpi__label">启用中</p>
+          <p class="kpi__value num">3<small>个</small></p>
+          <p class="kpi__foot"><span class="delta delta--flat">持平</span> 近 7 天</p>
+          <span class="spark" data-spark="calls" data-spark-color="var(--mint)"></span>
+        </div>
+        <div class="kpi__item">
+          <p class="kpi__label">本月调用次数</p>
+          <p class="kpi__value num">138,940<small>次</small></p>
+          <p class="kpi__foot"><span class="delta delta--up">+11.8%</span> 较上月</p>
+          <span class="spark" data-spark="calls" data-spark-color="var(--aqua)"></span>
+        </div>
+        <div class="kpi__item">
+          <p class="kpi__label">即将过期</p>
+          <p class="kpi__value num">1<small>个</small></p>
+          <p class="kpi__foot"><span class="delta delta--down">30 天内</span> 需轮换</p>
+          <span class="spark" data-spark="tokens" data-spark-color="var(--amber)"></span>
+        </div>
+      </section>
+
+      <section class="panel enter">
+        <div class="filters">
+          <div class="chip-set" data-chip-set="#key-rows" data-count-target="#key-count">
+            <button class="chip chip--active" type="button" data-value="all" aria-pressed="true">全部<span class="chip__n">4</span></button>
+            <button class="chip" type="button" data-value="active" aria-pressed="false">启用<span class="chip__n">3</span></button>
+            <button class="chip" type="button" data-value="disabled" aria-pressed="false">已禁用<span class="chip__n">0</span></button>
+            <button class="chip" type="button" data-value="expired" aria-pressed="false">已过期<span class="chip__n">1</span></button>
+          </div>
+
+          <label class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" placeholder="按名称或前缀搜索" aria-label="搜索 API 密钥" data-search-target="#key-rows">
+          </label>
+
+          <div class="filters__spacer"></div>
+
+          <button class="btn btn--outline btn--sm" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+            导出
+          </button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table table--zebra">
+            <thead>
+              <tr>
+                <th class="col-check"><input class="check" type="checkbox" aria-label="全选" data-select-all="#key-rows"></th>
+                <th class="col-name-36">名称</th>
+                <th>密钥前缀</th>
+                <th>权限范围</th>
+                <th>状态</th>
+                <th>创建者</th>
+                <th>创建时间</th>
+                <th>最后使用</th>
+                <th class="col-actions">操作</th>
+              </tr>
+            </thead>
+            <tbody id="key-rows">
+              <tr data-state="active" data-search-text="生产环境网关 cg_live_7f31 启用">
+                <td><input class="check" type="checkbox" aria-label="选择 生产环境网关" data-row-check></td>
+                <td>
+                  <div class="cell-lead">
+                    <span class="kind-icon kind-icon--navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m15.5 7.5 2-2a3.5 3.5 0 0 1 5 5l-2 2"/><path d="m8.5 16.5-2 2a3.5 3.5 0 0 1-5-5l2-2"/><path d="m8 12 8-8"/></svg></span>
+                    <span>
+                      <span class="cell-lead__name">生产环境网关</span>
+                      <span class="cell-lead__sub">用于线上业务系统的服务端调用</span>
+                    </span>
+                  </div>
+                </td>
+                <td><span class="mono nowrap">sk-cg-9f2a••••••••</span></td>
+                <td>
+                  <span class="row row--gap-2">
+                    <span class="badge badge--plain">agent:invoke</span>
+                    <span class="badge badge--plain">knowledge:retrieve</span>
+                  </span>
+                </td>
+                <td><span class="badge badge--run"><span class="badge__dot"></span>启用</span></td>
+                <td>周庭安</td>
+                <td class="mono nowrap">2025-06-12 09:24</td>
+                <td>2 分钟前</td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="查看" aria-label="查看">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                    <button class="icon-btn tip" type="button" data-tip="禁用" aria-label="禁用">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg>
+                    </button>
+                    <button class="icon-btn icon-btn--danger tip" type="button" data-tip="删除" aria-label="删除">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-state="active" data-search-text="内部测试脚本 cg_test_2a90 启用">
+                <td><input class="check" type="checkbox" aria-label="选择 内部测试脚本" data-row-check></td>
+                <td>
+                  <div class="cell-lead">
+                    <span class="kind-icon kind-icon--navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m15.5 7.5 2-2a3.5 3.5 0 0 1 5 5l-2 2"/><path d="m8.5 16.5-2 2a3.5 3.5 0 0 1-5-5l2-2"/><path d="m8 12 8-8"/></svg></span>
+                    <span>
+                      <span class="cell-lead__name">内部测试脚本</span>
+                      <span class="cell-lead__sub">联调与自动化测试专用</span>
+                    </span>
+                  </div>
+                </td>
+                <td><span class="mono nowrap">sk-cg-2a90••••••••</span></td>
+                <td>
+                  <span class="row row--gap-2">
+                    <span class="badge badge--plain">agent:invoke</span>
+                  </span>
+                </td>
+                <td><span class="badge badge--run"><span class="badge__dot"></span>启用</span></td>
+                <td>李昀</td>
+                <td class="mono nowrap">2025-09-02 14:08</td>
+                <td>1 小时前</td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="查看" aria-label="查看">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                    <button class="icon-btn tip" type="button" data-tip="禁用" aria-label="禁用">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg>
+                    </button>
+                    <button class="icon-btn icon-btn--danger tip" type="button" data-tip="删除" aria-label="删除">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-state="active" data-search-text="数据同步任务 cg_live_55be 启用">
+                <td><input class="check" type="checkbox" aria-label="选择 数据同步任务" data-row-check></td>
+                <td>
+                  <div class="cell-lead">
+                    <span class="kind-icon kind-icon--navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m15.5 7.5 2-2a3.5 3.5 0 0 1 5 5l-2 2"/><path d="m8.5 16.5-2 2a3.5 3.5 0 0 1-5-5l2-2"/><path d="m8 12 8-8"/></svg></span>
+                    <span>
+                      <span class="cell-lead__name">数据同步任务</span>
+                      <span class="cell-lead__sub">知识库增量写入</span>
+                    </span>
+                  </div>
+                </td>
+                <td><span class="mono nowrap">sk-cg-55be••••••••</span></td>
+                <td>
+                  <span class="row row--gap-2">
+                    <span class="badge badge--plain">knowledge:write</span>
+                  </span>
+                </td>
+                <td><span class="badge badge--run"><span class="badge__dot"></span>启用</span></td>
+                <td>王铭</td>
+                <td class="mono nowrap">2025-11-20 17:42</td>
+                <td>昨天</td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="查看" aria-label="查看">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                    <button class="icon-btn tip" type="button" data-tip="禁用" aria-label="禁用">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg>
+                    </button>
+                    <button class="icon-btn icon-btn--danger tip" type="button" data-tip="删除" aria-label="删除">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-state="expired" data-search-text="旧版移动端 cg_live_c40f 已过期">
+                <td><input class="check" type="checkbox" aria-label="选择 旧版移动端" data-row-check></td>
+                <td>
+                  <div class="cell-lead">
+                    <span class="kind-icon kind-icon--navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m15.5 7.5 2-2a3.5 3.5 0 0 1 5 5l-2 2"/><path d="m8.5 16.5-2 2a3.5 3.5 0 0 1-5-5l2-2"/><path d="m8 12 8-8"/></svg></span>
+                    <span>
+                      <span class="cell-lead__name">旧版移动端</span>
+                      <span class="cell-lead__sub">已于 2026-11-30 到期</span>
+                    </span>
+                  </div>
+                </td>
+                <td><span class="mono nowrap">sk-cg-c40f••••••••</span></td>
+                <td>
+                  <span class="row row--gap-2">
+                    <span class="badge badge--plain">agent:invoke</span>
+                  </span>
+                </td>
+                <td><span class="badge badge--warn"><span class="badge__dot"></span>已过期</span></td>
+                <td>陈叙</td>
+                <td class="mono nowrap">2025-05-18 11:02</td>
+                <td>1 个月前</td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="查看" aria-label="查看">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                    <button class="icon-btn tip" type="button" data-tip="启用" aria-label="启用">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+                    </button>
+                    <button class="icon-btn icon-btn--danger tip" type="button" data-tip="删除" aria-label="删除">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pager">
+          <span class="pager__info">共 <b class="mono" id="key-count">4</b> 条 · 每页 20 条</span>
+          <nav class="pager__nav" aria-label="分页">
+            <button class="pager__btn" type="button" aria-disabled="true" aria-label="上一页">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button class="pager__btn pager__btn--active" type="button">1</button>
+            <button class="pager__btn" type="button" aria-disabled="true" aria-label="下一页">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </nav>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- 创建密钥 -->
+<div class="overlay hidden" id="new-key" data-dismissible>
+  <div class="modal modal--wide" role="dialog" aria-modal="true" aria-labelledby="newkey-title">
+    <div class="modal__head">
+      <span class="modal__icon modal__icon--info">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m15.5 7.5 2-2a3.5 3.5 0 0 1 5 5l-2 2"/><path d="m8.5 16.5-2 2a3.5 3.5 0 0 1-5-5l2-2"/><path d="m8 12 8-8"/></svg>
+      </span>
+      <div>
+        <h2 class="modal__title" id="newkey-title">创建 API 密钥</h2>
+        <p class="modal__desc">为调用方分配访问凭证，请按最小权限原则勾选所需范围。</p>
+      </div>
+    </div>
+    <div class="modal__body">
+      <div class="stack stack--gap-4">
+        <div class="field">
+          <label class="field__label" for="key-name">名称<span class="req">*</span></label>
+          <input class="input" id="key-name" type="text" placeholder="例如：生产环境网关">
+        </div>
+
+        <div class="field">
+          <span class="field__label">权限范围<span class="req">*</span></span>
+          <div class="grid grid--2">
+            <label class="row row--gap-2"><input class="check" type="checkbox" checked><span>agent:invoke（调用 Agent）</span></label>
+            <label class="row row--gap-2"><input class="check" type="checkbox"><span>agent:manage（管理 Agent）</span></label>
+            <label class="row row--gap-2"><input class="check" type="checkbox"><span>knowledge:retrieve（检索知识库）</span></label>
+            <label class="row row--gap-2"><input class="check" type="checkbox"><span>knowledge:write（写入知识库）</span></label>
+            <label class="row row--gap-2"><input class="check" type="checkbox"><span>model:invoke（调用模型）</span></label>
+            <label class="row row--gap-2"><input class="check" type="checkbox"><span>conversation:read（读取对话）</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="key-expire">有效期</label>
+          <select class="select" id="key-expire">
+            <option selected>90 天</option>
+            <option>180 天</option>
+            <option>1 年</option>
+            <option>永久有效（需审批）</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="key-desc">说明</label>
+          <textarea class="textarea" id="key-desc" placeholder="说明该密钥的用途、调用方与轮换计划"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal__foot">
+      <p class="note-line t-xs t-muted grow">密钥仅在创建时完整展示一次，请妥善保存，离开后无法再次查看。</p>
+      <button class="btn btn--outline" type="button" data-close>取消</button>
+      <button class="btn btn--primary" type="button" data-close>创建</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/mock-data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

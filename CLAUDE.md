@@ -65,6 +65,17 @@
 - **认证**：JWT 置于 `Authorization: Bearer <token>`，在 `deps.py:get_current_user()` 验证
 - **分页**：`PageParams` → `PageResult<T>` (items、total、page、page_size)
 
+## 项目级工作流：`rongchuang-review-commit-push`
+
+当用户在对话中输入命令 **`rongchuang-review-commit-push`** 时，依次执行以下三步，全部完成后汇报结果：
+
+1. **双智能体并行审核产物**：对本次会话中生成/修改的全部产物（代码、文档、UI 原型、脚本等），使用 Agent 工具在同一条消息中并行启动两个子智能体：
+   - `AI-Review-Agent`（`.claude/agents/ai-review-agent.md`），提示词：**"你帮我审查一遍。"**
+   - `My-Review-Agent`（`.claude/agents/my-review-agent.md`），提示词：**"我自己审查一遍。"**
+   - 启动时附带待审查产物清单（文件路径 + 变更范围/任务说明）。任一智能体发现问题时，先修复并重新并行审核，直到两者均通过。审核通过前不得提交或推送。
+2. **提交到本地 git 仓库**：用 `git status` 确认待提交产物，避免提交密钥/本地配置（`.env`、`settings.local.json` 等）。commit message **必须由用户指定**（命令中未附带时先向用户确认），按项目规范使用单行中文摘要（并附系统要求的 attribution 行）。
+3. **推送到远程 GitHub 仓库**：本地提交完成后执行 `git push github master`（远程 `github` 指向 `https://github.com/lxl-yibo/agent-master-1217.git`；当前分支不同则推送当前分支）。推送失败时报告错误原因，不使用强推等破坏性操作绕过。成功后汇报审核结论、commit hash 与消息、推送结果。
+
 ## Claude Code 配置
 
 - 配置模板：`settings.example.json`，本地生效需 `cp settings.example.json settings.json`

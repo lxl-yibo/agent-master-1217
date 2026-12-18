@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>辰光 Agent — 模型管理</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ============ 导航轨 ============ -->
+  <aside class="rail">
+    <a class="rail__brand" href="02-dashboard.html">
+      <svg class="rail__mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="25" height="25" rx="7" stroke="#2a6a94"/>
+        <path d="M5.5 17h15" stroke="#bcd9f6" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M8 17a5 5 0 0 1 10 0" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M13 5.5v2.2M6.6 8.2l1.6 1.6M19.4 8.2l-1.6 1.6" stroke="#bcd9f6" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span class="rail__name">辰光<em> AGENT</em></span>
+    </a>
+
+    <nav class="rail__scroll">
+      <a class="nav__item" href="02-dashboard.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        <span>工作台</span>
+      </a>
+
+      <p class="nav__label">构建</p>
+
+      <a class="nav__item" href="03-agents.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M9 13v2M15 13v2"/></svg>
+        <span>Agent 管理</span>
+        <span class="nav__count">10</span>
+      </a>
+
+      <a class="nav__item nav__item--active" href="06-models.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+        <span>模型管理</span>
+      </a>
+
+      <a class="nav__item" href="08-prompts.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6"/><path d="M9 13h6M9 17h4"/></svg>
+        <span>Prompt 管理</span>
+      </a>
+
+      <a class="nav__item" href="10-knowledge.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+        <span>知识库</span>
+      </a>
+
+      <a class="nav__item" href="12-tools.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg>
+        <span>工具管理</span>
+      </a>
+
+      <p class="nav__label">观测</p>
+
+      <a class="nav__item" href="13-conversations.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
+        <span>对话日志</span>
+      </a>
+
+      <a class="nav__item" href="14-analytics.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
+        <span>数据统计</span>
+      </a>
+
+      <p class="nav__label">治理</p>
+
+      <div class="nav__group">
+        <button class="nav__group-head" type="button" data-nav-group aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3M19 12h3M12 2v3M12 19v3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>系统管理</span>
+          <svg class="nav__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <div class="nav__sub">
+          <a class="nav__item" href="15-users.html"><span>用户管理</span></a>
+          <a class="nav__item" href="16-roles.html"><span>角色管理</span></a>
+          <a class="nav__item" href="17-permissions.html"><span>权限管理</span></a>
+          <a class="nav__item" href="18-api-keys.html"><span>API 密钥</span></a>
+          <a class="nav__item" href="19-audit.html"><span>审计日志</span></a>
+          <a class="nav__item" href="20-alerts.html"><span>告警规则</span></a>
+          <a class="nav__item" href="21-settings.html"><span>系统配置</span></a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="rail__foot">
+      <button class="rail__user" type="button" data-dropdown="#user-menu">
+        <span class="avatar">周</span>
+        <span class="rail__user-meta">
+          <span class="rail__user-name">周庭安</span>
+          <span class="rail__user-role">超级管理员</span>
+        </span>
+      </button>
+      <div class="pop hidden user-pop-rail" id="user-menu">
+        <a class="pop__item" href="22-profile.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          个人中心
+        </a>
+        <a class="pop__item" href="23-personal-settings.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M2 12h3M19 12h3M12 2v3M12 19v3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/></svg>
+          个人设置
+        </a>
+        <div class="pop__sep"></div>
+        <a class="pop__item pop__item--danger" href="01-login.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+          退出登录
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ 主区 ============ -->
+  <div class="main">
+
+    <header class="topbar">
+      <nav class="crumbs" aria-label="面包屑">
+        <a href="02-dashboard.html">首页</a>
+        <span class="crumbs__sep">/</span>
+        <span class="crumbs__current">模型管理</span>
+      </nav>
+
+      <div class="topbar__right">
+        <label class="topbar__search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" placeholder="搜索 Agent、知识库、工具…" aria-label="全局搜索">
+          <kbd>/</kbd>
+        </label>
+        <button class="icon-btn" type="button" aria-label="通知">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+        </button>
+        <button class="icon-btn" type="button" aria-label="帮助">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4v.3M12 17h.01"/></svg>
+        </button>
+        <span class="avatar avatar--navy">周</span>
+      </div>
+
+    </header>
+
+    <main class="canvas">
+
+      <!-- 页头 -->
+      <div class="page-head enter">
+        <div class="page-head__text">
+          <h1 class="t-display">模型管理</h1>
+          <p class="page-head__sub">接入模型供应商，登记可用模型与计费口径。同一供应商可注册多个模型，供 Agent 与调试台选用。</p>
+        </div>
+        <div class="page-head__actions">
+          <button class="btn btn--outline" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>
+            连接测试
+          </button>
+          <button class="btn btn--primary" type="button" data-open="#add-model">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+            添加模型
+          </button>
+        </div>
+      </div>
+
+      <!-- ============ 模型列表 ============ -->
+      <section class="panel enter">
+        <div class="filters">
+          <div class="chip-set" data-chip-set="#model-rows" data-count-target="#model-count">
+            <button class="chip chip--active" type="button" data-value="all" aria-pressed="true">全部<span class="chip__n">9</span></button>
+            <button class="chip" type="button" data-value="chat" aria-pressed="false">对话<span class="chip__n">7</span></button>
+            <button class="chip" type="button" data-value="embed" aria-pressed="false">向量<span class="chip__n">1</span></button>
+            <button class="chip" type="button" data-value="degraded" aria-pressed="false">需关注<span class="chip__n">1</span></button>
+            <button class="chip" type="button" data-value="offline" aria-pressed="false">已下线<span class="chip__n">1</span></button>
+          </div>
+
+          <label class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" placeholder="按名称、供应商或 ID 搜索" aria-label="搜索模型" data-search-target="#model-rows">
+          </label>
+
+          <div class="filters__spacer"></div>
+
+          <span class="t-xs t-muted">价格单位 <b class="mono">¥ / 百万 tokens</b> · 同步于 <b class="mono">2026-12-18 10:42</b></span>
+        </div>
+
+        <!-- 批量操作条 -->
+        <div class="bulk-bar hidden" data-bulk-bar>
+          <span>已选择 <b data-bulk-count>0</b> 项</span>
+          <button class="btn btn--outline btn--sm" type="button">批量启用</button>
+          <button class="btn btn--outline btn--sm" type="button">批量下线</button>
+          <button class="btn btn--quiet btn--sm" type="button">取消选择</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table table--zebra">
+            <thead>
+              <tr>
+                <th class="col-check"><input class="check" type="checkbox" aria-label="全选" data-select-all="#model-rows"></th>
+                <th class="col-name-36">模型</th>
+                <th>模态 / 类型</th>
+                <th>上下文窗口</th>
+                <th>价格 输入 / 输出</th>
+                <th class="ta-r">绑定 Agent</th>
+                <th>状态</th>
+                <th class="col-actions">操作</th>
+              </tr>
+            </thead>
+            <tbody id="model-rows">
+
+              <tr data-state="chat" data-search-text="gpt-4o md_01 OpenAI 对话">
+                <td><input class="check" type="checkbox" aria-label="选择 gpt-4o" data-row-check></td>
+                <td><div class="cell-lead">
+                  <span class="kind-icon kind-icon--navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span>
+                  <span><a class="cell-lead__name" href="07-model-test.html">gpt-4o</a> <span class="cell-lead__sub mono">md_01 · OpenAI</span></span>
+                </div></td>
+                <td><span class="tag">对话</span></td>
+                <td><span class="mono">128K</span></td>
+                <td><span class="mono">¥18 / ¥72</span></td>
+                <td class="num ta-r">2</td>
+                <td><span class="badge badge--run"><span class="badge__dot"></span>运行中</span></td>
+                <td><div class="row-actions">
+                  <a class="icon-btn tip" data-tip="查看详情" href="07-model-test.html" aria-label="查看详情"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></a>
+                  <a class="icon-btn tip" data-tip="调试台测试" href="07-model-test.html" aria-label="调试台测试"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m6 4 14 8-14 8V4Z"/></svg></a>
+                  <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+                  <button class="icon-btn icon-btn--danger tip" type="button" data-tip="删除" data-open="#confirm-del" aria-label="删除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
+                </div></td>
+              </tr>
+
+              <tr data-state="chat" data-search-text="gpt-4o-mini md_02 OpenAI 对话">
+                <td><input class="check" type="checkbox" aria-label="选择 gpt-4o-mini" data-row-check></td>
+                <td><div class="cell-lead">
+                  <span class="kind-icon kind-icon--navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span>
+                  <span><a class="cell-lead__name" href="07-model-test.html">gpt-4o-mini</a> <span class="cell-lead__sub mono">md_02 · OpenAI</span></span>
+                </div></td>
+                <td><span class="tag">对话</span></td>
+                <td><span class="mono">128K</span></td>
+                <td><span class="mono">¥1.1 / ¥4.4</span></td>
+                <td class="num ta-r">2</td>
+                <td><span class="badge badge--run"><span class="badge__dot"></span>运行中</span></td>
+                <td><div class="row-actions">
+                  <a class="icon-btn tip" data-tip="查看详情" href="07-model-test.html" aria-label="查看详情"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></a>
+                  <a class="icon-btn tip" data-tip="调试台测试" href="07-model-test.html" aria-label="调试台测试"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m6 4 14 8-14 8V4Z"/></svg></a>
+                  <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+                  <button class="icon-btn icon-btn--danger tip" type="button" data-tip="删除" data-open="#confirm-del" aria-label="删除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
+                </div></td>
+              </tr>
+
+              <tr data-state="chat" data-search-text="claude-opus-4 md_03 Anthropic 对话">
+                <td><input class="check" type="checkbox" aria-label="选择 claude-opus-4" data-row-check></td>
+                <td><div class="cell-lead">
+                  <span class="kind-icon kind-icon--navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span>
+                  <span><a class="cell-lead__name" href="07-model-test.html">claude-opus-4</a> <span class="cell-lead__sub mono">md_03 · Anthropic</span></span>
+                </div></td>
+                <td><span class="tag">对话</span></td>
+                <td><span class="mono">200K</span></td>
+                <td><span class="mono">¥108 / ¥540</span></td>
+                <td class="num ta-r">1</td>
+                <td><span class="badge badge--run"><span class="badge__dot"></span>运行中</span></td>
+                <td><div class="row-actions">
+                  <a class="icon-btn tip" data-tip="查看详情" href="07-model-test.html" aria-label="查看详情"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></a>
+                  <a class="icon-btn tip" data-tip="调试台测试" href="07-model-test.html" aria-label="调试台测试"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m6 4 14 8-14 8V4Z"/></svg></a>
+                  <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+                  <button class="icon-btn icon-btn--danger tip" type="button" data-tip="删除" data-open="#confirm-del" aria-label="删除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
+                </div></td>
+              </tr>
+
+              <tr data-state="chat" data-search-text="claude-sonnet-4 md_04 Anthropic 对话">
+                <td><input class="check" type="checkbox" aria-label="选择 claude-sonnet-4" data-row-check></td>
+                <td><div class="cell-lead">
+                  <span class="kind-icon kind-icon--navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span>
+                  <span><a class="cell-lead__name" href="07-model-test.html">claude-sonnet-4</a> <span class="cell-lead__sub mono">md_04 · Anthropic</span></span>
+                </div></td>
+                <td><span class="tag">对话</span></td>
+                <td><span class="mono">200K</span></td>
+                <td><span class="mono">¥21.6 / ¥108</span></td>
+                <td class="num ta-r">1</td>
+                <td><span class="badge badge--run"><span class="badge__dot"></span>运行中</span></td>
+                <td><div class="row-actions">
+                  <a class="icon-btn tip" data-tip="查看详情" href="07-model-test.html" aria-label="查看详情"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></a>
+                  <a class="icon-btn tip" data-tip="调试台测试" href="07-model-test.html" aria-label="调试台测试"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m6 4 14 8-14 8V4Z"/></svg></a>
+                  <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+                  <button class="icon-btn icon-btn--danger tip" type="button" data-tip="删除" data-open="#confirm-del" aria-label="删除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
+                </div></td>
+              </tr>
+
+              <tr data-state="chat" data-search-text="qwen-max md_05 阿里云百炼 对话">
+                <td><input class="check" type="checkbox" aria-label="选择 qwen-max" data-row-check></td>
+                <td><div class="cell-lead">
+                  <span class="kind-icon kind-icon--navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span>
+                  <span><a class="cell-lead__name" href="07-model-test.html">qwen-max</a> <span class="cell-lead__sub mono">md_05 · 阿里云百炼</span></span>
+                </div></td>
+                <td><span class="tag">对话</span></td>
+                <td><span class="mono">32K</span></td>
+                <td><span class="mono">¥2.4 / ¥9.6</span></td>
+                <td class="num ta-r">2</td>
+                <td><span class="badge badge--run"><span class="badge__dot"></span>运行中</span></td>
+                <td><div class="row-actions">
+                  <a class="icon-btn tip" data-tip="查看详情" href="07-model-test.html" aria-label="查看详情"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></a>
+                  <a class="icon-btn tip" data-tip="调试台测试" href="07-model-test.html" aria-label="调试台测试"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m6 4 14 8-14 8V4Z"/></svg></a>
+                  <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+                  <button class="icon-btn icon-btn--danger tip" type="button" data-tip="删除" data-open="#confirm-del" aria-label="删除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
+                </div></td>
+              </tr>
+
+              <tr data-state="degraded" data-search-text="deepseek-chat md_06 DeepSeek 对话">
+                <td><input class="check" type="checkbox" aria-label="选择 deepseek-chat" data-row-check></td>
+                <td><div class="cell-lead">
+                  <span class="kind-icon kind-icon--aqua"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span>
+                  <span><a class="cell-lead__name" href="07-model-test.html">deepseek-chat</a> <span class="cell-lead__sub mono">md_06 · DeepSeek</span></span>
+                </div></td>
+                <td><span class="tag">对话</span></td>
+                <td><span class="mono">64K</span></td>
+                <td><span class="mono">¥1 / ¥2</span></td>
+                <td class="num ta-r">2</td>
+                <td><span class="badge badge--warn"><span class="badge__dot"></span>需关注</span></td>
+                <td><div class="row-actions">
+                  <a class="icon-btn tip" data-tip="查看详情" href="07-model-test.html" aria-label="查看详情"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></a>
+                  <a class="icon-btn tip" data-tip="调试台测试" href="07-model-test.html" aria-label="调试台测试"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m6 4 14 8-14 8V4Z"/></svg></a>
+                  <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+                  <button class="icon-btn icon-btn--danger tip" type="button" data-tip="删除" data-open="#confirm-del" aria-label="删除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
+                </div></td>
+              </tr>
+
+              <tr data-state="embed" data-search-text="bge-large-zh md_07 本地推理集群 向量">
+                <td><input class="check" type="checkbox" aria-label="选择 bge-large-zh" data-row-check></td>
+                <td><div class="cell-lead">
+                  <span class="kind-icon kind-icon--mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span>
+                  <span><a class="cell-lead__name" href="07-model-test.html">bge-large-zh</a> <span class="cell-lead__sub mono">md_07 · 本地推理集群</span></span>
+                </div></td>
+                <td><span class="tag">向量</span></td>
+                <td><span class="mono">512</span></td>
+                <td><span class="mono">¥0 / ¥0</span></td>
+                <td class="num ta-r">0</td>
+                <td><span class="badge badge--run"><span class="badge__dot"></span>运行中</span></td>
+                <td><div class="row-actions">
+                  <a class="icon-btn tip" data-tip="查看详情" href="07-model-test.html" aria-label="查看详情"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></a>
+                  <a class="icon-btn tip" data-tip="调试台测试" href="07-model-test.html" aria-label="调试台测试"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m6 4 14 8-14 8V4Z"/></svg></a>
+                  <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+                  <button class="icon-btn icon-btn--danger tip" type="button" data-tip="删除" data-open="#confirm-del" aria-label="删除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
+                </div></td>
+              </tr>
+
+              <tr data-state="chat" data-search-text="qwen-turbo md_08 阿里云百炼 对话">
+                <td><input class="check" type="checkbox" aria-label="选择 qwen-turbo" data-row-check></td>
+                <td><div class="cell-lead">
+                  <span class="kind-icon kind-icon--navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span>
+                  <span><a class="cell-lead__name" href="07-model-test.html">qwen-turbo</a> <span class="cell-lead__sub mono">md_08 · 阿里云百炼</span></span>
+                </div></td>
+                <td><span class="tag">对话</span></td>
+                <td><span class="mono">128K</span></td>
+                <td><span class="mono">¥0.3 / ¥0.6</span></td>
+                <td class="num ta-r">0</td>
+                <td><span class="badge badge--run"><span class="badge__dot"></span>运行中</span></td>
+                <td><div class="row-actions">
+                  <a class="icon-btn tip" data-tip="查看详情" href="07-model-test.html" aria-label="查看详情"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></a>
+                  <a class="icon-btn tip" data-tip="调试台测试" href="07-model-test.html" aria-label="调试台测试"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m6 4 14 8-14 8V4Z"/></svg></a>
+                  <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+                  <button class="icon-btn icon-btn--danger tip" type="button" data-tip="删除" data-open="#confirm-del" aria-label="删除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
+                </div></td>
+              </tr>
+
+              <tr data-state="offline" data-search-text="gpt-4o-azure md_09 Azure OpenAI 对话">
+                <td><input class="check" type="checkbox" aria-label="选择 gpt-4o-azure" data-row-check></td>
+                <td><div class="cell-lead">
+                  <span class="kind-icon kind-icon--slate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span>
+                  <span><a class="cell-lead__name" href="07-model-test.html">gpt-4o-azure</a> <span class="cell-lead__sub mono">md_09 · Azure OpenAI</span></span>
+                </div></td>
+                <td><span class="tag">对话</span></td>
+                <td><span class="mono">128K</span></td>
+                <td><span class="mono">¥18 / ¥72</span></td>
+                <td class="num ta-r">0</td>
+                <td><span class="badge badge--plain"><span class="badge__dot"></span>已下线</span></td>
+                <td><div class="row-actions">
+                  <a class="icon-btn tip" data-tip="查看详情" href="07-model-test.html" aria-label="查看详情"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></a>
+                  <a class="icon-btn tip" data-tip="调试台测试" href="07-model-test.html" aria-label="调试台测试"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m6 4 14 8-14 8V4Z"/></svg></a>
+                  <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+                  <button class="icon-btn icon-btn--danger tip" type="button" data-tip="删除" data-open="#confirm-del" aria-label="删除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
+                </div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 分页 -->
+        <div class="pager">
+          <span class="pager__info">共 <b class="mono" id="model-count">9</b> 条 · 每页 20 条</span>
+          <nav class="pager__nav" aria-label="分页">
+            <button class="pager__btn" type="button" aria-disabled="true" aria-label="上一页">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button class="pager__btn pager__btn--active" type="button">1</button>
+            <button class="pager__btn" type="button" aria-disabled="true" aria-label="下一页">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </nav>
+        </div>
+      </section>
+
+      <!-- ============ 供应商 ============ -->
+      <section class="panel enter mt-5">
+        <div class="panel__head">
+          <div>
+            <h2 class="panel__title">供应商</h2>
+            <p class="panel__sub">模型的接入来源，凭据加密存储</p>
+          </div>
+          <div class="panel__actions">
+            <span class="t-xs t-muted">最近探测 <b class="mono">2026-12-18 10:42</b></span>
+          </div>
+        </div>
+        <div class="panel__body panel__body--flush">
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th class="col-name-36">供应商</th>
+                  <th>类型</th>
+                  <th>接入地址</th>
+                  <th class="ta-r">模型数</th>
+                  <th>平均延迟</th>
+                  <th>本月额度占用</th>
+                  <th>状态</th>
+                  <th class="col-actions">操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><div class="cell-lead">
+                    <span class="kind-icon kind-icon--navy">OA</span>
+                    <span><span class="cell-lead__name">OpenAI</span> <span class="cell-lead__sub mono">pv_openai</span></span>
+                  </div></td>
+                  <td><span class="tag">OpenAI 兼容</span></td>
+                  <td><span class="mono t-xs">api.openai.com/v1</span></td>
+                  <td class="num ta-r">2</td>
+                  <td><span class="mono">+312 ms</span></td>
+                  <td><div class="row row--gap-2"><div class="meter grow"><div class="meter__fill bar-64"></div></div><span class="mono t-xs">68%</span></div></td>
+                  <td><span class="badge badge--run"><span class="badge__dot"></span>正常</span></td>
+                  <td><a class="link-action" href="07-model-test.html">测试连接</a></td>
+                </tr>
+                <tr>
+                  <td><div class="cell-lead">
+                    <span class="kind-icon">AN</span>
+                    <span><span class="cell-lead__name">Anthropic</span> <span class="cell-lead__sub mono">pv_anthropic</span></span>
+                  </div></td>
+                  <td><span class="tag">Anthropic 原生</span></td>
+                  <td><span class="mono t-xs">api.anthropic.com</span></td>
+                  <td class="num ta-r">2</td>
+                  <td><span class="mono">+428 ms</span></td>
+                  <td><div class="row row--gap-2"><div class="meter grow"><div class="meter__fill bar-30"></div></div><span class="mono t-xs">41%</span></div></td>
+                  <td><span class="badge badge--run"><span class="badge__dot"></span>正常</span></td>
+                  <td><a class="link-action" href="07-model-test.html">测试连接</a></td>
+                </tr>
+                <tr>
+                  <td><div class="cell-lead">
+                    <span class="kind-icon kind-icon--aqua">AL</span>
+                    <span><span class="cell-lead__name">阿里云百炼</span> <span class="cell-lead__sub mono">pv_aliyun</span></span>
+                  </div></td>
+                  <td><span class="tag">OpenAI 兼容</span></td>
+                  <td><span class="mono t-xs">dashscope.aliyuncs.com</span></td>
+                  <td class="num ta-r">2</td>
+                  <td><span class="mono">+186 ms</span></td>
+                  <td><div class="row row--gap-2"><div class="meter grow"><div class="meter__fill bar-82"></div></div><span class="mono t-xs">82%</span></div></td>
+                  <td><span class="badge badge--run"><span class="badge__dot"></span>正常</span></td>
+                  <td><a class="link-action" href="07-model-test.html">测试连接</a></td>
+                </tr>
+                <tr>
+                  <td><div class="cell-lead">
+                    <span class="kind-icon kind-icon--aqua">DS</span>
+                    <span><span class="cell-lead__name">DeepSeek</span> <span class="cell-lead__sub mono">pv_deepseek</span></span>
+                  </div></td>
+                  <td><span class="tag">OpenAI 兼容</span></td>
+                  <td><span class="mono t-xs">api.deepseek.com/v1</span></td>
+                  <td class="num ta-r">1</td>
+                  <td><span class="mono">+1,560 ms</span></td>
+                  <td><div class="row row--gap-2"><div class="meter grow"><div class="meter__fill meter__fill--amber bar-30"></div></div><span class="mono t-xs">24%</span></div></td>
+                  <td><span class="badge badge--warn"><span class="badge__dot"></span>需关注</span></td>
+                  <td><a class="link-action" href="07-model-test.html">测试连接</a></td>
+                </tr>
+                <tr>
+                  <td><div class="cell-lead">
+                    <span class="kind-icon kind-icon--mint">LC</span>
+                    <span><span class="cell-lead__name">本地推理集群</span> <span class="cell-lead__sub mono">pv_local</span></span>
+                  </div></td>
+                  <td><span class="tag">vLLM</span></td>
+                  <td><span class="mono t-xs">10.20.8.31:8000/v1</span></td>
+                  <td class="num ta-r">1</td>
+                  <td><span class="mono">+92 ms</span></td>
+                  <td><div class="row row--gap-2"><div class="meter grow"><div class="meter__fill meter__fill--mint bar-30"></div></div><span class="mono t-xs">12%</span></div></td>
+                  <td><span class="badge badge--run"><span class="badge__dot"></span>正常</span></td>
+                  <td><a class="link-action" href="07-model-test.html">测试连接</a></td>
+                </tr>
+                <tr>
+                  <td><div class="cell-lead">
+                    <span class="kind-icon kind-icon--slate">AZ</span>
+                    <span><span class="cell-lead__name">Azure OpenAI</span> <span class="cell-lead__sub mono">pv_azure</span></span>
+                  </div></td>
+                  <td><span class="tag">Azure</span></td>
+                  <td><span class="mono t-xs">cg-east.openai.azure.com</span></td>
+                  <td class="num ta-r">1</td>
+                  <td><span class="mono">—</span></td>
+                  <td><div class="row row--gap-2"><div class="meter grow"><div class="meter__fill"></div></div><span class="mono t-xs">0%</span></div></td>
+                  <td><span class="badge badge--plain"><span class="badge__dot"></span>已离线</span></td>
+                  <td><a class="link-action" href="07-model-test.html">测试连接</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel__foot">
+          <span class="t-xs t-muted">凭据使用 AES-256 加密后存入密钥管理服务，列表与日志中仅展示掩码。修改凭据后需重新测试连接。</span>
+          <a class="btn btn--quiet btn--sm ml-auto" href="21-settings.html">密钥与代理设置</a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- 添加模型弹窗 -->
+<div class="overlay hidden" id="add-model" data-dismissible>
+  <div class="modal modal--wide" role="dialog" aria-modal="true" aria-labelledby="add-title">
+    <div class="modal__head">
+      <span class="modal__icon modal__icon--info">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+      </span>
+      <div>
+        <h2 class="modal__title" id="add-title">添加模型</h2>
+        <p class="modal__desc">登记后模型即可在 Agent 编排与模型调试台中选用，价格用于成本核算。</p>
+      </div>
+    </div>
+    <div class="modal__body">
+      <div class="stack stack--gap-4">
+        <div class="grid grid--2 tight-gap">
+          <div class="field">
+            <label class="field__label" for="am-name">模型名称<span class="req">*</span></label>
+            <input class="input" id="am-name" type="text" placeholder="例如：qwen-plus">
+          </div>
+          <div class="field">
+            <label class="field__label" for="am-provider">供应商<span class="req">*</span></label>
+            <select class="select" id="am-provider">
+              <option selected>OpenAI</option>
+              <option>Anthropic</option>
+              <option>阿里云百炼</option>
+              <option>DeepSeek</option>
+              <option>本地推理集群</option>
+              <option>Azure OpenAI</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field__label">模型类型<span class="req">*</span></span>
+          <div class="radio-cards">
+            <label class="radio-card">
+              <input type="radio" name="model-kind" checked>
+              <span class="radio-card__title">对话</span>
+              <span class="radio-card__desc">文本对话与多轮推理，用于客服、抽取、生成类 Agent</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="model-kind">
+              <span class="radio-card__title">向量</span>
+              <span class="radio-card__desc">将文本映射为向量，用于知识库索引与语义召回</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="model-kind">
+              <span class="radio-card__title">重排</span>
+              <span class="radio-card__desc">对召回结果二次排序，提升 Top K 准确率</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="grid grid--3 tight-gap">
+          <div class="field">
+            <label class="field__label" for="am-ctx">上下文窗口</label>
+            <input class="input mono" id="am-ctx" type="text" placeholder="128K">
+          </div>
+          <div class="field">
+            <label class="field__label" for="am-in">输入价格</label>
+            <input class="input mono" id="am-in" type="text" placeholder="¥ / 百万 tokens" value="2.4">
+          </div>
+          <div class="field">
+            <label class="field__label" for="am-out">输出价格</label>
+            <input class="input mono" id="am-out" type="text" placeholder="¥ / 百万 tokens" value="9.6">
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="am-id">接入标识<span class="req">*</span></label>
+          <input class="input mono" id="am-id" type="text" placeholder="provider/model-id，例如 dashscope/qwen-plus">
+          <span class="field__hint">用于运行时路由与计费对账，保存后不可修改；本地部署模型填写推理服务的模型名。</span>
+        </div>
+      </div>
+    </div>
+    <div class="modal__foot">
+      <button class="btn btn--outline" type="button" data-close>取消</button>
+      <button class="btn btn--primary" type="button" data-close>确认添加</button>
+    </div>
+  </div>
+</div>
+
+<!-- 删除确认弹窗 -->
+<div class="overlay hidden" id="confirm-del" data-dismissible>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mdel-title">
+    <div class="modal__head">
+      <span class="modal__icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg>
+      </span>
+      <div>
+        <h2 class="modal__title" id="mdel-title">删除模型</h2>
+        <p class="modal__desc">删除后绑定该模型的 Agent 将无法调用，计费口径一并移除，且无法恢复。</p>
+      </div>
+    </div>
+    <div class="modal__body">
+      <p class="t-sm">请确认要删除的模型：</p>
+      <p class="t-strong mt-2">gpt-4o-azure <span class="mono t-muted">md_09 · Azure OpenAI · 已下线</span></p>
+      <p class="t-xs t-muted mt-3 prose-note">该模型当前处于已下线状态，没有 Agent 绑定。删除后如需恢复，需要重新登记接入标识与凭据并完成连接测试。</p>
+    </div>
+    <div class="modal__foot">
+      <button class="btn btn--outline" type="button" data-close>取消</button>
+      <button class="btn btn--danger-solid" type="button" data-close>确认删除</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/mock-data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

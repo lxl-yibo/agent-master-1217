@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>辰光 Agent — 用户管理</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ============ 导航轨 ============ -->
+  <aside class="rail">
+    <a class="rail__brand" href="02-dashboard.html">
+      <svg class="rail__mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="25" height="25" rx="7" stroke="#2a6a94"/>
+        <path d="M5.5 17h15" stroke="#bcd9f6" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M8 17a5 5 0 0 1 10 0" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M13 5.5v2.2M6.6 8.2l1.6 1.6M19.4 8.2l-1.6 1.6" stroke="#bcd9f6" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span class="rail__name">辰光<em> AGENT</em></span>
+    </a>
+
+    <nav class="rail__scroll">
+      <a class="nav__item" href="02-dashboard.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        <span>工作台</span>
+      </a>
+
+      <p class="nav__label">构建</p>
+
+      <a class="nav__item" href="03-agents.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M9 13v2M15 13v2"/></svg>
+        <span>Agent 管理</span>
+        <span class="nav__count">10</span>
+      </a>
+
+      <a class="nav__item" href="06-models.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+        <span>模型管理</span>
+      </a>
+
+      <a class="nav__item" href="08-prompts.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6"/><path d="M9 13h6M9 17h4"/></svg>
+        <span>Prompt 管理</span>
+      </a>
+
+      <a class="nav__item" href="10-knowledge.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+        <span>知识库</span>
+      </a>
+
+      <a class="nav__item" href="12-tools.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg>
+        <span>工具管理</span>
+      </a>
+
+      <p class="nav__label">观测</p>
+
+      <a class="nav__item" href="13-conversations.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
+        <span>对话日志</span>
+      </a>
+
+      <a class="nav__item" href="14-analytics.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
+        <span>数据统计</span>
+      </a>
+
+      <p class="nav__label">治理</p>
+
+      <div class="nav__group nav__group--open">
+        <button class="nav__group-head" type="button" data-nav-group aria-expanded="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3M19 12h3M12 2v3M12 19v3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>系统管理</span>
+          <svg class="nav__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <div class="nav__sub">
+          <a class="nav__item nav__item--active" href="15-users.html"><span>用户管理</span></a>
+          <a class="nav__item" href="16-roles.html"><span>角色管理</span></a>
+          <a class="nav__item" href="17-permissions.html"><span>权限管理</span></a>
+          <a class="nav__item" href="18-api-keys.html"><span>API 密钥</span></a>
+          <a class="nav__item" href="19-audit.html"><span>审计日志</span></a>
+          <a class="nav__item" href="20-alerts.html"><span>告警规则</span></a>
+          <a class="nav__item" href="21-settings.html"><span>系统配置</span></a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="rail__foot">
+      <button class="rail__user" type="button" data-dropdown="#user-menu">
+        <span class="avatar">周</span>
+        <span class="rail__user-meta">
+          <span class="rail__user-name">周庭安</span>
+          <span class="rail__user-role">超级管理员</span>
+        </span>
+      </button>
+      <div class="pop hidden user-pop-rail" id="user-menu">
+        <a class="pop__item" href="22-profile.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          个人中心
+        </a>
+        <a class="pop__item" href="23-personal-settings.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M2 12h3M19 12h3M12 2v3M12 19v3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/></svg>
+          个人设置
+        </a>
+        <div class="pop__sep"></div>
+        <a class="pop__item pop__item--danger" href="01-login.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+          退出登录
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ 主区 ============ -->
+  <div class="main">
+
+    <header class="topbar">
+      <nav class="crumbs" aria-label="面包屑">
+        <a href="02-dashboard.html">首页</a>
+        <span class="crumbs__sep">/</span>
+        <span>系统管理</span>
+        <span class="crumbs__sep">/</span>
+        <span class="crumbs__current">用户管理</span>
+      </nav>
+
+      <div class="topbar__right">
+        <label class="topbar__search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" placeholder="搜索 Agent、知识库、工具…" aria-label="全局搜索">
+          <kbd>/</kbd>
+        </label>
+        <button class="icon-btn" type="button" aria-label="通知">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+        </button>
+        <button class="icon-btn" type="button" aria-label="帮助">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4v.3M12 17h.01"/></svg>
+        </button>
+        <span class="avatar avatar--navy">周</span>
+      </div>
+    </header>
+
+    <main class="canvas">
+
+      <div class="page-head enter">
+        <div class="page-head__text">
+          <h1 class="t-display">用户管理</h1>
+          <p class="page-head__sub">管理平台账号、所属部门与角色分配。角色决定权限边界，删除与写操作均受 RBAC 权限点约束。</p>
+        </div>
+        <div class="page-head__actions">
+          <button class="btn btn--primary" type="button" data-open="#new-user" data-permission="user:create">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+            新建用户
+          </button>
+        </div>
+      </div>
+
+      <section class="kpi enter mb-5" aria-label="用户指标">
+        <div class="kpi__item">
+          <p class="kpi__label">用户总数</p>
+          <p class="kpi__value num">7<small>位</small></p>
+          <p class="kpi__foot"><span class="delta delta--up">+2</span> 本月新增</p>
+          <span class="spark" data-spark="agents" data-spark-color="var(--brand)"></span>
+        </div>
+        <div class="kpi__item">
+          <p class="kpi__label">启用中</p>
+          <p class="kpi__value num">5<small>位</small></p>
+          <p class="kpi__foot"><span class="delta delta--up">+1</span> 较上周</p>
+          <span class="spark" data-spark="calls" data-spark-color="var(--aqua)"></span>
+        </div>
+        <div class="kpi__item">
+          <p class="kpi__label">本月新增</p>
+          <p class="kpi__value num">2<small>位</small></p>
+          <p class="kpi__foot"><span class="delta delta--up">+1</span> 较上月</p>
+          <span class="spark" data-spark="tokens" data-spark-color="var(--mint)"></span>
+        </div>
+        <div class="kpi__item">
+          <p class="kpi__label">待激活</p>
+          <p class="kpi__value num">1<small>位</small></p>
+          <p class="kpi__foot"><span class="delta delta--down">1</span> 等待首次登录</p>
+          <span class="spark" data-spark="latency" data-spark-color="var(--brand)"></span>
+        </div>
+      </section>
+
+      <section class="panel enter">
+        <!-- 筛选栏 -->
+        <div class="filters">
+          <div class="chip-set" data-chip-set="#user-rows" data-count-target="#user-count">
+            <button class="chip chip--active" type="button" data-value="all" aria-pressed="true">全部<span class="chip__n">7</span></button>
+            <button class="chip" type="button" data-value="active" aria-pressed="false">启用<span class="chip__n">5</span></button>
+            <button class="chip" type="button" data-value="disabled" aria-pressed="false">禁用<span class="chip__n">1</span></button>
+            <button class="chip" type="button" data-value="pending" aria-pressed="false">待激活<span class="chip__n">1</span></button>
+          </div>
+
+          <label class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" placeholder="按用户名、账号或邮箱搜索" aria-label="搜索用户" data-search-target="#user-rows">
+          </label>
+
+          <div class="filters__spacer"></div>
+
+          <button class="btn btn--outline btn--sm" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+            导出
+          </button>
+        </div>
+
+        <!-- 数据表 -->
+        <div class="table-wrap">
+          <table class="table table--zebra">
+            <thead>
+              <tr>
+                <th class="col-name-36">用户</th>
+                <th>所属部门</th>
+                <th>角色</th>
+                <th>状态</th>
+                <th>最后登录</th>
+                <th>创建时间</th>
+                <th class="col-actions">操作</th>
+              </tr>
+            </thead>
+            <tbody id="user-rows">
+              <tr data-state="active" data-search-text="周庭安 admin admin@chenguang.ai 平台架构组 超级管理员 管理员 正常">
+                <td>
+                  <div class="cell-lead">
+                    <span class="avatar avatar--navy">周</span>
+                    <span>
+                      <span class="cell-lead__name">周庭安</span>
+                      <span class="cell-lead__sub mono">admin · admin@chenguang.ai</span>
+                    </span>
+                  </div>
+                </td>
+                <td>平台架构组</td>
+                <td><span class="badge badge--published">超级管理员</span></td>
+                <td><span class="badge badge--run"><span class="badge__dot"></span>正常</span></td>
+                <td><span class="mono nowrap">2026-12-18 10:44</span></td>
+                <td><span class="mono nowrap">2026-01-12 09:30</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="分配角色" aria-label="分配角色" data-open="#assign-role" data-permission="user:assign_role">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>
+                    </button>
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="user:update">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">当前登录账号，不可删除</div>
+                </td>
+              </tr>
+
+              <tr data-state="active" data-search-text="张岚 zhanglan zhanglan@chenguang.ai 应用运营组 运营人员 正常">
+                <td>
+                  <div class="cell-lead">
+                    <span class="avatar avatar--aqua">张</span>
+                    <span>
+                      <span class="cell-lead__name">张岚</span>
+                      <span class="cell-lead__sub mono">zhanglan · zhanglan@chenguang.ai</span>
+                    </span>
+                  </div>
+                </td>
+                <td>应用运营组</td>
+                <td><span class="tag">运营人员</span></td>
+                <td><span class="badge badge--run"><span class="badge__dot"></span>正常</span></td>
+                <td><span class="mono nowrap">2026-12-18 10:38</span></td>
+                <td><span class="mono nowrap">2026-02-19 14:10</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="分配角色" aria-label="分配角色" data-open="#assign-role" data-permission="user:assign_role">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>
+                    </button>
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="user:update">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                    <button class="icon-btn icon-btn--danger ic-amber tip" type="button" data-tip="删除" aria-label="删除" data-permission="user:delete">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="m19 6-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-state="active" data-search-text="李昀 liyun liyun@chenguang.ai 知识工程组 运营人员 知识库维护 正常">
+                <td>
+                  <div class="cell-lead">
+                    <span class="avatar">李</span>
+                    <span>
+                      <span class="cell-lead__name">李昀</span>
+                      <span class="cell-lead__sub mono">liyun · liyun@chenguang.ai</span>
+                    </span>
+                  </div>
+                </td>
+                <td>知识工程组</td>
+                <td><span class="tag">运营人员</span> <span class="tag">知识库维护</span></td>
+                <td><span class="badge badge--run"><span class="badge__dot"></span>正常</span></td>
+                <td><span class="mono nowrap">2026-12-18 10:22</span></td>
+                <td><span class="mono nowrap">2026-03-05 09:48</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="分配角色" aria-label="分配角色" data-open="#assign-role" data-permission="user:assign_role">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>
+                    </button>
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="user:update">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                    <button class="icon-btn icon-btn--danger ic-amber tip" type="button" data-tip="删除" aria-label="删除" data-permission="user:delete">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="m19 6-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-state="active" data-search-text="王铭 wangming wangming@chenguang.ai 算法平台组 模型管理员 正常">
+                <td>
+                  <div class="cell-lead">
+                    <span class="avatar avatar--slate">王</span>
+                    <span>
+                      <span class="cell-lead__name">王铭</span>
+                      <span class="cell-lead__sub mono">wangming · wangming@chenguang.ai</span>
+                    </span>
+                  </div>
+                </td>
+                <td>算法平台组</td>
+                <td><span class="tag">模型管理员</span></td>
+                <td><span class="badge badge--run"><span class="badge__dot"></span>正常</span></td>
+                <td><span class="mono nowrap">2026-12-18 09:51</span></td>
+                <td><span class="mono nowrap">2026-05-22 16:30</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="分配角色" aria-label="分配角色" data-open="#assign-role" data-permission="user:assign_role">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>
+                    </button>
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="user:update">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                    <button class="icon-btn icon-btn--danger ic-amber tip" type="button" data-tip="删除" aria-label="删除" data-permission="user:delete">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="m19 6-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-state="active" data-search-text="陈叙 chenxu chenxu@chenguang.ai 数据分析组 只读访客 正常">
+                <td>
+                  <div class="cell-lead">
+                    <span class="avatar avatar--aqua">陈</span>
+                    <span>
+                      <span class="cell-lead__name">陈叙</span>
+                      <span class="cell-lead__sub mono">chenxu · chenxu@chenguang.ai</span>
+                    </span>
+                  </div>
+                </td>
+                <td>数据分析组</td>
+                <td><span class="tag">只读访客</span></td>
+                <td><span class="badge badge--run"><span class="badge__dot"></span>正常</span></td>
+                <td><span class="mono nowrap">2026-12-17 18:30</span></td>
+                <td><span class="mono nowrap">2026-08-14 11:05</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="分配角色" aria-label="分配角色" data-open="#assign-role" data-permission="user:assign_role">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>
+                    </button>
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="user:update">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                    <button class="icon-btn icon-btn--danger ic-amber tip" type="button" data-tip="删除" aria-label="删除" data-permission="user:delete">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="m19 6-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-state="disabled" data-search-text="柳清和 liuqinghe liuqinghe@chenguang.ai 应用运营组 运营人员 禁用">
+                <td>
+                  <div class="cell-lead">
+                    <span class="avatar avatar--slate">柳</span>
+                    <span>
+                      <span class="cell-lead__name">柳清和</span>
+                      <span class="cell-lead__sub mono">liuqinghe · liuqinghe@chenguang.ai</span>
+                    </span>
+                  </div>
+                </td>
+                <td>应用运营组</td>
+                <td><span class="tag">运营人员</span></td>
+                <td><span class="badge badge--warn"><span class="badge__dot"></span>禁用</span></td>
+                <td><span class="mono nowrap">2026-12-10 14:08</span></td>
+                <td><span class="mono nowrap">2026-04-02 10:26</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="分配角色" aria-label="分配角色" data-open="#assign-role" data-permission="user:assign_role">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>
+                    </button>
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="user:update">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                    <button class="icon-btn icon-btn--danger ic-amber tip" type="button" data-tip="删除" aria-label="删除" data-permission="user:delete">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="m19 6-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-state="pending" data-search-text="何知遥 hezhiyao hezhiyao@chenguang.ai 产品设计组 未分配 待激活">
+                <td>
+                  <div class="cell-lead">
+                    <span class="avatar avatar--aqua">何</span>
+                    <span>
+                      <span class="cell-lead__name">何知遥</span>
+                      <span class="cell-lead__sub mono">hezhiyao · hezhiyao@chenguang.ai</span>
+                    </span>
+                  </div>
+                </td>
+                <td>产品设计组</td>
+                <td><span class="t-xs t-muted">未分配</span></td>
+                <td><span class="badge badge--info"><span class="badge__dot"></span>待激活</span></td>
+                <td><span class="mono nowrap">—</span></td>
+                <td><span class="mono nowrap">2026-12-15 09:20</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="分配角色" aria-label="分配角色" data-open="#assign-role" data-permission="user:assign_role">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>
+                    </button>
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="user:update">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                    <button class="icon-btn icon-btn--danger ic-amber tip" type="button" data-tip="删除" aria-label="删除" data-permission="user:delete">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="m19 6-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 分页 -->
+        <div class="pager">
+          <span class="pager__info">共 <b class="mono" id="user-count">7</b> 条 · 每页 20 条</span>
+          <nav class="pager__nav" aria-label="分页">
+            <button class="pager__btn" type="button" aria-disabled="true" aria-label="上一页">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button class="pager__btn pager__btn--active" type="button">1</button>
+            <button class="pager__btn" type="button" aria-disabled="true" aria-label="下一页">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </nav>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- 新建用户 -->
+<div class="overlay hidden" id="new-user" data-dismissible>
+  <div class="modal modal--wide" role="dialog" aria-modal="true" aria-labelledby="newuser-title">
+    <div class="modal__head">
+      <span class="modal__icon modal__icon--info">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+      </span>
+      <div>
+        <h2 class="modal__title" id="newuser-title">新建用户</h2>
+        <p class="modal__desc">创建平台账号并分配初始角色；权限按所选角色合并计算，初始密码用于首次登录。</p>
+      </div>
+    </div>
+    <div class="modal__body">
+      <div class="stack stack--gap-4">
+        <div class="grid grid--2">
+          <div class="field">
+            <label class="field__label" for="nu-name">用户名<span class="req">*</span></label>
+            <input class="input" id="nu-name" type="text" placeholder="例如：林知夏">
+          </div>
+          <div class="field">
+            <label class="field__label" for="nu-account">账号<span class="req">*</span></label>
+            <input class="input" id="nu-account" type="text" placeholder="例如：linzhixia">
+          </div>
+          <div class="field">
+            <label class="field__label" for="nu-email">邮箱<span class="req">*</span></label>
+            <input class="input" id="nu-email" type="email" placeholder="name@chenguang.ai">
+          </div>
+          <div class="field">
+            <label class="field__label" for="nu-phone">手机</label>
+            <input class="input" id="nu-phone" type="tel" placeholder="例如：13800138000">
+          </div>
+          <div class="field">
+            <label class="field__label" for="nu-dept">所属部门</label>
+            <select class="select" id="nu-dept">
+              <option selected>平台架构组</option>
+              <option>应用运营组</option>
+              <option>知识工程组</option>
+              <option>算法平台组</option>
+              <option>数据分析组</option>
+              <option>产品设计组</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field__label" for="nu-state">状态</label>
+            <select class="select" id="nu-state">
+              <option selected>启用</option>
+              <option>禁用</option>
+              <option>待激活</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <span class="field__label">角色<span class="req">*</span></span>
+          <div class="grid grid--2 tight-gap">
+            <label class="row row--gap-2 nowrap"><input class="check" type="checkbox" name="nu-role"> <span>管理员</span> <span class="mono t-xs t-muted">admin</span></label>
+            <label class="row row--gap-2 nowrap"><input class="check" type="checkbox" name="nu-role" checked> <span>运营人员</span> <span class="mono t-xs t-muted">operator</span></label>
+            <label class="row row--gap-2 nowrap"><input class="check" type="checkbox" name="nu-role"> <span>知识库维护</span> <span class="mono t-xs t-muted">kb_owner</span></label>
+            <label class="row row--gap-2 nowrap"><input class="check" type="checkbox" name="nu-role"> <span>模型管理员</span> <span class="mono t-xs t-muted">model_admin</span></label>
+            <label class="row row--gap-2 nowrap"><input class="check" type="checkbox" name="nu-role"> <span>只读访客</span> <span class="mono t-xs t-muted">viewer</span></label>
+          </div>
+          <span class="field__hint">可多选，用户权限为所选角色权限点的并集。</span>
+        </div>
+        <div class="field">
+          <label class="field__label" for="nu-password">初始密码<span class="req">*</span></label>
+          <input class="input" id="nu-password" type="password" placeholder="至少 8 位，包含字母与数字">
+          <span class="field__hint">首次登录后需修改密码；请通过安全渠道告知用户。</span>
+        </div>
+      </div>
+    </div>
+    <div class="modal__foot">
+      <button class="btn btn--outline" type="button" data-close>取消</button>
+      <button class="btn btn--primary" type="button" data-close data-permission="user:create">创建用户</button>
+    </div>
+  </div>
+</div>
+
+<!-- 分配角色 -->
+<div class="overlay hidden" id="assign-role" data-dismissible>
+  <div class="modal modal--wide" role="dialog" aria-modal="true" aria-labelledby="assignrole-title">
+    <div class="modal__head">
+      <span class="modal__icon modal__icon--info">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>
+      </span>
+      <div>
+        <h2 class="modal__title" id="assignrole-title">分配角色</h2>
+        <p class="modal__desc">弹窗需角色全量列表，勾选多个角色后按并集合并权限点；当前演示数据以「李昀」为例。</p>
+      </div>
+    </div>
+    <div class="modal__body">
+      <div class="stack stack--gap-4">
+        <dl class="desc">
+          <dt>目标用户</dt>
+          <dd>李昀 <span class="t-xs t-muted mono">liyun · u_1156</span></dd>
+          <dt>当前角色</dt>
+          <dd><span class="tag">运营人员</span> <span class="tag">知识库维护</span></dd>
+        </dl>
+        <div class="field">
+          <span class="field__label">选择角色（全量列表）</span>
+          <div class="grid grid--2 tight-gap">
+            <label class="row row--gap-2 nowrap"><input class="check" type="checkbox" name="assign-role"> <span>管理员</span> <span class="mono t-xs t-muted">64 项</span></label>
+            <label class="row row--gap-2 nowrap"><input class="check" type="checkbox" name="assign-role" checked> <span>运营人员</span> <span class="mono t-xs t-muted">18 项</span></label>
+            <label class="row row--gap-2 nowrap"><input class="check" type="checkbox" name="assign-role" checked> <span>知识库维护</span> <span class="mono t-xs t-muted">14 项</span></label>
+            <label class="row row--gap-2 nowrap"><input class="check" type="checkbox" name="assign-role"> <span>模型管理员</span> <span class="mono t-xs t-muted">11 项</span></label>
+            <label class="row row--gap-2 nowrap"><input class="check" type="checkbox" name="assign-role"> <span>只读访客</span> <span class="mono t-xs t-muted">14 项</span></label>
+          </div>
+          <span class="field__hint">全量角色均展示于此，不因当前筛选或分页隐藏。</span>
+        </div>
+        <div class="field">
+          <span class="field__label">权限预览</span>
+          <dl class="desc">
+            <dt>已选角色</dt>
+            <dd>运营人员、知识库维护（2 个）</dd>
+            <dt>合并权限点</dt>
+            <dd><b class="num">24</b> 项 <span class="t-xs t-muted">（按并集去重）</span></dd>
+            <dt>覆盖模块</dt>
+            <dd>Agent、模型、供应商、Prompt、知识库、工具、用户、角色、系统</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+    <div class="modal__foot">
+      <button class="btn btn--outline" type="button" data-close>取消</button>
+      <button class="btn btn--primary" type="button" data-close data-permission="user:assign_role">保存分配</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/mock-data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>辰光 Agent — 新建 Agent</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<div class="shell">
+
+  <aside class="rail">
+    <a class="rail__brand" href="02-dashboard.html">
+      <svg class="rail__mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="25" height="25" rx="7" stroke="#2a6a94"/>
+        <path d="M5.5 17h15" stroke="#bcd9f6" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M8 17a5 5 0 0 1 10 0" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M13 5.5v2.2M6.6 8.2l1.6 1.6M19.4 8.2l-1.6 1.6" stroke="#bcd9f6" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span class="rail__name">辰光<em> AGENT</em></span>
+    </a>
+    <nav class="rail__scroll">
+      <a class="nav__item" href="02-dashboard.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        <span>工作台</span>
+      </a>
+      <p class="nav__label">构建</p>
+      <a class="nav__item nav__item--active" href="03-agents.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M9 13v2M15 13v2"/></svg>
+        <span>Agent 管理</span>
+        <span class="nav__count">10</span>
+      </a>
+      <a class="nav__item" href="06-models.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+        <span>模型管理</span>
+      </a>
+      <a class="nav__item" href="08-prompts.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6"/><path d="M9 13h6M9 17h4"/></svg>
+        <span>Prompt 管理</span>
+      </a>
+      <a class="nav__item" href="10-knowledge.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+        <span>知识库</span>
+      </a>
+      <a class="nav__item" href="12-tools.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg>
+        <span>工具管理</span>
+      </a>
+      <p class="nav__label">观测</p>
+      <a class="nav__item" href="13-conversations.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
+        <span>对话日志</span>
+      </a>
+      <a class="nav__item" href="14-analytics.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
+        <span>数据统计</span>
+      </a>
+      <p class="nav__label">治理</p>
+      <div class="nav__group">
+        <button class="nav__group-head" type="button" data-nav-group aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3M19 12h3M12 2v3M12 19v3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>系统管理</span>
+          <svg class="nav__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <div class="nav__sub">
+          <a class="nav__item" href="15-users.html"><span>用户管理</span></a>
+          <a class="nav__item" href="16-roles.html"><span>角色管理</span></a>
+          <a class="nav__item" href="17-permissions.html"><span>权限管理</span></a>
+          <a class="nav__item" href="18-api-keys.html"><span>API 密钥</span></a>
+          <a class="nav__item" href="19-audit.html"><span>审计日志</span></a>
+          <a class="nav__item" href="20-alerts.html"><span>告警规则</span></a>
+          <a class="nav__item" href="21-settings.html"><span>系统配置</span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="rail__foot">
+      <button class="rail__user" type="button" data-dropdown="#user-menu">
+        <span class="avatar">周</span>
+        <span class="rail__user-meta">
+          <span class="rail__user-name">周庭安</span>
+          <span class="rail__user-role">超级管理员</span>
+        </span>
+      </button>
+      <div class="pop hidden user-pop-rail" id="user-menu">
+        <a class="pop__item" href="22-profile.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          个人中心
+        </a>
+        <a class="pop__item" href="23-personal-settings.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M2 12h3M19 12h3M12 2v3M12 19v3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/></svg>
+          个人设置
+        </a>
+        <div class="pop__sep"></div>
+        <a class="pop__item pop__item--danger" href="01-login.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+          退出登录
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <nav class="crumbs" aria-label="面包屑">
+        <a href="02-dashboard.html">首页</a>
+        <span class="crumbs__sep">/</span>
+        <a href="03-agents.html">Agent 管理</a>
+        <span class="crumbs__sep">/</span>
+        <span class="crumbs__current">新建 Agent</span>
+      </nav>
+      <div class="topbar__right">
+        <label class="topbar__search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" placeholder="搜索 Agent、知识库、工具…" aria-label="全局搜索">
+          <kbd>/</kbd>
+        </label>
+        <button class="icon-btn" type="button" aria-label="通知">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+        </button>
+        <button class="icon-btn" type="button" aria-label="帮助">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4v.3M12 17h.01"/></svg>
+        </button>
+        <span class="avatar avatar--navy">周</span>
+      </div>
+    </header>
+
+    <main class="canvas">
+
+      <div class="page-head enter">
+        <div class="page-head__text">
+          <h1 class="t-display">新建 Agent</h1>
+          <p class="page-head__sub">按步骤完成配置。保存为草稿后可随时继续编辑，发布会生成版本快照。</p>
+        </div>
+        <div class="page-head__actions">
+          <a class="btn btn--quiet" href="03-agents.html">取消</a>
+          <button class="btn btn--outline" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+            存为草稿
+          </button>
+          <button class="btn btn--primary" type="button" data-open="#publish-modal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19V5M5 12l7-7 7 7"/></svg>
+            发布
+          </button>
+        </div>
+      </div>
+
+      <!-- 步骤轨（复用生命周期组件） -->
+      <section class="panel enter mb-5">
+        <div class="panel__body panel__body--tight">
+          <div class="lifecycle">
+            <div class="lifecycle__step lifecycle__step--done">
+              <p class="lifecycle__no">01</p>
+              <p class="lifecycle__name">基础信息</p>
+              <p class="lifecycle__meta">已完成</p>
+            </div>
+            <div class="lifecycle__step lifecycle__step--current">
+              <p class="lifecycle__no">02</p>
+              <p class="lifecycle__name">模型与提示词</p>
+              <p class="lifecycle__meta">进行中</p>
+            </div>
+            <div class="lifecycle__step lifecycle__step--idle">
+              <p class="lifecycle__no">03</p>
+              <p class="lifecycle__name">知识库与工具</p>
+              <p class="lifecycle__meta">待配置</p>
+            </div>
+            <div class="lifecycle__step lifecycle__step--idle">
+              <p class="lifecycle__no">04</p>
+              <p class="lifecycle__name">安全与发布</p>
+              <p class="lifecycle__meta">待配置</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="split split--wide">
+
+        <!-- 表单主体 -->
+        <div class="stack stack--gap-5">
+
+          <section class="panel enter">
+            <div class="panel__head">
+              <div>
+                <h2 class="panel__title">基础信息</h2>
+                <p class="panel__sub">用于在列表中识别与检索</p>
+              </div>
+            </div>
+            <div class="panel__body">
+              <div class="stack stack--gap-5">
+                <div class="field">
+                  <label class="field__label" for="f-name">名称<span class="req">*</span></label>
+                  <input class="input" id="f-name" type="text" value="投研摘要生成" placeholder="例如：智能客服助手">
+                  <span class="field__hint">建议使用业务场景命名，便于在列表中快速识别。</span>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="f-desc">描述</label>
+                  <textarea class="textarea" id="f-desc" placeholder="一句话说明该 Agent 的职责与适用场景">面向投研团队，自动抽取公告与研报要点，输出结构化摘要，服务对象为研究员与投资经理。</textarea>
+                </div>
+
+                <div class="field">
+                  <span class="field__label">归属</span>
+                  <div class="radio-cards">
+                    <label class="radio-card">
+                      <input type="radio" name="scope" checked>
+                      <span class="radio-card__title">仅自己可用</span>
+                      <span class="radio-card__desc">只有创建者可在编排与发布中使用</span>
+                    </label>
+                    <label class="radio-card">
+                      <input type="radio" name="scope">
+                      <span class="radio-card__title">团队共享</span>
+                      <span class="radio-card__desc">同部门成员可查看与复制配置</span>
+                    </label>
+                    <label class="radio-card">
+                      <input type="radio" name="scope">
+                      <span class="radio-card__title">平台公开</span>
+                      <span class="radio-card__desc">全平台可见，可被其他 Agent 复用</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel enter">
+            <div class="panel__head">
+              <div>
+                <h2 class="panel__title">模型与提示词</h2>
+                <p class="panel__sub">决定 Agent 的推理能力与输出风格</p>
+              </div>
+            </div>
+            <div class="panel__body">
+              <div class="stack stack--gap-5">
+                <div class="field">
+                  <label class="field__label" for="f-model">模型<span class="req">*</span></label>
+                  <select class="select" id="f-model">
+                    <option>gpt-4o · OpenAI · 128K 上下文 · ¥18 / ¥72 每百万 tokens</option>
+                    <option selected>gpt-4o-mini · OpenAI · 128K 上下文 · ¥1.1 / ¥4.4 每百万 tokens</option>
+                    <option>claude-sonnet-4 · Anthropic · 200K 上下文 · ¥21.6 / ¥108 每百万 tokens</option>
+                    <option>qwen-max · 阿里云百炼 · 32K 上下文 · ¥2.4 / ¥9.6 每百万 tokens</option>
+                    <option>deepseek-chat · DeepSeek · 64K 上下文 · ¥1 / ¥2 每百万 tokens</option>
+                  </select>
+                </div>
+
+                <div class="grid grid--3">
+                  <div class="field">
+                    <label class="field__label" for="f-temp">temperature</label>
+                    <input class="input mono" id="f-temp" type="text" value="0.3">
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="f-topp">top_p</label>
+                    <input class="input mono" id="f-topp" type="text" value="0.9">
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="f-max">最大输出 tokens</label>
+                    <input class="input mono" id="f-max" type="text" value="2048">
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="f-prompt">关联 Prompt</label>
+                  <select class="select" id="f-prompt">
+                    <option selected>投研观点提炼 v1（草稿）</option>
+                    <option>工单摘要 v2</option>
+                    <option>不关联，直接填写系统提示词</option>
+                  </select>
+                  <span class="field__hint">关联后可随 Prompt 版本迭代更新，无需重新编辑该 Agent。</span>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="f-sys">系统提示词</label>
+                  <textarea class="textarea textarea--code" id="f-sys">你是投研摘要助手。请从输入的公告或研报中抽取：核心结论、关键数据、风险提示三类信息，按结构化条目输出。不臆造未出现的数据，缺失项标注「未披露」。</textarea>
+                  <span class="field__hint">约 <b class="mono">168</b> tokens</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel enter">
+            <div class="panel__head">
+              <div>
+                <h2 class="panel__title">知识库与工具</h2>
+                <p class="panel__sub">可选。开启后 Agent 将具备检索与外部调用能力</p>
+              </div>
+            </div>
+            <div class="panel__body">
+              <div class="stack stack--gap-5">
+                <div class="field">
+                  <label class="field__label" for="f-kb">关联知识库</label>
+                  <select class="select select--multi" id="f-kb" multiple size="4">
+                    <option selected>产品手册知识库（128 文档 / 8,420 分段）</option>
+                    <option selected>合同法规库（396 文档 / 31,260 分段）</option>
+                    <option>研发规范与最佳实践（74 文档 / 4,180 分段）</option>
+                    <option>历史工单与解决方案（2,140 文档 / 96,400 分段）</option>
+                  </select>
+                  <span class="field__hint">按 Ctrl / Cmd 多选。检索模式与相似度阈值在「检索设置」中调整。</span>
+                </div>
+
+                <div class="grid grid--2">
+                  <div class="field">
+                    <label class="field__label" for="f-retrieval">检索模式</label>
+                    <select class="select" id="f-retrieval">
+                      <option>向量检索</option>
+                      <option selected>混合检索（向量 + 关键词，RRF 融合）</option>
+                      <option>关键词检索</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="f-topk">Top K</label>
+                    <input class="input mono" id="f-topk" type="text" value="5">
+                  </div>
+                </div>
+
+                <div class="set-row">
+                  <div class="set-row__text">
+                    <p class="set-row__title">启用重排模型</p>
+                    <p class="set-row__desc">对召回结果二次排序，提升前 5 条准确率；会增加约 180ms 延迟。</p>
+                  </div>
+                  <div class="set-row__control">
+                    <span class="badge badge--run" id="rerank-state">已启用</span>
+                    <label class="switch"><input type="checkbox" checked data-switch-label="#rerank-state" data-on="已启用" data-off="已停用"><span class="switch__track"></span><span class="switch__thumb"></span></label>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <span class="field__label">启用工具</span>
+                  <div class="grid grid--2 tight-gap">
+                    <label class="radio-card">
+                      <input type="checkbox" checked>
+                      <span class="radio-card__title">网页搜索</span>
+                      <span class="radio-card__desc">内置 · 平均 820ms · 错误率 0.4%</span>
+                    </label>
+                    <label class="radio-card">
+                      <input type="checkbox">
+                      <span class="radio-card__title">订单系统查询</span>
+                      <span class="radio-card__desc">HTTP · 平均 460ms · 错误率 0.9%</span>
+                    </label>
+                    <label class="radio-card">
+                      <input type="checkbox" checked>
+                      <span class="radio-card__title">Python 沙箱</span>
+                      <span class="radio-card__desc">内置 · 平均 1,480ms · 错误率 3.8%</span>
+                    </label>
+                    <label class="radio-card">
+                      <input type="checkbox">
+                      <span class="radio-card__title">企业微信通知</span>
+                      <span class="radio-card__desc">HTTP · 平均 180ms · 错误率 0.1%</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel enter">
+            <div class="panel__head">
+              <div>
+                <h2 class="panel__title">安全与发布</h2>
+                <p class="panel__sub">输出限制与访问策略</p>
+              </div>
+            </div>
+            <div class="panel__body">
+              <div class="stack">
+                <div class="set-row">
+                  <div class="set-row__text">
+                    <p class="set-row__title">敏感词过滤</p>
+                    <p class="set-row__desc">命中内置词库时中断输出并提示，适用于对外服务的 Agent。</p>
+                  </div>
+                  <div class="set-row__control">
+                    <span class="badge badge--run" id="safe-state">已启用</span>
+                    <label class="switch"><input type="checkbox" checked data-switch-label="#safe-state" data-on="已启用" data-off="已停用"><span class="switch__track"></span><span class="switch__thumb"></span></label>
+                  </div>
+                </div>
+                <div class="set-row">
+                  <div class="set-row__text">
+                    <p class="set-row__title">输出附带引用来源</p>
+                    <p class="set-row__desc">在回答末尾列出命中的知识与文档分段，便于人工核对。</p>
+                  </div>
+                  <div class="set-row__control">
+                    <span class="badge badge--run" id="cite-state">已启用</span>
+                    <label class="switch"><input type="checkbox" checked data-switch-label="#cite-state" data-on="已启用" data-off="已停用"><span class="switch__track"></span><span class="switch__thumb"></span></label>
+                  </div>
+                </div>
+                <div class="set-row">
+                  <div class="set-row__text">
+                    <p class="set-row__title">开放 API 调用</p>
+                    <p class="set-row__desc">发布后可通过 <span class="mono">/api/v1/agents/&#123;id&#125;/invoke</span> 调用，需持有具备 <span class="mono">agent:invoke</span> 范围的密钥。</p>
+                  </div>
+                  <div class="set-row__control">
+                    <span class="badge badge--draft" id="api-state">已停用</span>
+                    <label class="switch"><input type="checkbox" data-switch-label="#api-state" data-on="已启用" data-off="已停用"><span class="switch__track"></span><span class="switch__thumb"></span></label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- 右栏：实时预览 -->
+        <div class="stack stack--gap-5">
+          <section class="panel enter">
+            <div class="panel__head panel__head--plain">
+              <div>
+                <h2 class="panel__title">配置预览</h2>
+                <p class="panel__sub">随表单实时更新</p>
+              </div>
+            </div>
+            <div class="panel__body panel__body--tight">
+              <div class="stack stack--gap-4">
+                <div class="row row--gap-3">
+                  <span class="kind-icon kind-icon--navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M9 13v2M15 13v2"/></svg></span>
+                  <div>
+                    <p class="t-strong">投研摘要生成</p>
+                    <p class="t-xs t-muted mono">草稿 · 未发布</p>
+                  </div>
+                </div>
+
+                <hr class="divider">
+
+                <dl class="stack stack--gap-3">
+                  <div class="stat-mini"><dt>模型</dt><dd>gpt-4o-mini</dd></div>
+                  <div class="stat-mini"><dt>Prompt</dt><dd>投研观点提炼 v1</dd></div>
+                  <div class="stat-mini"><dt>知识库</dt><dd>2 个</dd></div>
+                  <div class="stat-mini"><dt>工具</dt><dd>2 个</dd></div>
+                  <div class="stat-mini"><dt>检索模式</dt><dd>混合检索</dd></div>
+                </dl>
+
+                <div class="lifecycle">
+                  <div class="lifecycle__step lifecycle__step--done">
+                    <p class="lifecycle__no">01</p>
+                    <p class="lifecycle__name">草稿</p>
+                  </div>
+                  <div class="lifecycle__step lifecycle__step--idle">
+                    <p class="lifecycle__no">02</p>
+                    <p class="lifecycle__name">已发布</p>
+                  </div>
+                  <div class="lifecycle__step lifecycle__step--idle">
+                    <p class="lifecycle__no">03</p>
+                    <p class="lifecycle__name">运行中</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel enter">
+            <div class="panel__head panel__head--plain">
+              <h2 class="panel__title">成本预估</h2>
+            </div>
+            <div class="panel__body panel__body--tight">
+              <dl class="stack stack--gap-3">
+                <div class="stat-mini"><dt>单次调用 tokens</dt><dd>≈ 3.2k</dd></div>
+                <div class="stat-mini"><dt>单次成本</dt><dd>¥ 0.012</dd></div>
+                <div class="stat-mini"><dt>日调用 1 万次</dt><dd>¥ 120.00</dd></div>
+                <div class="stat-mini"><dt>月度预算</dt><dd>¥ 3,600</dd></div>
+              </dl>
+              <p class="t-xs t-muted mt-4 note-line">
+                按每次请求平均 2.4k 输入 + 0.8k 输出估算，未计入知识库检索与工具调用开销。
+              </p>
+            </div>
+          </section>
+
+          <section class="panel enter">
+            <div class="panel__head panel__head--plain">
+              <h2 class="panel__title">配置检查</h2>
+            </div>
+            <div class="panel__body panel__body--tight">
+              <div class="stack stack--gap-3">
+                <div class="row row--gap-2">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="var(--mint)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="m5 13 4 4L19 7"/></svg>
+                  <span class="t-sm">已选择模型与输出上限</span>
+                </div>
+                <div class="row row--gap-2">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="var(--mint)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="m5 13 4 4L19 7"/></svg>
+                  <span class="t-sm">已配置系统提示词</span>
+                </div>
+                <div class="row row--gap-2">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>
+                  <span class="t-sm">知识库相似度阈值使用默认值 <b class="mono">0.72</b></span>
+                </div>
+                <div class="row row--gap-2">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>
+                  <span class="t-sm">尚未执行连通性测试</span>
+                </div>
+              </div>
+              <button class="btn btn--outline btn--block btn--sm mt-4" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m5 3 14 9-14 9V3Z"/></svg>
+                运行测试对话
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="overlay hidden" id="publish-modal" data-dismissible>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pub-title">
+    <div class="modal__head">
+      <span class="modal__icon modal__icon--info">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19V5M5 12l7-7 7 7"/></svg>
+      </span>
+      <div>
+        <h2 class="modal__title" id="pub-title">发布 Agent</h2>
+        <p class="modal__desc">发布会生成版本快照并进入已发布状态，可随时启动或回滚。</p>
+      </div>
+    </div>
+    <div class="modal__body">
+      <div class="stack stack--gap-3">
+        <div class="field">
+          <label class="field__label" for="pub-ver">版本号</label>
+          <input class="input mono" id="pub-ver" type="text" value="v1.0">
+        </div>
+        <div class="field">
+          <label class="field__label" for="pub-note">版本说明</label>
+          <textarea class="textarea" id="pub-note" placeholder="本次变更摘要">首个版本：接入合同法规库与网页搜索，启用重排。</textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal__foot">
+      <button class="btn btn--outline" type="button" data-close>取消</button>
+      <button class="btn btn--primary" type="button" data-close>确认发布</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/mock-data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

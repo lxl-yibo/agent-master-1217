@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>辰光 Agent — 对话日志</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ============ 导航轨 ============ -->
+  <aside class="rail">
+    <a class="rail__brand" href="02-dashboard.html">
+      <svg class="rail__mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="25" height="25" rx="7" stroke="#2a6a94"/>
+        <path d="M5.5 17h15" stroke="#bcd9f6" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M8 17a5 5 0 0 1 10 0" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M13 5.5v2.2M6.6 8.2l1.6 1.6M19.4 8.2l-1.6 1.6" stroke="#bcd9f6" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span class="rail__name">辰光<em> AGENT</em></span>
+    </a>
+
+    <nav class="rail__scroll">
+      <a class="nav__item" href="02-dashboard.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        <span>工作台</span>
+      </a>
+
+      <p class="nav__label">构建</p>
+
+      <a class="nav__item" href="03-agents.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M9 13v2M15 13v2"/></svg>
+        <span>Agent 管理</span>
+        <span class="nav__count">10</span>
+      </a>
+
+      <a class="nav__item" href="06-models.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+        <span>模型管理</span>
+      </a>
+
+      <a class="nav__item" href="08-prompts.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6"/><path d="M9 13h6M9 17h4"/></svg>
+        <span>Prompt 管理</span>
+      </a>
+
+      <a class="nav__item" href="10-knowledge.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+        <span>知识库</span>
+      </a>
+
+      <a class="nav__item" href="12-tools.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg>
+        <span>工具管理</span>
+      </a>
+
+      <p class="nav__label">观测</p>
+
+      <a class="nav__item nav__item--active" href="13-conversations.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
+        <span>对话日志</span>
+      </a>
+
+      <a class="nav__item" href="14-analytics.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
+        <span>数据统计</span>
+      </a>
+
+      <p class="nav__label">治理</p>
+
+      <div class="nav__group">
+        <button class="nav__group-head" type="button" data-nav-group aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3M19 12h3M12 2v3M12 19v3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>系统管理</span>
+          <svg class="nav__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <div class="nav__sub">
+          <a class="nav__item" href="15-users.html"><span>用户管理</span></a>
+          <a class="nav__item" href="16-roles.html"><span>角色管理</span></a>
+          <a class="nav__item" href="17-permissions.html"><span>权限管理</span></a>
+          <a class="nav__item" href="18-api-keys.html"><span>API 密钥</span></a>
+          <a class="nav__item" href="19-audit.html"><span>审计日志</span></a>
+          <a class="nav__item" href="20-alerts.html"><span>告警规则</span></a>
+          <a class="nav__item" href="21-settings.html"><span>系统配置</span></a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="rail__foot">
+      <button class="rail__user" type="button" data-dropdown="#user-menu">
+        <span class="avatar">周</span>
+        <span class="rail__user-meta">
+          <span class="rail__user-name">周庭安</span>
+          <span class="rail__user-role">超级管理员</span>
+        </span>
+      </button>
+      <div class="pop hidden user-pop-rail" id="user-menu">
+        <a class="pop__item" href="22-profile.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          个人中心
+        </a>
+        <a class="pop__item" href="23-personal-settings.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M2 12h3M19 12h3M12 2v3M12 19v3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/></svg>
+          个人设置
+        </a>
+        <div class="pop__sep"></div>
+        <a class="pop__item pop__item--danger" href="01-login.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+          退出登录
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ 主区 ============ -->
+  <div class="main">
+
+    <header class="topbar">
+      <nav class="crumbs" aria-label="面包屑">
+        <a href="02-dashboard.html">首页</a>
+        <span class="crumbs__sep">/</span>
+        <span class="crumbs__current">对话日志</span>
+      </nav>
+
+      <div class="topbar__right">
+        <label class="topbar__search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" placeholder="搜索 Agent、知识库、工具…" aria-label="全局搜索">
+          <kbd>/</kbd>
+        </label>
+        <button class="icon-btn" type="button" aria-label="通知">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+        </button>
+        <button class="icon-btn" type="button" aria-label="帮助">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4v.3M12 17h.01"/></svg>
+        </button>
+        <span class="avatar avatar--navy">周</span>
+      </div>
+    </header>
+
+    <main class="canvas">
+
+      <div class="page-head enter">
+        <div class="page-head__text">
+          <h1 class="t-display">对话日志</h1>
+          <p class="page-head__sub">记录每次 Agent 会话的轮次、Token 用量、耗时与最终状态，用于问题回溯与效果分析。</p>
+        </div>
+        <div class="page-head__actions">
+          <button class="btn btn--outline" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+            导出日志
+          </button>
+          <button class="btn btn--primary" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+            刷新
+          </button>
+        </div>
+      </div>
+
+      <p class="t-xs t-muted note-line mb-5 enter">占位模块：本期后端接口未实现，数据来自本地演示数据。</p>
+
+      <section class="kpi enter mb-5" aria-label="对话日志指标">
+        <div class="kpi__item">
+          <p class="kpi__label">会话总数</p>
+          <p class="kpi__value num">8<small>条</small></p>
+          <p class="kpi__foot"><span class="delta delta--flat">持平</span> 近 7 天</p>
+          <span class="spark" data-spark="agents" data-spark-color="var(--brand)"></span>
+        </div>
+        <div class="kpi__item">
+          <p class="kpi__label">今日会话</p>
+          <p class="kpi__value num">8<small>次</small></p>
+          <p class="kpi__foot"><span class="delta delta--flat">持平</span> 较昨日</p>
+          <span class="spark" data-spark="calls" data-spark-color="var(--aqua)"></span>
+        </div>
+        <div class="kpi__item">
+          <p class="kpi__label">平均轮次</p>
+          <p class="kpi__value num">4.8<small>轮</small></p>
+          <p class="kpi__foot"><span class="delta delta--up">+0.4</span> 较昨日</p>
+          <span class="spark" data-spark="tokens" data-spark-color="var(--mint)"></span>
+        </div>
+        <div class="kpi__item">
+          <p class="kpi__label">满意率</p>
+          <p class="kpi__value num">94.2<small>%</small></p>
+          <p class="kpi__foot"><span class="delta delta--up">+1.8%</span> 近 7 天</p>
+          <span class="spark" data-spark="latency" data-spark-color="var(--brand)"></span>
+        </div>
+      </section>
+
+      <section class="panel enter">
+        <!-- 筛选栏 -->
+        <div class="filters">
+          <div class="chip-set" data-chip-set="#conv-rows" data-count-target="#conv-count">
+            <button class="chip chip--active" type="button" data-value="all" aria-pressed="true">全部<span class="chip__n">8</span></button>
+            <button class="chip" type="button" data-value="progress" aria-pressed="false">进行中<span class="chip__n">1</span></button>
+            <button class="chip" type="button" data-value="done" aria-pressed="false">已完成<span class="chip__n">6</span></button>
+            <button class="chip" type="button" data-value="failed" aria-pressed="false">失败<span class="chip__n">1</span></button>
+          </div>
+
+          <label class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" placeholder="按会话 ID、用户或内容搜索" aria-label="搜索对话日志" data-search-target="#conv-rows">
+          </label>
+
+          <div class="filters__spacer"></div>
+
+          <button class="btn btn--outline btn--sm" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            2026-12-12 至 2026-12-18
+          </button>
+          <button class="btn btn--outline btn--sm" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M6 12h12M10 18h4"/></svg>
+            筛选
+          </button>
+        </div>
+
+        <!-- 批量操作条 -->
+        <div class="bulk-bar hidden" data-bulk-bar>
+          <span>已选择 <b data-bulk-count>0</b> 项</span>
+          <button class="btn btn--outline btn--sm" type="button">批量导出</button>
+          <button class="btn btn--quiet btn--sm" type="button">取消选择</button>
+        </div>
+
+        <!-- 数据表 -->
+        <div class="table-wrap">
+          <table class="table table--zebra">
+            <thead>
+              <tr>
+                <th class="col-check"><input class="check" type="checkbox" aria-label="全选" data-select-all="#conv-rows"></th>
+                <th>会话 ID</th>
+                <th>用户</th>
+                <th>Agent</th>
+                <th class="ta-r">轮次</th>
+                <th class="ta-r">总耗时</th>
+                <th class="ta-r">Token 用量</th>
+                <th>状态</th>
+                <th>开始时间</th>
+                <th class="col-actions">操作</th>
+              </tr>
+            </thead>
+            <tbody id="conv-rows">
+              <tr data-state="done" data-search-text="cv_20261218_0091 张岚 u_1042 智能客服助手 已完成 10:42 客户询问年度企业版是否支持私有化部署，以及最低并发要求是多少？">
+                <td><input class="check" type="checkbox" aria-label="选择会话 cv_20261218_0091" data-row-check></td>
+                <td><a class="mono t-link" href="13-conversations.html">cv_20261218_0091</a></td>
+                <td>张岚</td>
+                <td>智能客服助手</td>
+                <td class="num ta-r">6</td>
+                <td class="num ta-r">1,180 ms</td>
+                <td class="num ta-r">8,420</td>
+                <td><span class="badge badge--run"><span class="badge__dot"></span>已完成</span></td>
+                <td class="mono">2026-12-18 10:42</td>
+                <td><a class="link-action" href="13-conversations.html">查看详情</a></td>
+              </tr>
+
+              <tr data-state="done" data-search-text="cv_20261218_0090 王铭 u_2081 合同审查专员 已完成 10:31 请抽取这份采购合同中的违约责任条款，并标注赔付上限金额。">
+                <td><input class="check" type="checkbox" aria-label="选择会话 cv_20261218_0090" data-row-check></td>
+                <td><a class="mono t-link" href="13-conversations.html">cv_20261218_0090</a></td>
+                <td>王铭</td>
+                <td>合同审查专员</td>
+                <td class="num ta-r">3</td>
+                <td class="num ta-r">4,120 ms</td>
+                <td class="num ta-r">31,260</td>
+                <td><span class="badge badge--run"><span class="badge__dot"></span>已完成</span></td>
+                <td class="mono">2026-12-18 10:31</td>
+                <td><a class="link-action" href="13-conversations.html">查看详情</a></td>
+              </tr>
+
+              <tr data-state="done" data-search-text="cv_20261218_0089 系统 system 工单分类器 已完成 10:28 工单 #88213 描述的问题应该归到哪个分类，优先级建议给多少？">
+                <td><input class="check" type="checkbox" aria-label="选择会话 cv_20261218_0089" data-row-check></td>
+                <td><a class="mono t-link" href="13-conversations.html">cv_20261218_0089</a></td>
+                <td>系统</td>
+                <td>工单分类器</td>
+                <td class="num ta-r">2</td>
+                <td class="num ta-r">320 ms</td>
+                <td class="num ta-r">1,240</td>
+                <td><span class="badge badge--run"><span class="badge__dot"></span>已完成</span></td>
+                <td class="mono">2026-12-18 10:28</td>
+                <td><a class="link-action" href="13-conversations.html">查看详情</a></td>
+              </tr>
+
+              <tr data-state="progress" data-search-text="cv_20261218_0088 柳清和 u_3007 数据洞察 Copilot 进行中 已转人工 10:12 帮我对比 2025Q3 与 2026Q3 的收入结构差异，并解释主要驱动因素。">
+                <td><input class="check" type="checkbox" aria-label="选择会话 cv_20261218_0088" data-row-check></td>
+                <td><a class="mono t-link" href="13-conversations.html">cv_20261218_0088</a></td>
+                <td>柳清和</td>
+                <td>数据洞察 Copilot</td>
+                <td class="num ta-r">9</td>
+                <td class="num ta-r">5,640 ms</td>
+                <td class="num ta-r">22,680</td>
+                <td><span class="badge badge--info"><span class="badge__dot"></span>已转人工</span></td>
+                <td class="mono">2026-12-18 10:12</td>
+                <td><a class="link-action" href="13-conversations.html">查看详情</a></td>
+              </tr>
+
+              <tr data-state="done" data-search-text="cv_20261218_0087 李昀 u_1156 代码评审助手 已完成 09:58 这段 Python 代码在并发下会不会出现竞态？请指出并给出修复版本。">
+                <td><input class="check" type="checkbox" aria-label="选择会话 cv_20261218_0087" data-row-check></td>
+                <td><a class="mono t-link" href="13-conversations.html">cv_20261218_0087</a></td>
+                <td>李昀</td>
+                <td>代码评审助手</td>
+                <td class="num ta-r">4</td>
+                <td class="num ta-r">2,080 ms</td>
+                <td class="num ta-r">9,640</td>
+                <td><span class="badge badge--run"><span class="badge__dot"></span>已完成</span></td>
+                <td class="mono">2026-12-18 09:58</td>
+                <td><a class="link-action" href="13-conversations.html">查看详情</a></td>
+              </tr>
+
+              <tr data-state="failed" data-search-text="cv_20261218_0086 张岚 u_1042 知识问答门户 失败 09:41 知识库检索没有返回关于「分段重叠比例」的内容，请检查索引是否正常。">
+                <td><input class="check" type="checkbox" aria-label="选择会话 cv_20261218_0086" data-row-check></td>
+                <td><a class="mono t-link" href="13-conversations.html">cv_20261218_0086</a></td>
+                <td>张岚</td>
+                <td>知识问答门户</td>
+                <td class="num ta-r">2</td>
+                <td class="num ta-r">620 ms</td>
+                <td class="num ta-r">2,140</td>
+                <td><span class="badge badge--warn"><span class="badge__dot"></span>失败</span></td>
+                <td class="mono">2026-12-18 09:41</td>
+                <td><a class="link-action" href="13-conversations.html">查看详情</a></td>
+              </tr>
+
+              <tr data-state="done" data-search-text="cv_20261218_0085 陈叙 u_2210 营销文案工坊 已完成 09:20 为新品发布生成三版不同调性的朋友圈文案，面向 25-35 岁人群。">
+                <td><input class="check" type="checkbox" aria-label="选择会话 cv_20261218_0085" data-row-check></td>
+                <td><a class="mono t-link" href="13-conversations.html">cv_20261218_0085</a></td>
+                <td>陈叙</td>
+                <td>营销文案工坊</td>
+                <td class="num ta-r">5</td>
+                <td class="num ta-r">3,260 ms</td>
+                <td class="num ta-r">6,280</td>
+                <td><span class="badge badge--run"><span class="badge__dot"></span>已完成</span></td>
+                <td class="mono">2026-12-18 09:20</td>
+                <td><a class="link-action" href="13-conversations.html">查看详情</a></td>
+              </tr>
+
+              <tr data-state="done" data-search-text="cv_20261218_0084 系统 system 运维巡检机器人 已完成 09:04 根据 SOP 排查生产环境 502 告警，需要依次检查哪些环节？">
+                <td><input class="check" type="checkbox" aria-label="选择会话 cv_20261218_0084" data-row-check></td>
+                <td><a class="mono t-link" href="13-conversations.html">cv_20261218_0084</a></td>
+                <td>系统</td>
+                <td>运维巡检机器人</td>
+                <td class="num ta-r">7</td>
+                <td class="num ta-r">780 ms</td>
+                <td class="num ta-r">11,240</td>
+                <td><span class="badge badge--run"><span class="badge__dot"></span>已完成</span></td>
+                <td class="mono">2026-12-18 09:04</td>
+                <td><a class="link-action" href="13-conversations.html">查看详情</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 分页 -->
+        <div class="pager">
+          <span class="pager__info">共 <b class="mono" id="conv-count">8</b> 条 · 每页 20 条</span>
+          <nav class="pager__nav" aria-label="分页">
+            <button class="pager__btn" type="button" aria-disabled="true" aria-label="上一页">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button class="pager__btn pager__btn--active" type="button">1</button>
+            <button class="pager__btn" type="button" aria-disabled="true" aria-label="下一页">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </nav>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script src="js/mock-data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>辰光 Agent — 智能客服助手</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<div class="shell">
+
+  <aside class="rail">
+    <a class="rail__brand" href="02-dashboard.html">
+      <svg class="rail__mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="25" height="25" rx="7" stroke="#2a6a94"/>
+        <path d="M5.5 17h15" stroke="#bcd9f6" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M8 17a5 5 0 0 1 10 0" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M13 5.5v2.2M6.6 8.2l1.6 1.6M19.4 8.2l-1.6 1.6" stroke="#bcd9f6" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span class="rail__name">辰光<em> AGENT</em></span>
+    </a>
+
+    <nav class="rail__scroll">
+      <a class="nav__item" href="02-dashboard.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        <span>工作台</span>
+      </a>
+      <p class="nav__label">构建</p>
+      <a class="nav__item nav__item--active" href="03-agents.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M9 13v2M15 13v2"/></svg>
+        <span>Agent 管理</span>
+        <span class="nav__count">10</span>
+      </a>
+      <a class="nav__item" href="06-models.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+        <span>模型管理</span>
+      </a>
+      <a class="nav__item" href="08-prompts.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6"/><path d="M9 13h6M9 17h4"/></svg>
+        <span>Prompt 管理</span>
+      </a>
+      <a class="nav__item" href="10-knowledge.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+        <span>知识库</span>
+      </a>
+      <a class="nav__item" href="12-tools.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg>
+        <span>工具管理</span>
+      </a>
+      <p class="nav__label">观测</p>
+      <a class="nav__item" href="13-conversations.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
+        <span>对话日志</span>
+      </a>
+      <a class="nav__item" href="14-analytics.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
+        <span>数据统计</span>
+      </a>
+      <p class="nav__label">治理</p>
+      <div class="nav__group">
+        <button class="nav__group-head" type="button" data-nav-group aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3M19 12h3M12 2v3M12 19v3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>系统管理</span>
+          <svg class="nav__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <div class="nav__sub">
+          <a class="nav__item" href="15-users.html"><span>用户管理</span></a>
+          <a class="nav__item" href="16-roles.html"><span>角色管理</span></a>
+          <a class="nav__item" href="17-permissions.html"><span>权限管理</span></a>
+          <a class="nav__item" href="18-api-keys.html"><span>API 密钥</span></a>
+          <a class="nav__item" href="19-audit.html"><span>审计日志</span></a>
+          <a class="nav__item" href="20-alerts.html"><span>告警规则</span></a>
+          <a class="nav__item" href="21-settings.html"><span>系统配置</span></a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="rail__foot">
+      <button class="rail__user" type="button" data-dropdown="#user-menu">
+        <span class="avatar">周</span>
+        <span class="rail__user-meta">
+          <span class="rail__user-name">周庭安</span>
+          <span class="rail__user-role">超级管理员</span>
+        </span>
+      </button>
+      <div class="pop hidden user-pop-rail" id="user-menu">
+        <a class="pop__item" href="22-profile.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          个人中心
+        </a>
+        <a class="pop__item" href="23-personal-settings.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M2 12h3M19 12h3M12 2v3M12 19v3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/></svg>
+          个人设置
+        </a>
+        <div class="pop__sep"></div>
+        <a class="pop__item pop__item--danger" href="01-login.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+          退出登录
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+
+    <header class="topbar">
+      <nav class="crumbs" aria-label="面包屑">
+        <a href="02-dashboard.html">首页</a>
+        <span class="crumbs__sep">/</span>
+        <a href="03-agents.html">Agent 管理</a>
+        <span class="crumbs__sep">/</span>
+        <span class="crumbs__current">智能客服助手</span>
+      </nav>
+      <div class="topbar__right">
+        <label class="topbar__search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" placeholder="搜索 Agent、知识库、工具…" aria-label="全局搜索">
+          <kbd>/</kbd>
+        </label>
+        <button class="icon-btn" type="button" aria-label="通知">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+        </button>
+        <button class="icon-btn" type="button" aria-label="帮助">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4v.3M12 17h.01"/></svg>
+        </button>
+        <span class="avatar avatar--navy">周</span>
+      </div>
+    </header>
+
+    <main class="canvas">
+
+      <!-- 返回 -->
+      <a class="link-action mb-4" href="03-agents.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="m15 18-6-6 6-6"/></svg>
+        返回 Agent 列表
+      </a>
+
+      <!-- 详情页头 -->
+      <section class="panel enter mb-5">
+        <div class="detail-head">
+          <span class="detail-head__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M9 13v2M15 13v2"/></svg>
+          </span>
+          <div class="grow">
+            <div class="detail-head__title">
+              <span class="detail-head__name">智能客服助手</span>
+              <span class="badge badge--run"><span class="badge__dot"></span>运行中</span>
+              <span class="tag mono">v2.4</span>
+            </div>
+            <div class="detail-head__meta">
+              <span>ID <b class="mono">ag_7f31c2</b></span>
+              <span>负责人 <b>张岚</b></span>
+              <span>创建于 <b class="mono">2026-08-14</b></span>
+              <span>最近更新 <b>3 分钟前</b></span>
+              <span>上线 <b class="mono">127</b> 天</span>
+            </div>
+          </div>
+          <div class="row row--gap-2 self-center">
+            <a class="btn btn--outline" href="07-model-test.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m5 3 14 9-14 9V3Z"/></svg>
+              调试
+            </a>
+            <button class="btn btn--outline" type="button" data-open="#version-drawer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 8v5l3 2"/></svg>
+              版本历史
+            </button>
+            <button class="btn btn--outline" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+              停止
+            </button>
+            <a class="btn btn--primary" href="05-agent-create.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              编辑配置
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 生命周期轨 -->
+      <section class="panel enter mb-5">
+        <div class="panel__head panel__head--plain">
+          <div>
+            <h2 class="panel__title">上线状态</h2>
+            <p class="panel__sub">当前处于「运行中」，全量流量已接入</p>
+          </div>
+          <div class="panel__actions">
+            <span class="t-xs t-muted">最近发布 <b class="mono">2026-12-17 14:22</b></span>
+          </div>
+        </div>
+        <div class="panel__body panel__body--tight">
+          <div class="lifecycle">
+            <div class="lifecycle__step lifecycle__step--done">
+              <p class="lifecycle__no">01</p>
+              <p class="lifecycle__name">草稿</p>
+              <p class="lifecycle__meta">配置完成 <span class="mono">08-14</span></p>
+            </div>
+            <div class="lifecycle__step lifecycle__step--done">
+              <p class="lifecycle__no">02</p>
+              <p class="lifecycle__name">已发布</p>
+              <p class="lifecycle__meta">共 <span class="mono">9</span> 个版本</p>
+            </div>
+            <div class="lifecycle__step lifecycle__step--current">
+              <p class="lifecycle__no">03</p>
+              <p class="lifecycle__name">运行中</p>
+              <p class="lifecycle__meta">已运行 <span class="mono">127</span> 天</p>
+            </div>
+            <div class="lifecycle__step lifecycle__step--idle">
+              <p class="lifecycle__no">04</p>
+              <p class="lifecycle__name">已停止</p>
+              <p class="lifecycle__meta">未触发</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 指标 -->
+      <section class="kpi enter mb-5" aria-label="运行指标">
+        <div class="kpi__item">
+          <p class="kpi__label">今日调用量</p>
+          <p class="kpi__value num">18,420<small>次</small></p>
+          <p class="kpi__foot"><span class="delta delta--up">+8.4%</span> 较昨日</p>
+        </div>
+        <div class="kpi__item">
+          <p class="kpi__label">P95 响应延迟</p>
+          <p class="kpi__value num">1,240<small>ms</small></p>
+          <p class="kpi__foot"><span class="delta delta--up">-5.1%</span> 较昨日</p>
+        </div>
+        <div class="kpi__item">
+          <p class="kpi__label">成功率</p>
+          <p class="kpi__value num">99.4<small>%</small></p>
+          <p class="kpi__foot"><span class="delta delta--flat">持平</span> 近 7 天</p>
+        </div>
+        <div class="kpi__item">
+          <p class="kpi__label">今日 Token 消耗</p>
+          <p class="kpi__value num">1.28<small>百万</small></p>
+          <p class="kpi__foot">约 <span class="mono">¥ 41.6</span></p>
+        </div>
+      </section>
+
+      <div class="split split--wide">
+
+        <div class="stack stack--gap-5">
+
+          <!-- 编排视图 -->
+          <section class="panel enter" data-tabs>
+            <div class="panel__head">
+              <div>
+                <h2 class="panel__title">编排结构</h2>
+                <p class="panel__sub">请求按顺序流经以下环节</p>
+              </div>
+              <div class="panel__actions">
+                <div class="chip-set">
+                  <button class="chip chip--active" type="button" data-tab="diagram" aria-selected="true">结构图</button>
+                  <button class="chip" type="button" data-tab="config" aria-selected="false">参数</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel__body" data-panel="diagram">
+              <div class="flow">
+                <div class="node">
+                  <span class="node__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg></span>
+                  <span>
+                    <span class="node__name">用户输入</span>
+                    <span class="node__sub">来自客服工作台 / API 网关</span>
+                  </span>
+                  <span class="node__badge badge badge--plain">入口</span>
+                </div>
+
+                <span class="arrow"></span>
+
+                <div class="node">
+                  <span class="node__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6"/></svg></span>
+                  <span>
+                    <span class="node__name">Prompt：客服意图识别 v4</span>
+                    <span class="node__sub">412 tokens · 已发布</span>
+                  </span>
+                  <span class="node__badge badge badge--published">Prompt</span>
+                </div>
+
+                <span class="arrow"></span>
+
+                <div class="node node--accent">
+                  <span class="node__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span>
+                  <span>
+                    <span class="node__name">模型：gpt-4o</span>
+                    <span class="node__sub">temperature 0.3 · top_p 0.9 · 最大 2048 tokens</span>
+                  </span>
+                  <span class="node__badge badge badge--run">运行中</span>
+                </div>
+
+                <span class="arrow"></span>
+
+                <div class="node">
+                  <span class="node__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span>
+                  <span>
+                    <span class="node__name">知识库检索：产品手册知识库</span>
+                    <span class="node__sub">向量 + 关键词混合检索 · Top 5 · 重排开启</span>
+                  </span>
+                  <span class="node__badge badge badge--info">RAG</span>
+                </div>
+
+                <span class="arrow"></span>
+
+                <div class="node">
+                  <span class="node__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg></span>
+                  <span>
+                    <span class="node__name">工具：订单系统查询</span>
+                    <span class="node__sub">条件触发 · 置信度低于 0.6 时调用</span>
+                  </span>
+                  <span class="node__badge badge badge--plain">Tool</span>
+                </div>
+
+                <span class="arrow"></span>
+
+                <div class="node">
+                  <span class="node__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></span>
+                  <span>
+                    <span class="node__name">响应输出</span>
+                    <span class="node__sub">带引用来源 · 敏感词过滤</span>
+                  </span>
+                  <span class="node__badge badge badge--plain">出口</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel__body hidden" data-panel="config">
+              <dl class="desc">
+                <dt>系统提示词</dt>
+                <dd class="prose">你是辰光平台的客服助手，负责解答产品功能、计费与接入问题。回答需简明、有依据，当知识库检索结果不足以支撑结论时，应明确说明并建议转人工。</dd>
+                <dt>模型</dt>
+                <dd><span class="tag mono">gpt-4o</span> · temperature <b class="mono">0.3</b> · top_p <b class="mono">0.9</b></dd>
+                <dt>最大输出</dt>
+                <dd class="mono">2048 tokens</dd>
+                <dt>上下文策略</dt>
+                <dd>保留最近 <b class="mono">6</b> 轮对话，超出部分按摘要压缩</dd>
+                <dt>知识库</dt>
+                <dd>产品手册知识库（Top 5，相似度阈值 <b class="mono">0.72</b>）</dd>
+                <dt>启用工具</dt>
+                <dd><span class="tag">订单系统查询</span> <span class="tag">企业微信通知</span></dd>
+                <dt>安全策略</dt>
+                <dd>敏感词过滤开启 · 输出长度上限 <b class="mono">1200</b> 字</dd>
+              </dl>
+            </div>
+          </section>
+
+          <!-- 近 14 天趋势 -->
+          <section class="panel enter">
+            <div class="panel__head">
+              <div>
+                <h2 class="panel__title">调用趋势</h2>
+                <p class="panel__sub">近 14 天，按日聚合</p>
+              </div>
+              <div class="panel__actions">
+                <div class="legend">
+                  <span class="legend__item"><span class="legend__swatch legend__swatch--brand"></span>调用量</span>
+                </div>
+              </div>
+            </div>
+            <div class="panel__body">
+              <div data-chart="calls"></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- 右栏 -->
+        <div class="stack stack--gap-5">
+
+          <section class="panel enter">
+            <div class="panel__head panel__head--plain">
+              <h2 class="panel__title">版本历史</h2>
+              <div class="panel__actions">
+                <button class="btn btn--quiet btn--sm" type="button" data-open="#version-drawer">全部</button>
+              </div>
+            </div>
+            <div class="panel__body panel__body--tight">
+              <div class="timeline">
+                <div class="timeline__item timeline__item--current">
+                  <div class="timeline__head">
+                    <span class="timeline__ver">v2.4</span>
+                    <span class="badge badge--run"><span class="badge__dot"></span>当前</span>
+                  </div>
+                  <p class="t-sm mt-1">接入订单系统查询工具，支持运单类追问</p>
+                  <p class="t-xs t-muted mt-1">张岚 · 2026-12-17 14:22</p>
+                </div>
+                <div class="timeline__item">
+                  <div class="timeline__head">
+                    <span class="timeline__ver">v2.3</span>
+                  </div>
+                  <p class="t-sm mt-1">知识库切换至混合检索，Top 5 → 重排</p>
+                  <p class="t-xs t-muted mt-1">张岚 · 2026-12-09 10:41</p>
+                </div>
+                <div class="timeline__item">
+                  <div class="timeline__head">
+                    <span class="timeline__ver">v2.2</span>
+                  </div>
+                  <p class="t-sm mt-1">Prompt 升级至 v4，补充计费口径说明</p>
+                  <p class="t-xs t-muted mt-1">李昀 · 2026-11-28 16:05</p>
+                </div>
+                <div class="timeline__item">
+                  <div class="timeline__head">
+                    <span class="timeline__ver">v2.1</span>
+                  </div>
+                  <p class="t-sm mt-1">模型由 gpt-4o-mini 切换为 gpt-4o</p>
+                  <p class="t-xs t-muted mt-1">张岚 · 2026-11-19 09:30</p>
+                </div>
+                <div class="timeline__item timeline__item--rollback">
+                  <div class="timeline__head">
+                    <span class="timeline__ver">v2.0</span>
+                    <span class="badge badge--warn">回滚目标</span>
+                  </div>
+                  <p class="t-sm mt-1">首个正式版本，稳定运行 34 天</p>
+                  <p class="t-xs t-muted mt-1">张岚 · 2026-10-16 11:12</p>
+                </div>
+              </div>
+            </div>
+            <div class="panel__foot">
+              <button class="btn btn--outline btn--sm" type="button" data-open="#rollback-modal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 8v5l3 2"/></svg>
+                回滚到历史版本
+              </button>
+            </div>
+          </section>
+
+          <section class="panel enter">
+            <div class="panel__head panel__head--plain">
+              <h2 class="panel__title">资源占用</h2>
+            </div>
+            <div class="panel__body panel__body--tight">
+              <div class="stack stack--gap-4">
+                <div>
+                  <div class="row row--between mb-2">
+                    <span class="t-xs t-muted">今日 Token 预算</span>
+                    <span class="mono t-xs">1.28 / 2.00 百万</span>
+                  </div>
+                  <div class="meter"><div class="meter__fill bar-64"></div></div>
+                </div>
+                <div>
+                  <div class="row row--between mb-2">
+                    <span class="t-xs t-muted">模型并发占用</span>
+                    <span class="mono t-xs">12 / 40</span>
+                  </div>
+                  <div class="meter"><div class="meter__fill meter__fill--aqua bar-30"></div></div>
+                </div>
+                <div>
+                  <div class="row row--between mb-2">
+                    <span class="t-xs t-muted">知识库命中率</span>
+                    <span class="mono t-xs">82.4%</span>
+                  </div>
+                  <div class="meter"><div class="meter__fill meter__fill--mint bar-82"></div></div>
+                </div>
+              </div>
+
+              <hr class="divider divider divider--inset">
+
+              <dl class="stack stack--gap-3">
+                <div class="stat-mini"><dt>日均调用</dt><dd>16.9k</dd></div>
+                <div class="stat-mini"><dt>平均轮次</dt><dd>3.4</dd></div>
+                <div class="stat-mini"><dt>转人工率</dt><dd>6.8%</dd></div>
+                <div class="stat-mini"><dt>近 7 天成本</dt><dd>¥ 284.10</dd></div>
+              </dl>
+            </div>
+          </section>
+
+          <section class="panel enter">
+            <div class="panel__head panel__head--plain">
+              <h2 class="panel__title">最近调用</h2>
+            </div>
+            <div class="panel__body panel__body--tight">
+              <div class="log">
+                <div class="log__row"><span class="log__time">10:44:02</span><span class="log__lvl log__lvl--ok">OK</span><span>200 · 1,180 ms · 6.4k tokens</span></div>
+                <div class="log__row"><span class="log__time">10:43:51</span><span class="log__lvl log__lvl--ok">OK</span><span>200 · 940 ms · 3.1k tokens</span></div>
+                <div class="log__row"><span class="log__time">10:43:38</span><span class="log__lvl log__lvl--info">TOOL</span><span>调用 订单系统查询</span></div>
+                <div class="log__row"><span class="log__time">10:43:20</span><span class="log__lvl log__lvl--ok">OK</span><span>200 · 2,260 ms · 8.2k tokens</span></div>
+                <div class="log__row"><span class="log__time">10:42:58</span><span class="log__lvl log__lvl--warn">WARN</span><span>知识库召回为空，已降级为纯模型回答</span></div>
+                <div class="log__row"><span class="log__time">10:42:41</span><span class="log__lvl log__lvl--ok">OK</span><span>200 · 1,020 ms · 4.8k tokens</span></div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- 版本抽屉 -->
+<div class="drawer-scrim hidden" data-dismissible data-close id="version-drawer">
+  <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="ver-title">
+    <div class="drawer__head">
+      <div class="grow">
+        <h2 class="t-h2" id="ver-title">版本历史</h2>
+        <p class="t-xs t-muted mt-2">共 9 个版本，保留全部快照</p>
+      </div>
+      <button class="icon-btn" type="button" data-close aria-label="关闭">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="drawer__body">
+      <div class="timeline">
+        <div class="timeline__item timeline__item--current">
+          <div class="timeline__head">
+            <span class="timeline__ver">v2.4</span>
+            <span class="badge badge--run"><span class="badge__dot"></span>当前</span>
+            <span class="t-xs t-muted">张岚</span>
+          </div>
+          <p class="t-sm mt-1">接入订单系统查询工具，支持运单类追问。灰度 10% 观察 6 小时，成功率 99.4%。</p>
+          <p class="t-xs t-muted mono mt-1">2026-12-17 14:22 · gpt-4o</p>
+        </div>
+        <div class="timeline__item">
+          <div class="timeline__head"><span class="timeline__ver">v2.3</span><span class="t-xs t-muted">张岚</span></div>
+          <p class="t-sm mt-1">知识库切换为混合检索，Top 5 后接重排模型，召回率提升 7.2%。</p>
+          <p class="t-xs t-muted mono mt-1">2026-12-09 10:41 · gpt-4o</p>
+        </div>
+        <div class="timeline__item">
+          <div class="timeline__head"><span class="timeline__ver">v2.2</span><span class="t-xs t-muted">李昀</span></div>
+          <p class="t-sm mt-1">Prompt 升级至 v4，补充计费口径与试用期说明。</p>
+          <p class="t-xs t-muted mono mt-1">2026-11-28 16:05 · gpt-4o</p>
+        </div>
+        <div class="timeline__item">
+          <div class="timeline__head"><span class="timeline__ver">v2.1</span><span class="t-xs t-muted">张岚</span></div>
+          <p class="t-sm mt-1">模型由 gpt-4o-mini 切换为 gpt-4o，延迟上升 320ms，准确率提升明显。</p>
+          <p class="t-xs t-muted mono mt-1">2026-11-19 09:30 · gpt-4o</p>
+        </div>
+        <div class="timeline__item timeline__item--rollback">
+          <div class="timeline__head"><span class="timeline__ver">v2.0</span><span class="badge badge--warn">回滚目标</span></div>
+          <p class="t-sm mt-1">首个正式版本，稳定运行 34 天，作为当前回滚基线。</p>
+          <p class="t-xs t-muted mono mt-1">2026-10-16 11:12 · gpt-4o-mini</p>
+        </div>
+        <div class="timeline__item">
+          <div class="timeline__head"><span class="timeline__ver">v1.0</span><span class="t-xs t-muted">张岚</span></div>
+          <p class="t-sm mt-1">初始版本，仅接入产品手册知识库。</p>
+          <p class="t-xs t-muted mono mt-1">2026-08-14 15:48 · gpt-4o-mini</p>
+        </div>
+      </div>
+    </div>
+    <div class="drawer__foot">
+      <button class="btn btn--outline btn--block" type="button" data-close>关闭</button>
+    </div>
+  </aside>
+</div>
+
+<!-- 回滚确认 -->
+<div class="overlay hidden" id="rollback-modal" data-dismissible>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rb-title">
+    <div class="modal__head">
+      <span class="modal__icon modal__icon--info">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 8v5l3 2"/></svg>
+      </span>
+      <div>
+        <h2 class="modal__title" id="rb-title">回滚到 v2.0</h2>
+        <p class="modal__desc">回滚会创建新版本快照，历史记录不会丢失，可再次回滚。</p>
+      </div>
+    </div>
+    <div class="modal__body">
+      <div class="stack stack--gap-3">
+        <div class="field">
+          <label class="field__label" for="rb-ver">目标版本</label>
+          <select class="select" id="rb-ver">
+            <option>v2.3 · 2026-12-09 · 张岚</option>
+            <option selected>v2.0 · 2026-10-16 · 张岚（回滚基线）</option>
+            <option>v1.0 · 2026-08-14 · 张岚</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field__label" for="rb-note">回滚原因</label>
+          <textarea class="textarea" id="rb-note" placeholder="例如：新版本转人工率升高，需回退稳定基线">v2.4 后转人工率由 6.8% 升至 9.1%，先回滚到稳定基线排查。</textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal__foot">
+      <button class="btn btn--outline" type="button" data-close>取消</button>
+      <button class="btn btn--primary" type="button" data-close>确认回滚</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/mock-data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

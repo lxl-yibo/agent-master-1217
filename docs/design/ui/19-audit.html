@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>辰光 Agent — 审计日志</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ============ 导航轨 ============ -->
+  <aside class="rail">
+    <a class="rail__brand" href="02-dashboard.html">
+      <svg class="rail__mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="25" height="25" rx="7" stroke="#2a6a94"/>
+        <path d="M5.5 17h15" stroke="#bcd9f6" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M8 17a5 5 0 0 1 10 0" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M13 5.5v2.2M6.6 8.2l1.6 1.6M19.4 8.2l-1.6 1.6" stroke="#bcd9f6" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span class="rail__name">辰光<em> AGENT</em></span>
+    </a>
+
+    <nav class="rail__scroll">
+      <a class="nav__item" href="02-dashboard.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        <span>工作台</span>
+      </a>
+
+      <p class="nav__label">构建</p>
+
+      <a class="nav__item" href="03-agents.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M9 13v2M15 13v2"/></svg>
+        <span>Agent 管理</span>
+        <span class="nav__count">10</span>
+      </a>
+
+      <a class="nav__item" href="06-models.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+        <span>模型管理</span>
+      </a>
+
+      <a class="nav__item" href="08-prompts.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6"/><path d="M9 13h6M9 17h4"/></svg>
+        <span>Prompt 管理</span>
+      </a>
+
+      <a class="nav__item" href="10-knowledge.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+        <span>知识库</span>
+      </a>
+
+      <a class="nav__item" href="12-tools.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg>
+        <span>工具管理</span>
+      </a>
+
+      <p class="nav__label">观测</p>
+
+      <a class="nav__item" href="13-conversations.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
+        <span>对话日志</span>
+      </a>
+
+      <a class="nav__item" href="14-analytics.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
+        <span>数据统计</span>
+      </a>
+
+      <p class="nav__label">治理</p>
+
+      <div class="nav__group nav__group--open">
+        <button class="nav__group-head" type="button" data-nav-group aria-expanded="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3M19 12h3M12 2v3M12 19v3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>系统管理</span>
+          <svg class="nav__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <div class="nav__sub">
+          <a class="nav__item" href="15-users.html"><span>用户管理</span></a>
+          <a class="nav__item" href="16-roles.html"><span>角色管理</span></a>
+          <a class="nav__item" href="17-permissions.html"><span>权限管理</span></a>
+          <a class="nav__item" href="18-api-keys.html"><span>API 密钥</span></a>
+          <a class="nav__item nav__item--active" href="19-audit.html"><span>审计日志</span></a>
+          <a class="nav__item" href="20-alerts.html"><span>告警规则</span></a>
+          <a class="nav__item" href="21-settings.html"><span>系统配置</span></a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="rail__foot">
+      <button class="rail__user" type="button" data-dropdown="#user-menu">
+        <span class="avatar">周</span>
+        <span class="rail__user-meta">
+          <span class="rail__user-name">周庭安</span>
+          <span class="rail__user-role">超级管理员</span>
+        </span>
+      </button>
+      <div class="pop hidden user-pop-rail" id="user-menu">
+        <a class="pop__item" href="22-profile.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          个人中心
+        </a>
+        <a class="pop__item" href="23-personal-settings.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M2 12h3M19 12h3M12 2v3M12 19v3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/></svg>
+          个人设置
+        </a>
+        <div class="pop__sep"></div>
+        <a class="pop__item pop__item--danger" href="01-login.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+          退出登录
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ 主区 ============ -->
+  <div class="main">
+
+    <header class="topbar">
+      <nav class="crumbs" aria-label="面包屑">
+        <a href="02-dashboard.html">首页</a>
+        <span class="crumbs__sep">/</span>
+        <span>系统管理</span>
+        <span class="crumbs__sep">/</span>
+        <span class="crumbs__current">审计日志</span>
+      </nav>
+
+      <div class="topbar__right">
+        <label class="topbar__search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" placeholder="搜索 Agent、知识库、工具…" aria-label="全局搜索">
+          <kbd>/</kbd>
+        </label>
+        <button class="icon-btn" type="button" aria-label="通知">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+        </button>
+        <button class="icon-btn" type="button" aria-label="帮助">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4v.3M12 17h.01"/></svg>
+        </button>
+        <span class="avatar avatar--navy">周</span>
+      </div>
+    </header>
+
+    <main class="canvas">
+
+      <div class="page-head enter">
+        <div class="page-head__text">
+          <h1 class="t-display">审计日志</h1>
+          <p class="page-head__sub">记录平台内的关键操作轨迹，支持按操作人、动作类型与结果追溯，用于合规审计与问题定位。</p>
+        </div>
+        <div class="page-head__actions">
+          <button class="btn btn--outline" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+            导出日志
+          </button>
+        </div>
+      </div>
+
+      <p class="note-line t-xs t-muted mb-5">本期后端接口未实现，数据来自本地演示数据。页面级权限演示：<span class="mono">audit:list</span></p>
+
+      <section class="kpi enter mb-5" aria-label="审计指标">
+        <div class="kpi__item">
+          <p class="kpi__label">今日操作</p>
+          <p class="kpi__value num">8<small>条</small></p>
+          <p class="kpi__foot"><span class="delta delta--up">+6.2%</span> 较昨日</p>
+          <span class="spark" data-spark="calls" data-spark-color="var(--brand)"></span>
+        </div>
+        <div class="kpi__item">
+          <p class="kpi__label">失败操作</p>
+          <p class="kpi__value num">3<small>条</small></p>
+          <p class="kpi__foot"><span class="delta delta--down">+1</span> 较昨日</p>
+          <span class="spark" data-spark="latency" data-spark-color="var(--amber)"></span>
+        </div>
+        <div class="kpi__item">
+          <p class="kpi__label">活跃操作人</p>
+          <p class="kpi__value num">6<small>人</small></p>
+          <p class="kpi__foot"><span class="delta delta--up">+2</span> 较昨日</p>
+          <span class="spark" data-spark="agents" data-spark-color="var(--aqua)"></span>
+        </div>
+        <div class="kpi__item">
+          <p class="kpi__label">平均响应</p>
+          <p class="kpi__value num">186<small>ms</small></p>
+          <p class="kpi__foot"><span class="delta delta--up">-12 ms</span> 较昨日</p>
+          <span class="spark" data-spark="tokens" data-spark-color="var(--mint)"></span>
+        </div>
+      </section>
+
+      <section class="panel enter">
+        <div class="filters">
+          <button class="btn btn--outline btn--sm" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+            2026-12-18 00:00 — 2026-12-18 23:59
+          </button>
+
+          <div class="row row--gap-2">
+            <span class="t-xs t-muted nowrap">操作人</span>
+            <select class="select" aria-label="操作人">
+              <option selected>全部操作人</option>
+              <option>周庭安</option>
+              <option>张岚</option>
+              <option>李昀</option>
+              <option>王铭</option>
+              <option>陈叙</option>
+            </select>
+          </div>
+
+          <div class="row row--gap-2">
+            <span class="t-xs t-muted nowrap">动作</span>
+            <select class="select" aria-label="动作类型">
+              <option selected>全部动作</option>
+              <option>登录</option>
+              <option>创建</option>
+              <option>更新</option>
+              <option>删除</option>
+              <option>授权</option>
+            </select>
+          </div>
+
+          <div class="chip-set" data-chip-set="#log-rows" data-count-target="#log-count">
+            <button class="chip chip--active" type="button" data-value="all" aria-pressed="true">全部<span class="chip__n">8</span></button>
+            <button class="chip" type="button" data-value="success" aria-pressed="false">成功<span class="chip__n">5</span></button>
+            <button class="chip" type="button" data-value="failure" aria-pressed="false">失败<span class="chip__n">3</span></button>
+          </div>
+
+          <div class="filters__spacer"></div>
+
+          <label class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" placeholder="按操作人或资源搜索" aria-label="搜索审计日志" data-search-target="#log-rows">
+          </label>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table table--zebra">
+            <thead>
+              <tr>
+                <th>时间</th>
+                <th class="col-name-36">操作人</th>
+                <th>动作</th>
+                <th>资源</th>
+                <th>结果</th>
+                <th>IP</th>
+                <th class="ta-r">耗时</th>
+                <th class="col-actions">操作</th>
+              </tr>
+            </thead>
+            <tbody id="log-rows">
+              <tr data-state="success" data-search-text="周庭安 role.assign_permission 角色 知识库维护 成功 10.20.4.18">
+                <td class="mono nowrap">10:44:02</td>
+                <td>
+                  <div class="cell-lead">
+                    <span class="avatar avatar--sm">周</span>
+                    <span>
+                      <span class="cell-lead__name">周庭安</span>
+                      <span class="cell-lead__sub">admin@chenguang.ai</span>
+                    </span>
+                  </div>
+                </td>
+                <td><span class="badge badge--plain">授权</span></td>
+                <td>
+                  <span class="cell-lead__sub">角色</span>
+                  <span class="mono nowrap">role_kb_owner</span>
+                </td>
+                <td><span class="badge badge--run"><span class="badge__dot"></span>成功</span></td>
+                <td class="mono nowrap">10.20.4.18</td>
+                <td class="num ta-r">142 ms</td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="查看详情" aria-label="查看详情" data-open="#log-detail">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-state="success" data-search-text="张岚 agent.stop Agent 代码评审助手 成功 10.20.7.22">
+                <td class="mono nowrap">10:38:51</td>
+                <td>
+                  <div class="cell-lead">
+                    <span class="avatar avatar--sm">张</span>
+                    <span>
+                      <span class="cell-lead__name">张岚</span>
+                      <span class="cell-lead__sub">zhanglan@chenguang.ai</span>
+                    </span>
+                  </div>
+                </td>
+                <td><span class="badge badge--plain">更新</span></td>
+                <td>
+                  <span class="cell-lead__sub">Agent</span>
+                  <span class="mono nowrap">ag_1d77b3</span>
+                </td>
+                <td><span class="badge badge--run"><span class="badge__dot"></span>成功</span></td>
+                <td class="mono nowrap">10.20.7.22</td>
+                <td class="num ta-r">204 ms</td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="查看详情" aria-label="查看详情" data-open="#log-detail">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-state="success" data-search-text="李昀 knowledge.doc_upload 知识库 研发规范 成功 10.20.7.31">
+                <td class="mono nowrap">10:31:17</td>
+                <td>
+                  <div class="cell-lead">
+                    <span class="avatar avatar--sm">李</span>
+                    <span>
+                      <span class="cell-lead__name">李昀</span>
+                      <span class="cell-lead__sub">liyun@chenguang.ai</span>
+                    </span>
+                  </div>
+                </td>
+                <td><span class="badge badge--plain">创建</span></td>
+                <td>
+                  <span class="cell-lead__sub">知识库</span>
+                  <span class="mono nowrap">kb_03</span>
+                </td>
+                <td><span class="badge badge--run"><span class="badge__dot"></span>成功</span></td>
+                <td class="mono nowrap">10.20.7.31</td>
+                <td class="num ta-r">528 ms</td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="查看详情" aria-label="查看详情" data-open="#log-detail">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-state="failure" data-search-text="王铭 provider.test 供应商 DeepSeek 失败 10.20.9.11">
+                <td class="mono nowrap">10:26:04</td>
+                <td>
+                  <div class="cell-lead">
+                    <span class="avatar avatar--sm">王</span>
+                    <span>
+                      <span class="cell-lead__name">王铭</span>
+                      <span class="cell-lead__sub">wangming@chenguang.ai</span>
+                    </span>
+                  </div>
+                </td>
+                <td><span class="badge badge--plain">更新</span></td>
+                <td>
+                  <span class="cell-lead__sub">供应商</span>
+                  <span class="mono nowrap">pv_deepseek</span>
+                </td>
+                <td><span class="badge badge--warn"><span class="badge__dot"></span>失败</span></td>
+                <td class="mono nowrap">10.20.9.11</td>
+                <td class="num ta-r">1,502 ms</td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="查看详情" aria-label="查看详情" data-open="#log-detail">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-state="failure" data-search-text="陈叙 agent.update Agent 投研摘要生成 拒绝 10.20.5.7">
+                <td class="mono nowrap">10:12:38</td>
+                <td>
+                  <div class="cell-lead">
+                    <span class="avatar avatar--sm">陈</span>
+                    <span>
+                      <span class="cell-lead__name">陈叙</span>
+                      <span class="cell-lead__sub">chenxu@chenguang.ai</span>
+                    </span>
+                  </div>
+                </td>
+                <td><span class="badge badge--plain">更新</span></td>
+                <td>
+                  <span class="cell-lead__sub">Agent</span>
+                  <span class="mono nowrap">ag_c40f8a</span>
+                </td>
+                <td><span class="badge badge--warn"><span class="badge__dot"></span>失败</span></td>
+                <td class="mono nowrap">10.20.5.7</td>
+                <td class="num ta-r">96 ms</td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="查看详情" aria-label="查看详情" data-open="#log-detail">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-state="success" data-search-text="周庭安 user.assign_role 用户 何知遥 成功 10.20.4.18">
+                <td class="mono nowrap">09:58:20</td>
+                <td>
+                  <div class="cell-lead">
+                    <span class="avatar avatar--sm">周</span>
+                    <span>
+                      <span class="cell-lead__name">周庭安</span>
+                      <span class="cell-lead__sub">admin@chenguang.ai</span>
+                    </span>
+                  </div>
+                </td>
+                <td><span class="badge badge--plain">授权</span></td>
+                <td>
+                  <span class="cell-lead__sub">用户</span>
+                  <span class="mono nowrap">u_3120</span>
+                </td>
+                <td><span class="badge badge--run"><span class="badge__dot"></span>成功</span></td>
+                <td class="mono nowrap">10.20.4.18</td>
+                <td class="num ta-r">118 ms</td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="查看详情" aria-label="查看详情" data-open="#log-detail">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-state="failure" data-search-text="柳清和 auth.login 账号 liuqinghe 失败 10.20.6.44">
+                <td class="mono nowrap">09:41:55</td>
+                <td>
+                  <div class="cell-lead">
+                    <span class="avatar avatar--sm">柳</span>
+                    <span>
+                      <span class="cell-lead__name">柳清和</span>
+                      <span class="cell-lead__sub">liuqinghe@chenguang.ai</span>
+                    </span>
+                  </div>
+                </td>
+                <td><span class="badge badge--plain">登录</span></td>
+                <td>
+                  <span class="cell-lead__sub">账号</span>
+                  <span class="mono nowrap">u_3007</span>
+                </td>
+                <td><span class="badge badge--warn"><span class="badge__dot"></span>失败</span></td>
+                <td class="mono nowrap">10.20.6.44</td>
+                <td class="num ta-r">64 ms</td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="查看详情" aria-label="查看详情" data-open="#log-detail">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-state="success" data-search-text="张岚 prompt.publish Prompt 客服意图识别 成功 10.20.7.22">
+                <td class="mono nowrap">09:20:11</td>
+                <td>
+                  <div class="cell-lead">
+                    <span class="avatar avatar--sm">张</span>
+                    <span>
+                      <span class="cell-lead__name">张岚</span>
+                      <span class="cell-lead__sub">zhanglan@chenguang.ai</span>
+                    </span>
+                  </div>
+                </td>
+                <td><span class="badge badge--plain">更新</span></td>
+                <td>
+                  <span class="cell-lead__sub">Prompt</span>
+                  <span class="mono nowrap">pt_101</span>
+                </td>
+                <td><span class="badge badge--run"><span class="badge__dot"></span>成功</span></td>
+                <td class="mono nowrap">10.20.7.22</td>
+                <td class="num ta-r">246 ms</td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="查看详情" aria-label="查看详情" data-open="#log-detail">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pager">
+          <span class="pager__info">共 <b class="mono" id="log-count">8</b> 条 · 每页 20 条</span>
+          <nav class="pager__nav" aria-label="分页">
+            <button class="pager__btn" type="button" aria-disabled="true" aria-label="上一页">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button class="pager__btn pager__btn--active" type="button">1</button>
+            <button class="pager__btn" type="button" aria-disabled="true" aria-label="下一页">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </nav>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- 日志详情 -->
+<div class="overlay hidden" id="log-detail" data-dismissible>
+  <div class="modal modal--wide" role="dialog" aria-modal="true" aria-labelledby="logdetail-title">
+    <div class="modal__head">
+      <span class="modal__icon modal__icon--info">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg>
+      </span>
+      <div>
+        <h2 class="modal__title" id="logdetail-title">日志详情</h2>
+        <p class="modal__desc">2026-12-18 10:44:02 · 周庭安 · role.assign_permission</p>
+      </div>
+    </div>
+    <div class="modal__body">
+        <div class="code mono">{
+  "id": "au_20261218_104402",
+  "at": "2026-12-18T10:44:02+08:00",
+  "actor": {
+    "id": "u_1001",
+    "name": "周庭安",
+    "account": "admin"
+  },
+  "action": "role.assign_permission",
+  "resource": {
+    "type": "role",
+    "id": "r_03",
+    "name": "知识库维护"
+  },
+  "result": "success",
+  "ip": "10.20.4.18",
+  "user_agent": "Chrome/142.0 (Windows)",
+  "duration_ms": 142,
+  "diff": {
+    "added": ["knowledge:retrieval_test"],
+    "removed": []
+  }
+}</div>
+    </div>
+    <div class="modal__foot">
+      <button class="btn btn--outline" type="button" data-close>关闭</button>
+      <button class="btn btn--primary" type="button" data-close>复制 JSON</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/mock-data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>辰光 Agent — 角色管理</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ============ 导航轨 ============ -->
+  <aside class="rail">
+    <a class="rail__brand" href="02-dashboard.html">
+      <svg class="rail__mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="25" height="25" rx="7" stroke="#2a6a94"/>
+        <path d="M5.5 17h15" stroke="#bcd9f6" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M8 17a5 5 0 0 1 10 0" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M13 5.5v2.2M6.6 8.2l1.6 1.6M19.4 8.2l-1.6 1.6" stroke="#bcd9f6" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span class="rail__name">辰光<em> AGENT</em></span>
+    </a>
+
+    <nav class="rail__scroll">
+      <a class="nav__item" href="02-dashboard.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        <span>工作台</span>
+      </a>
+
+      <p class="nav__label">构建</p>
+
+      <a class="nav__item" href="03-agents.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M9 13v2M15 13v2"/></svg>
+        <span>Agent 管理</span>
+        <span class="nav__count">10</span>
+      </a>
+
+      <a class="nav__item" href="06-models.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+        <span>模型管理</span>
+      </a>
+
+      <a class="nav__item" href="08-prompts.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6"/><path d="M9 13h6M9 17h4"/></svg>
+        <span>Prompt 管理</span>
+      </a>
+
+      <a class="nav__item" href="10-knowledge.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+        <span>知识库</span>
+      </a>
+
+      <a class="nav__item" href="12-tools.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg>
+        <span>工具管理</span>
+      </a>
+
+      <p class="nav__label">观测</p>
+
+      <a class="nav__item" href="13-conversations.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
+        <span>对话日志</span>
+      </a>
+
+      <a class="nav__item" href="14-analytics.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
+        <span>数据统计</span>
+      </a>
+
+      <p class="nav__label">治理</p>
+
+      <div class="nav__group nav__group--open">
+        <button class="nav__group-head" type="button" data-nav-group aria-expanded="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3M19 12h3M12 2v3M12 19v3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>系统管理</span>
+          <svg class="nav__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <div class="nav__sub">
+          <a class="nav__item" href="15-users.html"><span>用户管理</span></a>
+          <a class="nav__item nav__item--active" href="16-roles.html"><span>角色管理</span></a>
+          <a class="nav__item" href="17-permissions.html"><span>权限管理</span></a>
+          <a class="nav__item" href="18-api-keys.html"><span>API 密钥</span></a>
+          <a class="nav__item" href="19-audit.html"><span>审计日志</span></a>
+          <a class="nav__item" href="20-alerts.html"><span>告警规则</span></a>
+          <a class="nav__item" href="21-settings.html"><span>系统配置</span></a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="rail__foot">
+      <button class="rail__user" type="button" data-dropdown="#user-menu">
+        <span class="avatar">周</span>
+        <span class="rail__user-meta">
+          <span class="rail__user-name">周庭安</span>
+          <span class="rail__user-role">超级管理员</span>
+        </span>
+      </button>
+      <div class="pop hidden user-pop-rail" id="user-menu">
+        <a class="pop__item" href="22-profile.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          个人中心
+        </a>
+        <a class="pop__item" href="23-personal-settings.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M2 12h3M19 12h3M12 2v3M12 19v3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/></svg>
+          个人设置
+        </a>
+        <div class="pop__sep"></div>
+        <a class="pop__item pop__item--danger" href="01-login.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+          退出登录
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ 主区 ============ -->
+  <div class="main">
+
+    <header class="topbar">
+      <nav class="crumbs" aria-label="面包屑">
+        <a href="02-dashboard.html">首页</a>
+        <span class="crumbs__sep">/</span>
+        <span>系统管理</span>
+        <span class="crumbs__sep">/</span>
+        <span class="crumbs__current">角色管理</span>
+      </nav>
+
+      <div class="topbar__right">
+        <label class="topbar__search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" placeholder="搜索 Agent、知识库、工具…" aria-label="全局搜索">
+          <kbd>/</kbd>
+        </label>
+        <button class="icon-btn" type="button" aria-label="通知">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+        </button>
+        <button class="icon-btn" type="button" aria-label="帮助">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4v.3M12 17h.01"/></svg>
+        </button>
+        <span class="avatar avatar--navy">周</span>
+      </div>
+    </header>
+
+    <main class="canvas">
+
+      <div class="page-head enter">
+        <div class="page-head__text">
+          <h1 class="t-display">角色管理</h1>
+          <p class="page-head__sub">定义角色与其权限边界，权限点按模块组合分配。内置角色受保护不可删除，自定义角色可随业务场景扩展。</p>
+        </div>
+        <div class="page-head__actions">
+          <button class="btn btn--primary" type="button" data-open="#new-role" data-permission="role:create">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+            新建角色
+          </button>
+        </div>
+      </div>
+
+      <section class="kpi enter mb-5" aria-label="角色指标">
+        <div class="kpi__item">
+          <p class="kpi__label">角色总数</p>
+          <p class="kpi__value num">5<small>个</small></p>
+          <p class="kpi__foot"><span class="delta delta--up">+1</span> 本季度新增</p>
+          <span class="spark" data-spark="agents" data-spark-color="var(--brand)"></span>
+        </div>
+        <div class="kpi__item">
+          <p class="kpi__label">内置角色</p>
+          <p class="kpi__value num">2<small>个</small></p>
+          <p class="kpi__foot"><span class="delta delta--flat">受保护</span> 不可删除</p>
+          <span class="spark" data-spark="calls" data-spark-color="var(--aqua)"></span>
+        </div>
+        <div class="kpi__item">
+          <p class="kpi__label">自定义角色</p>
+          <p class="kpi__value num">3<small>个</small></p>
+          <p class="kpi__foot"><span class="delta delta--up">+1</span> 本季度新增</p>
+          <span class="spark" data-spark="tokens" data-spark-color="var(--mint)"></span>
+        </div>
+        <div class="kpi__item">
+          <p class="kpi__label">平均权限数</p>
+          <p class="kpi__value num">24.2<small>项</small></p>
+          <p class="kpi__foot"><span class="delta delta--flat">最高 64</span> 管理员</p>
+          <span class="spark" data-spark="latency" data-spark-color="var(--brand)"></span>
+        </div>
+      </section>
+
+      <section class="panel enter">
+        <!-- 筛选栏 -->
+        <div class="filters">
+          <label class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" placeholder="按角色编码或名称搜索" aria-label="搜索角色" data-search-target="#role-rows">
+          </label>
+
+          <div class="filters__spacer"></div>
+
+          <button class="btn btn--outline btn--sm" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+            导出
+          </button>
+        </div>
+
+        <!-- 数据表 -->
+        <div class="table-wrap">
+          <table class="table table--zebra">
+            <thead>
+              <tr>
+                <th class="col-name-36">角色</th>
+                <th>描述</th>
+                <th class="ta-r">权限数</th>
+                <th class="ta-r">成员数</th>
+                <th>类型</th>
+                <th>创建时间</th>
+                <th class="col-actions">操作</th>
+              </tr>
+            </thead>
+            <tbody id="role-rows">
+              <tr data-search-text="管理员 admin 平台全量权限 内置角色">
+                <td>
+                  <div class="cell-lead">
+                    <span class="kind-icon kind-icon--navy">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+                    </span>
+                    <span>
+                      <span class="cell-lead__name">管理员</span>
+                      <span class="cell-lead__sub mono">admin</span>
+                    </span>
+                  </div>
+                </td>
+                <td>平台全量权限，内置角色不可删除</td>
+                <td class="num ta-r">64</td>
+                <td class="num ta-r">1</td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td><span class="mono nowrap">2026-01-12 09:30</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="分配权限" aria-label="分配权限" data-open="#grant-perm" data-permission="role:assign_permission">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+                    </button>
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="role:update">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置角色不可删除</div>
+                </td>
+              </tr>
+
+              <tr data-search-text="运营人员 operator 只读基线权限 内置角色">
+                <td>
+                  <div class="cell-lead">
+                    <span class="kind-icon kind-icon--navy">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+                    </span>
+                    <span>
+                      <span class="cell-lead__name">运营人员</span>
+                      <span class="cell-lead__sub mono">operator</span>
+                    </span>
+                  </div>
+                </td>
+                <td>只读基线权限，用于日常查看与排障</td>
+                <td class="num ta-r">18</td>
+                <td class="num ta-r">4</td>
+                <td><span class="badge badge--plain">内置</span></td>
+                <td><span class="mono nowrap">2026-01-12 09:40</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="分配权限" aria-label="分配权限" data-open="#grant-perm" data-permission="role:assign_permission">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+                    </button>
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="role:update">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                  </div>
+                  <div class="t-xs t-muted mt-1">内置角色不可删除</div>
+                </td>
+              </tr>
+
+              <tr data-search-text="知识库维护 kb_owner 知识库全生命周期管理 自定义角色">
+                <td>
+                  <div class="cell-lead">
+                    <span class="kind-icon kind-icon--aqua">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+                    </span>
+                    <span>
+                      <span class="cell-lead__name">知识库维护</span>
+                      <span class="cell-lead__sub mono">kb_owner</span>
+                    </span>
+                  </div>
+                </td>
+                <td>知识库全生命周期管理与检索测试</td>
+                <td class="num ta-r">14</td>
+                <td class="num ta-r">2</td>
+                <td><span class="badge badge--published">自定义</span></td>
+                <td><span class="mono nowrap">2026-04-08 15:20</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="分配权限" aria-label="分配权限" data-open="#grant-perm" data-permission="role:assign_permission">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+                    </button>
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="role:update">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                    <button class="icon-btn icon-btn--danger ic-amber tip" type="button" data-tip="删除" aria-label="删除" data-permission="role:delete">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="m19 6-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-search-text="模型管理员 model_admin 供应商与模型 自定义角色">
+                <td>
+                  <div class="cell-lead">
+                    <span class="kind-icon kind-icon--aqua">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+                    </span>
+                    <span>
+                      <span class="cell-lead__name">模型管理员</span>
+                      <span class="cell-lead__sub mono">model_admin</span>
+                    </span>
+                  </div>
+                </td>
+                <td>供应商与模型的增删改与连接测试</td>
+                <td class="num ta-r">11</td>
+                <td class="num ta-r">1</td>
+                <td><span class="badge badge--published">自定义</span></td>
+                <td><span class="mono nowrap">2026-06-21 09:42</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="分配权限" aria-label="分配权限" data-open="#grant-perm" data-permission="role:assign_permission">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+                    </button>
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="role:update">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                    <button class="icon-btn icon-btn--danger ic-amber tip" type="button" data-tip="删除" aria-label="删除" data-permission="role:delete">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="m19 6-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-search-text="只读访客 viewer 仅可查看列表与详情 自定义角色">
+                <td>
+                  <div class="cell-lead">
+                    <span class="kind-icon kind-icon--slate">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+                    </span>
+                    <span>
+                      <span class="cell-lead__name">只读访客</span>
+                      <span class="cell-lead__sub mono">viewer</span>
+                    </span>
+                  </div>
+                </td>
+                <td>仅可查看列表与详情，无写操作</td>
+                <td class="num ta-r">14</td>
+                <td class="num ta-r">1</td>
+                <td><span class="badge badge--published">自定义</span></td>
+                <td><span class="mono nowrap">2026-09-03 16:18</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button class="icon-btn tip" type="button" data-tip="分配权限" aria-label="分配权限" data-open="#grant-perm" data-permission="role:assign_permission">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+                    </button>
+                    <button class="icon-btn tip" type="button" data-tip="编辑" aria-label="编辑" data-permission="role:update">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                    </button>
+                    <button class="icon-btn icon-btn--danger ic-amber tip" type="button" data-tip="删除" aria-label="删除" data-permission="role:delete">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="m19 6-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 分页 -->
+        <div class="pager">
+          <span class="pager__info">共 <b class="mono" id="role-count">5</b> 条 · 每页 20 条</span>
+          <nav class="pager__nav" aria-label="分页">
+            <button class="pager__btn" type="button" aria-disabled="true" aria-label="上一页">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button class="pager__btn pager__btn--active" type="button">1</button>
+            <button class="pager__btn" type="button" aria-disabled="true" aria-label="下一页">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </nav>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- 新建角色 -->
+<div class="overlay hidden" id="new-role" data-dismissible>
+  <div class="modal modal--wide" role="dialog" aria-modal="true" aria-labelledby="newrole-title">
+    <div class="modal__head">
+      <span class="modal__icon modal__icon--info">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+      </span>
+      <div>
+        <h2 class="modal__title" id="newrole-title">新建角色</h2>
+        <p class="modal__desc">创建自定义角色并按模块勾选权限点；保存后即可在用户管理中分配给成员。</p>
+      </div>
+    </div>
+    <div class="modal__body">
+      <div class="stack stack--gap-4">
+        <div class="grid grid--2">
+          <div class="field">
+            <label class="field__label" for="nr-code">角色编码<span class="req">*</span></label>
+            <input class="input" id="nr-code" type="text" placeholder="例如：auditor">
+          </div>
+          <div class="field">
+            <label class="field__label" for="nr-name">角色名称<span class="req">*</span></label>
+            <input class="input" id="nr-name" type="text" placeholder="例如：审计员">
+          </div>
+        </div>
+        <div class="field">
+          <label class="field__label" for="nr-desc">描述</label>
+          <textarea class="textarea" id="nr-desc" placeholder="一句话说明该角色的职责与权限边界"></textarea>
+        </div>
+        <div class="field">
+          <span class="field__label">权限<span class="req">*</span></span>
+          <div class="stack stack--gap-3">
+            <div class="stack stack--gap-2">
+              <span class="t-xs t-muted">用户管理</span>
+              <div class="grid grid--2 tight-gap">
+                <label class="row row--gap-2 nowrap"><input class="check" type="checkbox"> <span class="mono">user:list</span> <span class="t-xs t-muted">查看列表</span></label>
+                <label class="row row--gap-2 nowrap"><input class="check" type="checkbox"> <span class="mono">user:read</span> <span class="t-xs t-muted">查看详情</span></label>
+                <label class="row row--gap-2 nowrap"><input class="check" type="checkbox"> <span class="mono">user:create</span> <span class="t-xs t-muted">新建用户</span></label>
+                <label class="row row--gap-2 nowrap"><input class="check" type="checkbox"> <span class="mono">user:delete</span> <span class="t-xs t-muted">删除用户</span></label>
+              </div>
+            </div>
+            <div class="stack stack--gap-2">
+              <span class="t-xs t-muted">角色管理</span>
+              <div class="grid grid--2 tight-gap">
+                <label class="row row--gap-2 nowrap"><input class="check" type="checkbox"> <span class="mono">role:list</span> <span class="t-xs t-muted">查看列表</span></label>
+                <label class="row row--gap-2 nowrap"><input class="check" type="checkbox"> <span class="mono">role:create</span> <span class="t-xs t-muted">新建角色</span></label>
+                <label class="row row--gap-2 nowrap"><input class="check" type="checkbox"> <span class="mono">role:assign_permission</span> <span class="t-xs t-muted">分配权限</span></label>
+                <label class="row row--gap-2 nowrap"><input class="check" type="checkbox"> <span class="mono">role:delete</span> <span class="t-xs t-muted">删除角色</span></label>
+              </div>
+            </div>
+            <div class="stack stack--gap-2">
+              <span class="t-xs t-muted">权限管理</span>
+              <div class="grid grid--2 tight-gap">
+                <label class="row row--gap-2 nowrap"><input class="check" type="checkbox"> <span class="mono">permission:list</span> <span class="t-xs t-muted">查看列表</span></label>
+                <label class="row row--gap-2 nowrap"><input class="check" type="checkbox"> <span class="mono">permission:read</span> <span class="t-xs t-muted">查看详情</span></label>
+                <label class="row row--gap-2 nowrap"><input class="check" type="checkbox"> <span class="mono">permission:create</span> <span class="t-xs t-muted">新建权限</span></label>
+                <label class="row row--gap-2 nowrap"><input class="check" type="checkbox"> <span class="mono">permission:delete</span> <span class="t-xs t-muted">删除权限</span></label>
+              </div>
+            </div>
+            <div class="stack stack--gap-2">
+              <span class="t-xs t-muted">Agent 管理</span>
+              <div class="grid grid--2 tight-gap">
+                <label class="row row--gap-2 nowrap"><input class="check" type="checkbox"> <span class="mono">agent:list</span> <span class="t-xs t-muted">查看列表</span></label>
+                <label class="row row--gap-2 nowrap"><input class="check" type="checkbox"> <span class="mono">agent:read</span> <span class="t-xs t-muted">查看详情</span></label>
+                <label class="row row--gap-2 nowrap"><input class="check" type="checkbox"> <span class="mono">agent:update</span> <span class="t-xs t-muted">编辑 Agent</span></label>
+                <label class="row row--gap-2 nowrap"><input class="check" type="checkbox"> <span class="mono">agent:delete</span> <span class="t-xs t-muted">删除 Agent</span></label>
+              </div>
+            </div>
+            <div class="stack stack--gap-2">
+              <span class="t-xs t-muted">知识库</span>
+              <div class="grid grid--2 tight-gap">
+                <label class="row row--gap-2 nowrap"><input class="check" type="checkbox"> <span class="mono">knowledge:list</span> <span class="t-xs t-muted">查看列表</span></label>
+                <label class="row row--gap-2 nowrap"><input class="check" type="checkbox"> <span class="mono">knowledge:read</span> <span class="t-xs t-muted">查看详情</span></label>
+                <label class="row row--gap-2 nowrap"><input class="check" type="checkbox"> <span class="mono">knowledge:doc_upload</span> <span class="t-xs t-muted">上传文档</span></label>
+                <label class="row row--gap-2 nowrap"><input class="check" type="checkbox"> <span class="mono">knowledge:retrieval_test</span> <span class="t-xs t-muted">检索测试</span></label>
+              </div>
+            </div>
+          </div>
+          <span class="field__hint">保存后可在「分配权限」中继续调整；内置权限由平台维护。</span>
+        </div>
+      </div>
+    </div>
+    <div class="modal__foot">
+      <button class="btn btn--outline" type="button" data-close>取消</button>
+      <button class="btn btn--primary" type="button" data-close data-permission="role:create">创建角色</button>
+    </div>
+  </div>
+</div>
+
+<!-- 分配权限 -->
+<div class="overlay hidden" id="grant-perm" data-dismissible>
+  <div class="modal modal--wide" role="dialog" aria-modal="true" aria-labelledby="grantperm-title">
+    <div class="modal__head">
+      <span class="modal__icon modal__icon--info">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+      </span>
+      <div>
+        <h2 class="modal__title" id="grantperm-title">分配权限 · 知识库维护</h2>
+        <p class="modal__desc">权限按模块分组展示，组内可一键全选；顶部可按编码或名称搜索，底部实时统计已选权限数。</p>
+      </div>
+    </div>
+    <div class="modal__body">
+      <div class="stack stack--gap-4">
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" placeholder="搜索权限编码或名称" aria-label="搜索权限" data-search-target="#grant-perm-list">
+        </label>
+
+        <div class="table-wrap" id="grant-perm-list">
+          <table class="matrix">
+            <thead>
+              <tr>
+                <th>模块 / 全选</th>
+                <th>权限点</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="matrix__group">
+                <td>
+                  <div>Agent 管理</div>
+                  <label class="nowrap"><input class="check" type="checkbox" data-matrix-group aria-label="全选 Agent 权限"> <span class="t-xs t-muted">全选</span> <span class="mono t-xs t-muted">agent · 9 项</span></label>
+                </td>
+                <td>
+                  <label class="nowrap" data-search-text="agent:list Agent 列表"><input class="check" type="checkbox" checked> <span class="mono">agent:list</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="agent:read Agent 详情"><input class="check" type="checkbox"> <span class="mono">agent:read</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="agent:create 新建 Agent"><input class="check" type="checkbox"> <span class="mono">agent:create</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="agent:update 编辑 Agent"><input class="check" type="checkbox"> <span class="mono">agent:update</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="agent:delete 删除 Agent"><input class="check" type="checkbox"> <span class="mono">agent:delete</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="agent:start 启动 Agent"><input class="check" type="checkbox"> <span class="mono">agent:start</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="agent:stop 停止 Agent"><input class="check" type="checkbox"> <span class="mono">agent:stop</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="agent:publish 发布 Agent"><input class="check" type="checkbox"> <span class="mono">agent:publish</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="agent:rollback 回滚 Agent 版本"><input class="check" type="checkbox"> <span class="mono">agent:rollback</span></label>
+                </td>
+              </tr>
+
+              <tr class="matrix__group">
+                <td>
+                  <div>模型</div>
+                  <label class="nowrap"><input class="check" type="checkbox" data-matrix-group aria-label="全选模型权限"> <span class="t-xs t-muted">全选</span> <span class="mono t-xs t-muted">model · 5 项</span></label>
+                </td>
+                <td>
+                  <label class="nowrap" data-search-text="model:list 模型列表"><input class="check" type="checkbox" checked> <span class="mono">model:list</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="model:read 模型详情"><input class="check" type="checkbox"> <span class="mono">model:read</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="model:create 接入模型"><input class="check" type="checkbox"> <span class="mono">model:create</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="model:update 编辑模型"><input class="check" type="checkbox"> <span class="mono">model:update</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="model:delete 下线模型"><input class="check" type="checkbox"> <span class="mono">model:delete</span></label>
+                </td>
+              </tr>
+
+              <tr class="matrix__group">
+                <td>
+                  <div>供应商</div>
+                  <label class="nowrap"><input class="check" type="checkbox" data-matrix-group aria-label="全选供应商权限"> <span class="t-xs t-muted">全选</span> <span class="mono t-xs t-muted">provider · 6 项</span></label>
+                </td>
+                <td>
+                  <label class="nowrap" data-search-text="provider:list 供应商列表"><input class="check" type="checkbox" checked> <span class="mono">provider:list</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="provider:read 供应商详情"><input class="check" type="checkbox"> <span class="mono">provider:read</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="provider:create 新增供应商"><input class="check" type="checkbox"> <span class="mono">provider:create</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="provider:update 编辑供应商"><input class="check" type="checkbox"> <span class="mono">provider:update</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="provider:delete 删除供应商"><input class="check" type="checkbox"> <span class="mono">provider:delete</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="provider:test 连接测试"><input class="check" type="checkbox"> <span class="mono">provider:test</span></label>
+                </td>
+              </tr>
+
+              <tr class="matrix__group">
+                <td>
+                  <div>Prompt</div>
+                  <label class="nowrap"><input class="check" type="checkbox" data-matrix-group aria-label="全选 Prompt 权限"> <span class="t-xs t-muted">全选</span> <span class="mono t-xs t-muted">prompt · 7 项</span></label>
+                </td>
+                <td>
+                  <label class="nowrap" data-search-text="prompt:list Prompt 列表"><input class="check" type="checkbox"> <span class="mono">prompt:list</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="prompt:read Prompt 详情"><input class="check" type="checkbox"> <span class="mono">prompt:read</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="prompt:create 新建 Prompt"><input class="check" type="checkbox"> <span class="mono">prompt:create</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="prompt:update 编辑 Prompt"><input class="check" type="checkbox"> <span class="mono">prompt:update</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="prompt:delete 删除 Prompt"><input class="check" type="checkbox"> <span class="mono">prompt:delete</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="prompt:publish 发布版本"><input class="check" type="checkbox"> <span class="mono">prompt:publish</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="prompt:rollback 回滚版本"><input class="check" type="checkbox"> <span class="mono">prompt:rollback</span></label>
+                </td>
+              </tr>
+
+              <tr class="matrix__group">
+                <td>
+                  <div>知识库</div>
+                  <label class="nowrap"><input class="check" type="checkbox" data-matrix-group aria-label="全选知识库权限"> <span class="t-xs t-muted">全选</span> <span class="mono t-xs t-muted">knowledge · 8 项</span></label>
+                </td>
+                <td>
+                  <label class="nowrap" data-search-text="knowledge:list 知识库列表"><input class="check" type="checkbox" checked> <span class="mono">knowledge:list</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="knowledge:read 知识库详情"><input class="check" type="checkbox" checked> <span class="mono">knowledge:read</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="knowledge:create 新建知识库"><input class="check" type="checkbox" checked> <span class="mono">knowledge:create</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="knowledge:update 编辑知识库"><input class="check" type="checkbox" checked> <span class="mono">knowledge:update</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="knowledge:config 配置检索策略"><input class="check" type="checkbox" checked> <span class="mono">knowledge:config</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="knowledge:delete 删除知识库"><input class="check" type="checkbox" checked> <span class="mono">knowledge:delete</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="knowledge:doc_upload 上传文档"><input class="check" type="checkbox" checked> <span class="mono">knowledge:doc_upload</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="knowledge:retrieval_test 检索测试"><input class="check" type="checkbox" checked> <span class="mono">knowledge:retrieval_test</span></label>
+                </td>
+              </tr>
+
+              <tr class="matrix__group">
+                <td>
+                  <div>工具</div>
+                  <label class="nowrap"><input class="check" type="checkbox" data-matrix-group aria-label="全选工具权限"> <span class="t-xs t-muted">全选</span> <span class="mono t-xs t-muted">tool · 8 项</span></label>
+                </td>
+                <td>
+                  <label class="nowrap" data-search-text="tool:list 工具列表"><input class="check" type="checkbox"> <span class="mono">tool:list</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="tool:read 工具详情"><input class="check" type="checkbox"> <span class="mono">tool:read</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="tool:create 新建工具"><input class="check" type="checkbox"> <span class="mono">tool:create</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="tool:update 编辑工具"><input class="check" type="checkbox"> <span class="mono">tool:update</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="tool:delete 删除工具"><input class="check" type="checkbox"> <span class="mono">tool:delete</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="tool:enable 启用工具"><input class="check" type="checkbox"> <span class="mono">tool:enable</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="tool:disable 停用工具"><input class="check" type="checkbox"> <span class="mono">tool:disable</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="tool:test 调试工具"><input class="check" type="checkbox"> <span class="mono">tool:test</span></label>
+                </td>
+              </tr>
+
+              <tr class="matrix__group">
+                <td>
+                  <div>用户</div>
+                  <label class="nowrap"><input class="check" type="checkbox" data-matrix-group aria-label="全选用户权限"> <span class="t-xs t-muted">全选</span> <span class="mono t-xs t-muted">user · 5 项</span></label>
+                </td>
+                <td>
+                  <label class="nowrap" data-search-text="user:list 用户列表"><input class="check" type="checkbox"> <span class="mono">user:list</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="user:read 用户详情"><input class="check" type="checkbox"> <span class="mono">user:read</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="user:create 新建用户"><input class="check" type="checkbox"> <span class="mono">user:create</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="user:delete 删除用户"><input class="check" type="checkbox"> <span class="mono">user:delete</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="user:assign_role 分配角色"><input class="check" type="checkbox"> <span class="mono">user:assign_role</span></label>
+                </td>
+              </tr>
+
+              <tr class="matrix__group">
+                <td>
+                  <div>角色</div>
+                  <label class="nowrap"><input class="check" type="checkbox" data-matrix-group aria-label="全选角色权限"> <span class="t-xs t-muted">全选</span> <span class="mono t-xs t-muted">role · 6 项</span></label>
+                </td>
+                <td>
+                  <label class="nowrap" data-search-text="role:list 角色列表"><input class="check" type="checkbox"> <span class="mono">role:list</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="role:read 角色详情"><input class="check" type="checkbox"> <span class="mono">role:read</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="role:create 新建角色"><input class="check" type="checkbox"> <span class="mono">role:create</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="role:update 编辑角色"><input class="check" type="checkbox"> <span class="mono">role:update</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="role:delete 删除角色"><input class="check" type="checkbox"> <span class="mono">role:delete</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="role:assign_permission 分配权限"><input class="check" type="checkbox"> <span class="mono">role:assign_permission</span></label>
+                </td>
+              </tr>
+
+              <tr class="matrix__group">
+                <td>
+                  <div>权限</div>
+                  <label class="nowrap"><input class="check" type="checkbox" data-matrix-group aria-label="全选权限管理权限"> <span class="t-xs t-muted">全选</span> <span class="mono t-xs t-muted">permission · 5 项</span></label>
+                </td>
+                <td>
+                  <label class="nowrap" data-search-text="permission:list 查看权限列表"><input class="check" type="checkbox"> <span class="mono">permission:list</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="permission:read 查看权限详情"><input class="check" type="checkbox"> <span class="mono">permission:read</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="permission:create 新建权限"><input class="check" type="checkbox"> <span class="mono">permission:create</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="permission:update 编辑权限"><input class="check" type="checkbox"> <span class="mono">permission:update</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="permission:delete 删除权限"><input class="check" type="checkbox"> <span class="mono">permission:delete</span></label>
+                </td>
+              </tr>
+
+              <tr class="matrix__group">
+                <td>
+                  <div>系统</div>
+                  <label class="nowrap"><input class="check" type="checkbox" data-matrix-group aria-label="全选系统权限"> <span class="t-xs t-muted">全选</span> <span class="mono t-xs t-muted">system · 5 项</span></label>
+                </td>
+                <td>
+                  <label class="nowrap" data-search-text="system:list 查看系统配置"><input class="check" type="checkbox"> <span class="mono">system:list</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="system:read 查看审计日志"><input class="check" type="checkbox"> <span class="mono">system:read</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="system:update 修改系统配置"><input class="check" type="checkbox"> <span class="mono">system:update</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="system:api_key_manage 管理 API 密钥"><input class="check" type="checkbox"> <span class="mono">system:api_key_manage</span></label>&nbsp;
+                  <label class="nowrap" data-search-text="system:alert_manage 管理告警规则"><input class="check" type="checkbox"> <span class="mono">system:alert_manage</span></label>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="modal__foot">
+      <span class="t-xs t-muted grow">已选 <b class="mono" data-matrix-count>11</b> / 64 项权限</span>
+      <button class="btn btn--outline" type="button" data-close>取消</button>
+      <button class="btn btn--primary" type="button" data-close data-permission="role:assign_permission">保存权限</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/mock-data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

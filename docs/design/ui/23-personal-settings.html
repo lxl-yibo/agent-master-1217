@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>辰光 Agent — 个人设置</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ============ 导航轨 ============ -->
+  <aside class="rail">
+    <a class="rail__brand" href="02-dashboard.html">
+      <svg class="rail__mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="25" height="25" rx="7" stroke="#2a6a94"/>
+        <path d="M5.5 17h15" stroke="#bcd9f6" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M8 17a5 5 0 0 1 10 0" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M13 5.5v2.2M6.6 8.2l1.6 1.6M19.4 8.2l-1.6 1.6" stroke="#bcd9f6" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span class="rail__name">辰光<em> AGENT</em></span>
+    </a>
+
+    <nav class="rail__scroll">
+      <a class="nav__item" href="02-dashboard.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        <span>工作台</span>
+      </a>
+
+      <p class="nav__label">构建</p>
+
+      <a class="nav__item" href="03-agents.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M9 13v2M15 13v2"/></svg>
+        <span>Agent 管理</span>
+        <span class="nav__count">10</span>
+      </a>
+
+      <a class="nav__item" href="06-models.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+        <span>模型管理</span>
+      </a>
+
+      <a class="nav__item" href="08-prompts.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6"/><path d="M9 13h6M9 17h4"/></svg>
+        <span>Prompt 管理</span>
+      </a>
+
+      <a class="nav__item" href="10-knowledge.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+        <span>知识库</span>
+      </a>
+
+      <a class="nav__item" href="12-tools.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg>
+        <span>工具管理</span>
+      </a>
+
+      <p class="nav__label">观测</p>
+
+      <a class="nav__item" href="13-conversations.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
+        <span>对话日志</span>
+      </a>
+
+      <a class="nav__item" href="14-analytics.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
+        <span>数据统计</span>
+      </a>
+
+      <p class="nav__label">治理</p>
+
+      <div class="nav__group">
+        <button class="nav__group-head" type="button" data-nav-group aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3M19 12h3M12 2v3M12 19v3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>系统管理</span>
+          <svg class="nav__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <div class="nav__sub">
+          <a class="nav__item" href="15-users.html"><span>用户管理</span></a>
+          <a class="nav__item" href="16-roles.html"><span>角色管理</span></a>
+          <a class="nav__item" href="17-permissions.html"><span>权限管理</span></a>
+          <a class="nav__item" href="18-api-keys.html"><span>API 密钥</span></a>
+          <a class="nav__item" href="19-audit.html"><span>审计日志</span></a>
+          <a class="nav__item" href="20-alerts.html"><span>告警规则</span></a>
+          <a class="nav__item" href="21-settings.html"><span>系统配置</span></a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="rail__foot">
+      <button class="rail__user" type="button" data-dropdown="#user-menu">
+        <span class="avatar">周</span>
+        <span class="rail__user-meta">
+          <span class="rail__user-name">周庭安</span>
+          <span class="rail__user-role">超级管理员</span>
+        </span>
+      </button>
+      <div class="pop hidden user-pop-rail" id="user-menu">
+        <a class="pop__item" href="22-profile.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          个人中心
+        </a>
+        <a class="pop__item" href="23-personal-settings.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M2 12h3M19 12h3M12 2v3M12 19v3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/></svg>
+          个人设置
+        </a>
+        <div class="pop__sep"></div>
+        <a class="pop__item pop__item--danger" href="01-login.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+          退出登录
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ 主区 ============ -->
+  <div class="main">
+
+    <header class="topbar">
+      <nav class="crumbs" aria-label="面包屑">
+        <a href="02-dashboard.html">首页</a>
+        <span class="crumbs__sep">/</span>
+        <span class="crumbs__current">个人设置</span>
+      </nav>
+
+      <div class="topbar__right">
+        <label class="topbar__search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" placeholder="搜索 Agent、知识库、工具…" aria-label="全局搜索">
+          <kbd>/</kbd>
+        </label>
+        <button class="icon-btn" type="button" aria-label="通知">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+        </button>
+        <button class="icon-btn" type="button" aria-label="帮助">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4v.3M12 17h.01"/></svg>
+        </button>
+        <span class="avatar avatar--navy">周</span>
+      </div>
+    </header>
+
+    <main class="canvas">
+
+      <div class="page-head enter">
+        <div class="page-head__text">
+          <h1 class="t-display">个人设置</h1>
+          <p class="page-head__sub">调整个人偏好与通知方式。这些设置仅对当前账号生效，不影响其他成员。</p>
+        </div>
+      </div>
+
+      <p class="note-line t-sm t-muted mb-5">占位模块：以下偏好项仅为原型演示，本期后端接口未实现。</p>
+
+      <div class="settings-grid">
+
+        <section class="panel enter">
+          <div class="panel__head">
+            <div>
+              <h2 class="panel__title">外观偏好</h2>
+              <p class="panel__sub">控制控制台的呈现方式。</p>
+            </div>
+          </div>
+          <div class="panel__body stack stack--gap-4">
+            <div class="field">
+              <label class="field__label" for="ps-theme">主题</label>
+              <select class="select" id="ps-theme">
+                <option selected>跟随系统</option>
+                <option>浅色</option>
+                <option>深色</option>
+              </select>
+              <span class="field__hint">当前原型固定为浅色主题。</span>
+            </div>
+            <div class="field">
+              <label class="field__label" for="ps-density">信息密度</label>
+              <select class="select" id="ps-density">
+                <option selected>标准</option>
+                <option>紧凑</option>
+                <option>宽松</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="ps-lang">界面语言</label>
+              <select class="select" id="ps-lang">
+                <option selected>简体中文</option>
+                <option>English</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="ps-tz">时区</label>
+              <select class="select" id="ps-tz">
+                <option selected>(UTC+08:00) 中国标准时间 · 上海</option>
+                <option>(UTC+00:00) 格林尼治标准时间 · 伦敦</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="auth__check">
+                <input class="check" type="checkbox" checked>
+                <span>减少界面动效</span>
+              </label>
+              <span class="field__hint">开启后遵循系统的 prefers-reduced-motion 偏好。</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel enter">
+          <div class="panel__head">
+            <div>
+              <h2 class="panel__title">通知偏好</h2>
+              <p class="panel__sub">选择通过哪些渠道接收哪些事件。</p>
+            </div>
+          </div>
+          <div class="panel__body stack stack--gap-4">
+            <div class="field">
+              <span class="field__label">通知渠道</span>
+              <div class="stack stack--gap-2">
+                <label class="auth__check"><input class="check" type="checkbox" checked><span>站内消息</span></label>
+                <label class="auth__check"><input class="check" type="checkbox" checked><span>邮件</span></label>
+                <label class="auth__check"><input class="check" type="checkbox"><span>企业微信</span></label>
+                <label class="auth__check"><input class="check" type="checkbox"><span>Webhook</span></label>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="field">
+              <span class="field__label">接收事件</span>
+              <div class="stack stack--gap-2">
+                <label class="auth__check"><input class="check" type="checkbox" checked><span>告警触发与恢复</span></label>
+                <label class="auth__check"><input class="check" type="checkbox" checked><span>Agent 发布与回滚</span></label>
+                <label class="auth__check"><input class="check" type="checkbox"><span>知识库文档处理失败</span></label>
+                <label class="auth__check"><input class="check" type="checkbox"><span>每日用量摘要</span></label>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="field">
+              <span class="field__label">免打扰时段</span>
+              <div class="row row--gap-3">
+                <input class="input" type="time" value="22:00" aria-label="免打扰开始时间">
+                <span class="t-muted">至</span>
+                <input class="input" type="time" value="08:00" aria-label="免打扰结束时间">
+              </div>
+              <span class="field__hint">该时段内不推送站内消息与邮件。</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel enter">
+          <div class="panel__head">
+            <div>
+              <h2 class="panel__title">登录与安全</h2>
+              <p class="panel__sub">保护账号安全的个人选项。</p>
+            </div>
+          </div>
+          <div class="panel__body stack stack--gap-4">
+            <div class="field">
+              <label class="auth__check"><input class="check" type="checkbox" checked><span>异地登录时发送邮件提醒</span></label>
+            </div>
+            <div class="field">
+              <label class="auth__check"><input class="check" type="checkbox" checked><span>连续 7 天内免重复验证</span></label>
+            </div>
+            <div class="divider"></div>
+            <div class="field">
+              <span class="field__label">登录设备</span>
+              <div class="stack stack--gap-3">
+                <div class="row row--between">
+                  <span><b>Chrome · Windows</b><span class="desc"> · 上海 · 当前设备</span></span>
+                  <span class="badge badge--run"><span class="badge__dot"></span>在线</span>
+                </div>
+                <div class="row row--between">
+                  <span><b>Safari · macOS</b><span class="desc"> · 北京 · 2 天前</span></span>
+                  <button class="btn btn--outline btn--sm" type="button">退出该设备</button>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <button class="btn btn--outline" type="button" data-open="#pwd-modal">修改密码</button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <div class="row row--between mt-5">
+        <p class="t-xs t-muted">上次保存：2026-12-18 10:42</p>
+        <div class="row row--gap-3">
+          <button class="btn btn--outline" type="button">重置为默认</button>
+          <button class="btn btn--primary" type="button">保存设置</button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- 修改密码 -->
+<div class="overlay hidden" id="pwd-modal" data-dismissible>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pwd-title">
+    <div class="modal__head">
+      <span class="modal__icon modal__icon--info">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </span>
+      <div>
+        <h2 class="modal__title" id="pwd-title">修改密码</h2>
+        <p class="modal__desc">修改后当前会话保持有效，其他设备上的登录会话将失效。</p>
+      </div>
+    </div>
+    <div class="modal__body">
+      <div class="stack stack--gap-3">
+        <div class="field">
+          <label class="field__label" for="pwd-old">原密码<span class="req">*</span></label>
+          <input class="input" id="pwd-old" type="password" autocomplete="current-password" placeholder="请输入当前密码">
+        </div>
+        <div class="field">
+          <label class="field__label" for="pwd-new">新密码<span class="req">*</span></label>
+          <input class="input" id="pwd-new" type="password" autocomplete="new-password" placeholder="8-32 位，包含字母与数字">
+          <span class="field__hint">建议使用大小写字母、数字与符号的组合，避免与其他站点重复。</span>
+        </div>
+        <div class="field">
+          <label class="field__label" for="pwd-confirm">确认新密码<span class="req">*</span></label>
+          <input class="input" id="pwd-confirm" type="password" autocomplete="new-password" placeholder="再次输入新密码">
+        </div>
+      </div>
+    </div>
+    <div class="modal__foot">
+      <button class="btn btn--outline" type="button" data-close>取消</button>
+      <button class="btn btn--primary" type="button" data-close>确认修改</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/mock-data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>辰光 Agent — 模型调试台</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ============ 导航轨 ============ -->
+  <aside class="rail">
+    <a class="rail__brand" href="02-dashboard.html">
+      <svg class="rail__mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="25" height="25" rx="7" stroke="#2a6a94"/>
+        <path d="M5.5 17h15" stroke="#bcd9f6" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M8 17a5 5 0 0 1 10 0" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M13 5.5v2.2M6.6 8.2l1.6 1.6M19.4 8.2l-1.6 1.6" stroke="#bcd9f6" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span class="rail__name">辰光<em> AGENT</em></span>
+    </a>
+
+    <nav class="rail__scroll">
+      <a class="nav__item" href="02-dashboard.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        <span>工作台</span>
+      </a>
+
+      <p class="nav__label">构建</p>
+
+      <a class="nav__item" href="03-agents.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M9 13v2M15 13v2"/></svg>
+        <span>Agent 管理</span>
+        <span class="nav__count">10</span>
+      </a>
+
+      <a class="nav__item nav__item--active" href="06-models.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+        <span>模型管理</span>
+      </a>
+
+      <a class="nav__item" href="08-prompts.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6"/><path d="M9 13h6M9 17h4"/></svg>
+        <span>Prompt 管理</span>
+      </a>
+
+      <a class="nav__item" href="10-knowledge.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+        <span>知识库</span>
+      </a>
+
+      <a class="nav__item" href="12-tools.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg>
+        <span>工具管理</span>
+      </a>
+
+      <p class="nav__label">观测</p>
+
+      <a class="nav__item" href="13-conversations.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
+        <span>对话日志</span>
+      </a>
+
+      <a class="nav__item" href="14-analytics.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
+        <span>数据统计</span>
+      </a>
+
+      <p class="nav__label">治理</p>
+
+      <div class="nav__group">
+        <button class="nav__group-head" type="button" data-nav-group aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3M19 12h3M12 2v3M12 19v3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>系统管理</span>
+          <svg class="nav__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <div class="nav__sub">
+          <a class="nav__item" href="15-users.html"><span>用户管理</span></a>
+          <a class="nav__item" href="16-roles.html"><span>角色管理</span></a>
+          <a class="nav__item" href="17-permissions.html"><span>权限管理</span></a>
+          <a class="nav__item" href="18-api-keys.html"><span>API 密钥</span></a>
+          <a class="nav__item" href="19-audit.html"><span>审计日志</span></a>
+          <a class="nav__item" href="20-alerts.html"><span>告警规则</span></a>
+          <a class="nav__item" href="21-settings.html"><span>系统配置</span></a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="rail__foot">
+      <button class="rail__user" type="button" data-dropdown="#user-menu">
+        <span class="avatar">周</span>
+        <span class="rail__user-meta">
+          <span class="rail__user-name">周庭安</span>
+          <span class="rail__user-role">超级管理员</span>
+        </span>
+      </button>
+      <div class="pop hidden user-pop-rail" id="user-menu">
+        <a class="pop__item" href="22-profile.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          个人中心
+        </a>
+        <a class="pop__item" href="23-personal-settings.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M2 12h3M19 12h3M12 2v3M12 19v3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/></svg>
+          个人设置
+        </a>
+        <div class="pop__sep"></div>
+        <a class="pop__item pop__item--danger" href="01-login.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+          退出登录
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ 主区 ============ -->
+  <div class="main">
+
+    <header class="topbar">
+      <nav class="crumbs" aria-label="面包屑">
+        <a href="02-dashboard.html">首页</a>
+        <span class="crumbs__sep">/</span>
+        <a href="06-models.html">模型管理</a>
+        <span class="crumbs__sep">/</span>
+        <span class="crumbs__current">调试台</span>
+      </nav>
+
+      <div class="topbar__right">
+        <label class="topbar__search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" placeholder="搜索 Agent、知识库、工具…" aria-label="全局搜索">
+          <kbd>/</kbd>
+        </label>
+        <button class="icon-btn" type="button" aria-label="通知">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+        </button>
+        <button class="icon-btn" type="button" aria-label="帮助">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4v.3M12 17h.01"/></svg>
+        </button>
+        <span class="avatar avatar--navy">周</span>
+      </div>
+
+    </header>
+
+    <main class="canvas">
+
+      <!-- 页头 -->
+      <div class="page-head enter">
+        <div class="page-head__text">
+          <h1 class="t-display">模型调试台</h1>
+          <p class="page-head__sub">对比不同模型的输出质量与延迟，调试结果不会写入对话日志。</p>
+        </div>
+        <div class="page-head__actions">
+          <a class="btn btn--outline" href="06-models.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            返回模型列表
+          </a>
+        </div>
+      </div>
+
+      <div data-tabs>
+
+        <!-- 工具栏 -->
+        <section class="panel enter mb-5">
+          <div class="filters">
+            <div class="row row--gap-2 grow">
+              <span class="t-xs t-muted nowrap">目标模型</span>
+              <select class="select grow" aria-label="目标模型">
+                <option selected>gpt-4o · OpenAI · 128K 上下文</option>
+                <option>gpt-4o-mini · OpenAI · 128K 上下文</option>
+                <option>claude-opus-4 · Anthropic · 200K 上下文</option>
+                <option>claude-sonnet-4 · Anthropic · 200K 上下文</option>
+                <option>qwen-max · 阿里云百炼 · 32K 上下文</option>
+                <option>deepseek-chat · DeepSeek · 64K 上下文</option>
+                <option>qwen-turbo · 阿里云百炼 · 128K 上下文</option>
+              </select>
+            </div>
+            <div class="chip-set">
+              <button class="chip chip--active" type="button" data-tab="single" aria-selected="true">单模型对比</button>
+              <button class="chip" type="button" data-tab="multi" aria-selected="false">多模型并排</button>
+            </div>
+            <button class="btn btn--primary" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m6 4 14 8-14 8V4Z"/></svg>
+              运行
+            </button>
+          </div>
+          <div class="panel__body panel__body--tight">
+            <p class="t-xs t-muted note-line">调试请求不写入对话日志，也不计入 Agent 调用量与正式账单；并排模式最多同时对比 4 个模型，单次输入上限 <b class="mono">32K</b> tokens。</p>
+          </div>
+        </section>
+
+        <div class="split split--wide">
+
+          <!-- ============ 左栏：单模型对比 ============ -->
+          <div class="stack stack--gap-5" data-panel="single">
+
+            <!-- 对话 -->
+            <section class="panel enter">
+              <div class="panel__head">
+                <div>
+                  <h2 class="panel__title">对话</h2>
+                  <p class="panel__sub">会话 <span class="mono">dbg_0417</span> · 模型 <span class="mono">gpt-4o</span> · temperature 0.3</p>
+                </div>
+                <div class="panel__actions">
+                  <span class="badge badge--info">调试模式</span>
+                  <button class="btn btn--quiet btn--sm" type="button">清空</button>
+                </div>
+              </div>
+              <div class="console">
+                <div class="console__log">
+
+                  <div class="chat__turn">
+                    <div class="bubble bubble--user">请从这份采购合同中抽取违约责任条款，并标注赔付上限金额。</div>
+                  </div>
+
+                  <div class="chat__turn">
+                    <div class="bubble bubble--assistant">
+                      <div class="bubble__meta">
+                        <span class="mono">gpt-4o</span>
+                        <span>·</span>
+                        <span class="mono">1,180 ms</span>
+                        <span>·</span>
+                        <span class="mono">412 tokens</span>
+                      </div>
+                      <p>根据《采购合同》第八条，违约责任共 3 项：</p>
+                      <p class="mt-2">1. 逾期交付：每逾期一日，按合同总额的 <b>0.05%</b> 支付违约金，累计不超过合同总额的 <b>5%</b>；</p>
+                      <p class="mt-2">2. 质量不符：采购方可要求更换、退货或折价，折价幅度不超过该批次货款的 <b>10%</b>；</p>
+                      <p class="mt-2">3. 根本违约：赔付上限为合同总额的 <b>20%</b>，即 <b class="mono">¥ 24,000,000</b>。</p>
+                      <div class="mt-2">
+                        <a class="cite" href="10-knowledge.html">《采购合同》第 8.2 条</a>
+                        <a class="cite" href="10-knowledge.html">合同法规库 · 违约金上限</a>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="chat__turn">
+                    <div class="bubble bubble--user">如果对方主张情势变更，赔付上限还适用吗？</div>
+                  </div>
+
+                </div>
+                <div class="chat__compose">
+                  <textarea class="textarea" aria-label="输入调试问题" placeholder="输入测试问题，Ctrl + Enter 发送"></textarea>
+                  <button class="btn btn--primary self-center" type="button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                    发送
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- 多模型对比 -->
+            <section class="panel enter">
+              <div class="panel__head">
+                <div>
+                  <h2 class="panel__title">多模型对比</h2>
+                  <p class="panel__sub">同一提示词与生成参数，3 个模型的输出对比 · <span class="mono">2026-12-18 10:42</span></p>
+                </div>
+                <div class="panel__actions">
+                  <span class="t-xs t-muted">综合表现最佳 <b class="t-strong">claude-sonnet-4</b></span>
+                  <button class="btn btn--outline btn--sm" type="button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+                    导出结果
+                  </button>
+                </div>
+              </div>
+              <div class="panel__body panel__body--flush">
+                <div class="table-wrap">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th>模型</th>
+                        <th class="ta-r">延迟</th>
+                        <th class="ta-r">输入 tokens</th>
+                        <th class="ta-r">输出 tokens</th>
+                        <th class="ta-r">估算成本</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <div class="cell-lead">
+                            <span class="kind-icon kind-icon--navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span>
+                            <span>
+                              <a class="cell-lead__name" href="06-models.html">gpt-4o</a>
+                              <span class="cell-lead__sub mono">OpenAI · 128K</span>
+                            </span>
+                          </div>
+                        </td>
+                        <td class="ta-r"><span class="mono">1,180 ms</span></td>
+                        <td class="ta-r num">1,284</td>
+                        <td class="ta-r num">412</td>
+                        <td class="ta-r"><span class="mono">¥0.053</span></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <div class="cell-lead">
+                            <span class="kind-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span>
+                            <span>
+                              <a class="cell-lead__name" href="06-models.html">claude-sonnet-4</a>
+                              <span class="cell-lead__sub mono">Anthropic · 200K</span>
+                            </span>
+                          </div>
+                        </td>
+                        <td class="ta-r"><span class="mono">960 ms</span></td>
+                        <td class="ta-r num">1,284</td>
+                        <td class="ta-r num">438</td>
+                        <td class="ta-r"><span class="mono">¥0.075</span></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <div class="cell-lead">
+                            <span class="kind-icon kind-icon--aqua"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span>
+                            <span>
+                              <a class="cell-lead__name" href="06-models.html">qwen-max</a>
+                              <span class="cell-lead__sub mono">阿里云百炼 · 32K</span>
+                            </span>
+                          </div>
+                        </td>
+                        <td class="ta-r"><span class="mono">620 ms</span></td>
+                        <td class="ta-r num">1,284</td>
+                        <td class="ta-r num">396</td>
+                        <td class="ta-r"><span class="mono">¥0.007</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="panel__foot">
+                <span class="t-xs t-muted">估算成本按 <b class="mono">2026-12-18</b> 登记价计算，输入 / 输出分别计价，不含缓存命中折扣。</span>
+              </div>
+            </section>
+          </div>
+
+          <!-- ============ 左栏：多模型并排 ============ -->
+          <div class="stack stack--gap-5 hidden" data-panel="multi">
+            <section class="panel enter">
+              <div class="panel__head">
+                <div>
+                  <h2 class="panel__title">并排对比</h2>
+                  <p class="panel__sub">同一提示词并行发送至 3 个模型，按返回顺序排列 · <span class="mono">2026-12-18 10:42</span></p>
+                </div>
+                <div class="panel__actions">
+                  <span class="badge badge--info">3 个模型</span>
+                </div>
+              </div>
+              <div class="panel__body">
+                <div class="grid grid--3">
+                  <div class="stack stack--gap-2">
+                    <div class="row row--between">
+                      <span class="tag mono">gpt-4o</span>
+                      <span class="mono t-xs">1,180 ms</span>
+                    </div>
+                    <p class="t-sm note-line">第八条约定三项违约责任：逾期交付、质量不符与根本违约，赔付上限为合同总额的 <b>20%</b>；情势变更需结合《民法典》第五百三十三条另行判断，不当然免除违约责任。</p>
+                    <div><a class="cite" href="10-knowledge.html">第 8.2 条</a></div>
+                  </div>
+                  <div class="stack stack--gap-2">
+                    <div class="row row--between">
+                      <span class="tag mono">claude-sonnet-4</span>
+                      <span class="mono t-xs">960 ms</span>
+                    </div>
+                    <p class="t-sm note-line">赔付上限仍然适用。情势变更仅影响继续履行是否显失公平，需由主张方举证；即便法院变更或解除合同，已发生的违约责任与 <b>20%</b> 上限条款不因此失效。</p>
+                    <div><a class="cite" href="10-knowledge.html">第 8.2 条</a></div>
+                  </div>
+                  <div class="stack stack--gap-2">
+                    <div class="row row--between">
+                      <span class="tag mono">qwen-max</span>
+                      <span class="mono t-xs">620 ms</span>
+                    </div>
+                    <p class="t-sm note-line">适用。情势变更属合同履行障碍的抗辩，不改变违约金上限的约定；建议同步核对合同中不可抗力条款与通知义务，并在 30 日内书面主张。</p>
+                    <div><a class="cite" href="10-knowledge.html">第 8.2 条</a></div>
+                  </div>
+                </div>
+              </div>
+              <div class="panel__foot">
+                <span class="t-xs t-muted">输出长度 <b class="mono">412</b> / <b class="mono">438</b> / <b class="mono">396</b> tokens · 估算成本合计 <b class="mono">¥ 0.135</b> · 并排结果仅保留在当前会话。</span>
+              </div>
+            </section>
+          </div>
+
+          <!-- ============ 右栏 ============ -->
+          <div class="stack stack--gap-5">
+
+            <!-- 生成参数 -->
+            <section class="panel enter">
+              <div class="panel__head panel__head--plain">
+                <div>
+                  <h2 class="panel__title">生成参数</h2>
+                  <p class="panel__sub">仅作用于本次调试，不影响线上 Agent</p>
+                </div>
+              </div>
+              <div class="panel__body panel__body--tight">
+                <div class="stack stack--gap-4">
+                  <div class="field">
+                    <div class="row row--between">
+                      <label class="field__label" for="p-temp">温度 temperature</label>
+                      <span class="mono t-xs">0.3</span>
+                    </div>
+                    <input class="slider" id="p-temp" type="range" min="0" max="2" step="0.1" value="0.3">
+                    <span class="field__hint">越低越稳定，抽取与分类建议 0.2 – 0.4</span>
+                  </div>
+
+                  <div class="field">
+                    <label class="field__label" for="p-max">最大输出 tokens</label>
+                    <input class="input mono" id="p-max" type="text" value="2048">
+                  </div>
+
+                  <div class="grid grid--2 tight-gap">
+                    <div class="field">
+                      <label class="field__label" for="p-topp">top_p</label>
+                      <input class="input mono" id="p-topp" type="text" value="0.9">
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="p-stop">停止序列</label>
+                      <input class="input mono" id="p-stop" type="text" value="###">
+                    </div>
+                  </div>
+
+                  <div class="set-row">
+                    <div class="set-row__text">
+                      <p class="set-row__title">流式输出</p>
+                      <p class="set-row__desc">逐 token 返回结果，便于观察首字延迟与生成过程。</p>
+                    </div>
+                    <div class="set-row__control">
+                      <span class="badge badge--run" id="stream-state">已开启</span>
+                      <label class="switch"><input type="checkbox" checked data-switch-label="#stream-state" data-on="已开启" data-off="已关闭"><span class="switch__track"></span><span class="switch__thumb"></span></label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 本次消耗 -->
+            <section class="panel enter">
+              <div class="panel__head panel__head--plain">
+                <div>
+                  <h2 class="panel__title">本次消耗</h2>
+                  <p class="panel__sub">最近一次运行 · <span class="mono">2026-12-18 10:42</span></p>
+                </div>
+              </div>
+              <div class="panel__body panel__body--tight">
+                <dl class="stack stack--gap-3">
+                  <div class="stat-mini"><dt>总 tokens</dt><dd>1,696</dd></div>
+                  <div class="stat-mini"><dt>输入 / 输出</dt><dd>1,284 / 412</dd></div>
+                  <div class="stat-mini"><dt>估算成本</dt><dd>¥ 0.053</dd></div>
+                  <div class="stat-mini"><dt>首次 token 延迟</dt><dd>320 ms</dd></div>
+                </dl>
+                <hr class="divider divider--inset">
+                <div>
+                  <div class="row row--between mb-2">
+                    <span class="t-xs t-muted">单次调试预算占用</span>
+                    <span class="mono t-xs">¥0.053 / ¥0.20</span>
+                  </div>
+                  <div class="meter"><div class="meter__fill bar-30"></div></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 最近请求 -->
+            <section class="panel enter">
+              <div class="panel__head panel__head--plain">
+                <div>
+                  <h2 class="panel__title">最近请求</h2>
+                  <p class="panel__sub">本次调试会话的调用记录</p>
+                </div>
+              </div>
+              <div class="panel__body panel__body--tight">
+                <div class="log">
+                  <div class="log__row"><span class="log__time">10:42:18</span><span class="log__lvl log__lvl--ok">OK</span><span>gpt-4o · 1,180 ms</span></div>
+                  <div class="log__row"><span class="log__time">10:41:56</span><span class="log__lvl log__lvl--ok">OK</span><span>claude-sonnet-4 · 960 ms</span></div>
+                  <div class="log__row"><span class="log__time">10:41:34</span><span class="log__lvl log__lvl--ok">OK</span><span>qwen-max · 620 ms</span></div>
+                  <div class="log__row"><span class="log__time">10:40:12</span><span class="log__lvl log__lvl--warn">WARN</span><span>deepseek-chat 超时，已重试</span></div>
+                  <div class="log__row"><span class="log__time">10:38:47</span><span class="log__lvl log__lvl--info">INFO</span><span>载入 Prompt v7 模板</span></div>
+                  <div class="log__row"><span class="log__time">10:38:45</span><span class="log__lvl log__lvl--info">INFO</span><span>会话 dbg_0417 已创建</span></div>
+                </div>
+              </div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script src="js/mock-data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
