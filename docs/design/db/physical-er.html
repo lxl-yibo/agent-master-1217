@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chenguang Agent Platform · Physical ER Model</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper: #f5f5f5;
+      --color-ink: #2d3142;
+      --color-muted: #4f5d75;
+      --color-accent: #bf4520;
+      --font-sans: 'Geist', 'Segoe UI', system-ui, sans-serif;
+      --font-serif: 'Instrument Serif', 'Noto Serif', Georgia, serif;
+      --font-mono: 'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 2040px; width: 100%; margin: 0 auto; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    .diagram-container { width: 100%; overflow-x: auto; display: flex; justify-content: center; }
+    svg { width: 100%; min-width: 2040px; display: block; margin: 0 auto; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">ER · Physical Model · 15 Tables</p>
+    <h1>Chenguang Agent Platform · Physical ER Model</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 2040 1560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="physical-er-title physical-er-desc">
+        <title id="physical-er-title">Chenguang Agent Platform · Physical ER Model</title>
+        <desc id="physical-er-desc">Physical entity-relationship model of the Chenguang Agent Platform MySQL schema showing fifteen tables, key columns, SQL types, constraints and foreign-key relationships.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <line x1="260" y1="352" x2="260" y2="400" stroke="#4f5d75" stroke-width="1"/>
+        <line x1="260" y1="498" x2="260" y2="546" stroke="#4f5d75" stroke-width="1"/>
+        <line x1="260" y1="732" x2="260" y2="780" stroke="#4f5d75" stroke-width="1"/>
+        <line x1="260" y1="878" x2="260" y2="926" stroke="#4f5d75" stroke-width="1"/>
+        <line x1="760" y1="352" x2="760" y2="400" stroke="#4f5d75" stroke-width="1"/>
+        <line x1="760" y1="762" x2="760" y2="810" stroke="#4f5d75" stroke-width="1"/>
+        <line x1="760" y1="1150" x2="760" y2="1198" stroke="#4f5d75" stroke-width="1"/>
+        <line x1="1260" y1="506" x2="1260" y2="554" stroke="#4f5d75" stroke-width="1"/>
+        <line x1="1260" y1="916" x2="1260" y2="964" stroke="#4f5d75" stroke-width="1"/>
+        <path d="M 1460,260 H 1502 Q 1510,260 1510,268 V 1092 Q 1510,1100 1502,1100 H 1460" fill="none" stroke="#4f5d75" stroke-width="1"/>
+        <line x1="1760" y1="418" x2="1760" y2="466" stroke="#4f5d75" stroke-width="1"/>
+        <rect x="268" y="356" width="16" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="276" y="366" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" font-weight="600" text-anchor="middle" letter-spacing="0.04em">1</text>
+        <rect x="268" y="380" width="16" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="276" y="390" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" font-weight="600" text-anchor="middle" letter-spacing="0.04em">N</text>
+        <rect x="268" y="504" width="16" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="276" y="514" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" font-weight="600" text-anchor="middle" letter-spacing="0.04em">N</text>
+        <rect x="268" y="528" width="16" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="276" y="538" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" font-weight="600" text-anchor="middle" letter-spacing="0.04em">1</text>
+        <rect x="268" y="736" width="16" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="276" y="746" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" font-weight="600" text-anchor="middle" letter-spacing="0.04em">1</text>
+        <rect x="268" y="760" width="16" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="276" y="770" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" font-weight="600" text-anchor="middle" letter-spacing="0.04em">N</text>
+        <rect x="268" y="882" width="16" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="276" y="892" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" font-weight="600" text-anchor="middle" letter-spacing="0.04em">N</text>
+        <rect x="268" y="906" width="16" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="276" y="916" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" font-weight="600" text-anchor="middle" letter-spacing="0.04em">1</text>
+        <rect x="768" y="356" width="16" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="776" y="366" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" font-weight="600" text-anchor="middle" letter-spacing="0.04em">1</text>
+        <rect x="768" y="380" width="16" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="776" y="390" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" font-weight="600" text-anchor="middle" letter-spacing="0.04em">N</text>
+        <rect x="768" y="766" width="16" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="776" y="776" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" font-weight="600" text-anchor="middle" letter-spacing="0.04em">1</text>
+        <rect x="768" y="790" width="24" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="780" y="800" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" font-weight="600" text-anchor="middle" letter-spacing="0.04em">0..N</text>
+        <rect x="768" y="1154" width="16" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="776" y="1164" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" font-weight="600" text-anchor="middle" letter-spacing="0.04em">1</text>
+        <rect x="768" y="1178" width="16" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="776" y="1188" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" font-weight="600" text-anchor="middle" letter-spacing="0.04em">N</text>
+        <rect x="1268" y="510" width="16" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="1276" y="520" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" font-weight="600" text-anchor="middle" letter-spacing="0.04em">1</text>
+        <rect x="1268" y="534" width="16" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="1276" y="544" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" font-weight="600" text-anchor="middle" letter-spacing="0.04em">N</text>
+        <rect x="1268" y="920" width="16" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="1276" y="930" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" font-weight="600" text-anchor="middle" letter-spacing="0.04em">1</text>
+        <rect x="1268" y="944" width="16" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="1276" y="954" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" font-weight="600" text-anchor="middle" letter-spacing="0.04em">N</text>
+        <rect x="1768" y="422" width="16" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="1776" y="432" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" font-weight="600" text-anchor="middle" letter-spacing="0.04em">1</text>
+        <rect x="1768" y="446" width="16" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="1776" y="456" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" font-weight="600" text-anchor="middle" letter-spacing="0.04em">N</text>
+        <rect x="1470" y="240" width="16" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="1478" y="250" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" font-weight="600" text-anchor="middle" letter-spacing="0.04em">1</text>
+        <rect x="1474" y="1108" width="16" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="1482" y="1118" fill="#4f5d75" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" font-weight="600" text-anchor="middle" letter-spacing="0.04em">N</text>
+        <rect x="1519" y="660" width="33" height="14" rx="2" fill="#f5f5f5"/>
+        <text x="1535.5" y="672" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" font-weight="400" text-anchor="middle" letter-spacing="0.06em">OWNS</text>
+        <text x="60" y="84" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" letter-spacing="0.16em">RBAC / IDENTITY</text>
+        <text x="560" y="84" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" letter-spacing="0.16em">MODEL / AGENT</text>
+        <text x="1060" y="84" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" letter-spacing="0.16em">KNOWLEDGE</text>
+        <text x="1560" y="84" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" letter-spacing="0.16em">PROMPT / TOOL</text>
+        <rect x="60" y="100" width="400" height="252" rx="6" fill="#f5f5f5"/>
+        <rect x="60" y="100" width="400" height="252" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="60" y="100" width="400" height="44" rx="6" fill="rgba(45,49,66,0.04)"/>
+        <rect x="60" y="136" width="400" height="8" fill="rgba(45,49,66,0.04)"/>
+        <line x1="60" y1="144" x2="460" y2="144" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+        <text x="74" y="117" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" letter-spacing="0.14em">TABLE</text>
+        <text x="74" y="135" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Segoe UI', system-ui, sans-serif">users</text>
+        <text x="72" y="159" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">id</text>
+        <rect x="208" y="149" width="22" height="12" rx="2" fill="none" stroke="#bf4520" stroke-opacity="0.55" stroke-width="0.8"/>
+        <text x="219" y="158" fill="#bf4520" font-size="7" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">PK</text>
+        <text x="448" y="159" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">bigint</text>
+        <rect x="61" y="166" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="72" y="181" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">username</text>
+        <rect x="208" y="171" width="22" height="12" rx="2" fill="none" stroke="#4f5d75" stroke-opacity="0.55" stroke-width="0.8"/>
+        <text x="219" y="180" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">UQ</text>
+        <text x="448" y="181" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(50)</text>
+        <text x="72" y="203" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">email</text>
+        <rect x="208" y="193" width="22" height="12" rx="2" fill="none" stroke="#4f5d75" stroke-opacity="0.55" stroke-width="0.8"/>
+        <text x="219" y="202" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">UQ</text>
+        <text x="448" y="203" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(100)</text>
+        <rect x="61" y="210" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="72" y="225" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">hashed_password</text>
+        <text x="448" y="225" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(255)</text>
+        <text x="72" y="247" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">is_active</text>
+        <text x="448" y="247" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">tinyint(1)</text>
+        <rect x="61" y="254" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="72" y="269" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">is_superuser</text>
+        <text x="448" y="269" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">tinyint(1)</text>
+        <text x="72" y="291" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">last_login</text>
+        <text x="448" y="291" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">datetime</text>
+        <rect x="61" y="298" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="72" y="313" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">created_at</text>
+        <text x="448" y="313" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">datetime</text>
+        <text x="72" y="335" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">updated_at</text>
+        <text x="448" y="335" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">datetime</text>
+        <rect x="60" y="400" width="400" height="98" rx="6" fill="#f5f5f5"/>
+        <rect x="60" y="400" width="400" height="98" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="60" y="400" width="400" height="44" rx="6" fill="rgba(45,49,66,0.04)"/>
+        <rect x="60" y="436" width="400" height="8" fill="rgba(45,49,66,0.04)"/>
+        <line x1="60" y1="444" x2="460" y2="444" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+        <text x="74" y="417" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" letter-spacing="0.14em">TABLE</text>
+        <text x="74" y="435" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Segoe UI', system-ui, sans-serif">user_roles</text>
+        <text x="72" y="459" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">user_id</text>
+        <rect x="208" y="449" width="22" height="12" rx="2" fill="none" stroke="#bf4520" stroke-opacity="0.55" stroke-width="0.8"/>
+        <text x="219" y="458" fill="#bf4520" font-size="7" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">PK</text>
+        <rect x="234" y="449" width="22" height="12" rx="2" fill="none" stroke="#4f5d75" stroke-opacity="0.55" stroke-width="0.8"/>
+        <text x="245" y="458" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">FK</text>
+        <text x="448" y="459" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">bigint</text>
+        <rect x="61" y="466" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="72" y="481" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">role_id</text>
+        <rect x="208" y="471" width="22" height="12" rx="2" fill="none" stroke="#bf4520" stroke-opacity="0.55" stroke-width="0.8"/>
+        <text x="219" y="480" fill="#bf4520" font-size="7" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">PK</text>
+        <rect x="234" y="471" width="22" height="12" rx="2" fill="none" stroke="#4f5d75" stroke-opacity="0.55" stroke-width="0.8"/>
+        <text x="245" y="480" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">FK</text>
+        <text x="448" y="481" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">bigint</text>
+        <rect x="60" y="546" width="400" height="186" rx="6" fill="#f5f5f5"/>
+        <rect x="60" y="546" width="400" height="186" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="60" y="546" width="400" height="44" rx="6" fill="rgba(45,49,66,0.04)"/>
+        <rect x="60" y="582" width="400" height="8" fill="rgba(45,49,66,0.04)"/>
+        <line x1="60" y1="590" x2="460" y2="590" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+        <text x="74" y="563" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" letter-spacing="0.14em">TABLE</text>
+        <text x="74" y="581" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Segoe UI', system-ui, sans-serif">roles</text>
+        <text x="72" y="605" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">id</text>
+        <rect x="208" y="595" width="22" height="12" rx="2" fill="none" stroke="#bf4520" stroke-opacity="0.55" stroke-width="0.8"/>
+        <text x="219" y="604" fill="#bf4520" font-size="7" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">PK</text>
+        <text x="448" y="605" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">bigint</text>
+        <rect x="61" y="612" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="72" y="627" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">code</text>
+        <rect x="208" y="617" width="22" height="12" rx="2" fill="none" stroke="#4f5d75" stroke-opacity="0.55" stroke-width="0.8"/>
+        <text x="219" y="626" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">UQ</text>
+        <text x="448" y="627" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(100)</text>
+        <text x="72" y="649" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">name</text>
+        <text x="448" y="649" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(100)</text>
+        <rect x="61" y="656" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="72" y="671" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">description</text>
+        <text x="448" y="671" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(200)</text>
+        <text x="72" y="693" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">created_at</text>
+        <text x="448" y="693" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">datetime</text>
+        <rect x="61" y="700" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="72" y="715" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">updated_at</text>
+        <text x="448" y="715" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">datetime</text>
+        <rect x="60" y="780" width="400" height="98" rx="6" fill="#f5f5f5"/>
+        <rect x="60" y="780" width="400" height="98" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="60" y="780" width="400" height="44" rx="6" fill="rgba(45,49,66,0.04)"/>
+        <rect x="60" y="816" width="400" height="8" fill="rgba(45,49,66,0.04)"/>
+        <line x1="60" y1="824" x2="460" y2="824" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+        <text x="74" y="797" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" letter-spacing="0.14em">TABLE</text>
+        <text x="74" y="815" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Segoe UI', system-ui, sans-serif">role_permissions</text>
+        <text x="72" y="839" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">role_id</text>
+        <rect x="208" y="829" width="22" height="12" rx="2" fill="none" stroke="#bf4520" stroke-opacity="0.55" stroke-width="0.8"/>
+        <text x="219" y="838" fill="#bf4520" font-size="7" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">PK</text>
+        <rect x="234" y="829" width="22" height="12" rx="2" fill="none" stroke="#4f5d75" stroke-opacity="0.55" stroke-width="0.8"/>
+        <text x="245" y="838" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">FK</text>
+        <text x="448" y="839" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">bigint</text>
+        <rect x="61" y="846" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="72" y="861" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">permission_id</text>
+        <rect x="208" y="851" width="22" height="12" rx="2" fill="none" stroke="#bf4520" stroke-opacity="0.55" stroke-width="0.8"/>
+        <text x="219" y="860" fill="#bf4520" font-size="7" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">PK</text>
+        <rect x="234" y="851" width="22" height="12" rx="2" fill="none" stroke="#4f5d75" stroke-opacity="0.55" stroke-width="0.8"/>
+        <text x="245" y="860" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">FK</text>
+        <text x="448" y="861" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">bigint</text>
+        <rect x="60" y="926" width="400" height="186" rx="6" fill="#f5f5f5"/>
+        <rect x="60" y="926" width="400" height="186" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="60" y="926" width="400" height="44" rx="6" fill="rgba(45,49,66,0.04)"/>
+        <rect x="60" y="962" width="400" height="8" fill="rgba(45,49,66,0.04)"/>
+        <line x1="60" y1="970" x2="460" y2="970" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+        <text x="74" y="943" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" letter-spacing="0.14em">TABLE</text>
+        <text x="74" y="961" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Segoe UI', system-ui, sans-serif">permissions</text>
+        <text x="72" y="985" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">id</text>
+        <rect x="208" y="975" width="22" height="12" rx="2" fill="none" stroke="#bf4520" stroke-opacity="0.55" stroke-width="0.8"/>
+        <text x="219" y="984" fill="#bf4520" font-size="7" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">PK</text>
+        <text x="448" y="985" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">bigint</text>
+        <rect x="61" y="992" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="72" y="1007" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">code</text>
+        <rect x="208" y="997" width="22" height="12" rx="2" fill="none" stroke="#4f5d75" stroke-opacity="0.55" stroke-width="0.8"/>
+        <text x="219" y="1006" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">UQ</text>
+        <text x="448" y="1007" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(100)</text>
+        <text x="72" y="1029" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">name</text>
+        <text x="448" y="1029" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(100)</text>
+        <rect x="61" y="1036" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="72" y="1051" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">description</text>
+        <text x="448" y="1051" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(200)</text>
+        <text x="72" y="1073" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">created_at</text>
+        <text x="448" y="1073" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">datetime</text>
+        <rect x="61" y="1080" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="72" y="1095" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">updated_at</text>
+        <text x="448" y="1095" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">datetime</text>
+        <rect x="560" y="100" width="400" height="252" rx="6" fill="#f5f5f5"/>
+        <rect x="560" y="100" width="400" height="252" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="560" y="100" width="400" height="44" rx="6" fill="rgba(45,49,66,0.04)"/>
+        <rect x="560" y="136" width="400" height="8" fill="rgba(45,49,66,0.04)"/>
+        <line x1="560" y1="144" x2="960" y2="144" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+        <text x="574" y="117" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" letter-spacing="0.14em">TABLE</text>
+        <text x="574" y="135" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Segoe UI', system-ui, sans-serif">model_providers</text>
+        <text x="572" y="159" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">id</text>
+        <rect x="708" y="149" width="22" height="12" rx="2" fill="none" stroke="#bf4520" stroke-opacity="0.55" stroke-width="0.8"/>
+        <text x="719" y="158" fill="#bf4520" font-size="7" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">PK</text>
+        <text x="948" y="159" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">bigint</text>
+        <rect x="561" y="166" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="572" y="181" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">name</text>
+        <text x="948" y="181" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(100)</text>
+        <text x="572" y="203" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">type</text>
+        <text x="948" y="203" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(50)</text>
+        <rect x="561" y="210" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="572" y="225" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">status</text>
+        <text x="948" y="225" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(50)</text>
+        <text x="572" y="247" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">endpoint</text>
+        <text x="948" y="247" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(500)</text>
+        <rect x="561" y="254" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="572" y="269" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">api_key</text>
+        <text x="948" y="269" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">text</text>
+        <text x="572" y="291" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">description</text>
+        <text x="948" y="291" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(500)</text>
+        <rect x="561" y="298" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="572" y="313" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">created_at</text>
+        <text x="948" y="313" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">datetime</text>
+        <text x="572" y="335" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">updated_at</text>
+        <text x="948" y="335" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">datetime</text>
+        <rect x="560" y="400" width="400" height="362" rx="6" fill="#f5f5f5"/>
+        <rect x="560" y="400" width="400" height="362" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="560" y="400" width="400" height="44" rx="6" fill="rgba(45,49,66,0.04)"/>
+        <rect x="560" y="436" width="400" height="8" fill="rgba(45,49,66,0.04)"/>
+        <line x1="560" y1="444" x2="960" y2="444" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+        <text x="574" y="417" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" letter-spacing="0.14em">TABLE</text>
+        <text x="574" y="435" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Segoe UI', system-ui, sans-serif">models</text>
+        <text x="572" y="459" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">id</text>
+        <rect x="708" y="449" width="22" height="12" rx="2" fill="none" stroke="#bf4520" stroke-opacity="0.55" stroke-width="0.8"/>
+        <text x="719" y="458" fill="#bf4520" font-size="7" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">PK</text>
+        <text x="948" y="459" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">bigint</text>
+        <rect x="561" y="466" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="572" y="481" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">name</text>
+        <text x="948" y="481" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(100)</text>
+        <text x="572" y="503" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">model_id</text>
+        <rect x="708" y="493" width="22" height="12" rx="2" fill="none" stroke="#4f5d75" stroke-opacity="0.55" stroke-width="0.8"/>
+        <text x="719" y="502" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">UQ</text>
+        <text x="948" y="503" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(100)</text>
+        <rect x="561" y="510" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="572" y="525" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">provider_id</text>
+        <rect x="708" y="515" width="22" height="12" rx="2" fill="none" stroke="#4f5d75" stroke-opacity="0.55" stroke-width="0.8"/>
+        <text x="719" y="524" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">FK</text>
+        <text x="948" y="525" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">bigint</text>
+        <text x="572" y="547" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">capabilities</text>
+        <text x="948" y="547" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(500)</text>
+        <rect x="561" y="554" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="572" y="569" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">context_length</text>
+        <text x="948" y="569" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">int</text>
+        <text x="572" y="591" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">status</text>
+        <text x="948" y="591" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(50)</text>
+        <rect x="561" y="598" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="572" y="613" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">input_price</text>
+        <text x="948" y="613" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">decimal(10,6)</text>
+        <text x="572" y="635" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">output_price</text>
+        <text x="948" y="635" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">decimal(10,6)</text>
+        <rect x="561" y="642" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="572" y="657" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">currency</text>
+        <text x="948" y="657" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(10)</text>
+        <text x="572" y="679" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">is_default</text>
+        <text x="948" y="679" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">tinyint(1)</text>
+        <rect x="561" y="686" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="572" y="701" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">description</text>
+        <text x="948" y="701" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">text</text>
+        <text x="572" y="723" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">created_at</text>
+        <text x="948" y="723" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">datetime</text>
+        <rect x="561" y="730" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="572" y="745" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">updated_at</text>
+        <text x="948" y="745" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">datetime</text>
+        <rect x="560" y="810" width="400" height="340" rx="6" fill="#f5f5f5"/>
+        <rect x="560" y="810" width="400" height="340" rx="6" fill="#ffffff" stroke="#bf4520" stroke-width="1"/>
+        <rect x="560" y="810" width="400" height="44" rx="6" fill="rgba(191,69,32,0.10)"/>
+        <rect x="560" y="846" width="400" height="8" fill="rgba(191,69,32,0.10)"/>
+        <line x1="560" y1="854" x2="960" y2="854" stroke="rgba(191,69,32,0.40)" stroke-width="1"/>
+        <text x="574" y="827" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" letter-spacing="0.14em">TABLE · CORE</text>
+        <text x="574" y="845" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Segoe UI', system-ui, sans-serif">agents</text>
+        <text x="572" y="869" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">id</text>
+        <rect x="708" y="859" width="22" height="12" rx="2" fill="none" stroke="#bf4520" stroke-opacity="0.55" stroke-width="0.8"/>
+        <text x="719" y="868" fill="#bf4520" font-size="7" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">PK</text>
+        <text x="948" y="869" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">bigint</text>
+        <rect x="561" y="876" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="572" y="891" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">name</text>
+        <text x="948" y="891" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(200)</text>
+        <text x="572" y="913" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">description</text>
+        <text x="948" y="913" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">text</text>
+        <rect x="561" y="920" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="572" y="935" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">type</text>
+        <text x="948" y="935" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(50)</text>
+        <text x="572" y="957" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">status</text>
+        <text x="948" y="957" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(50)</text>
+        <rect x="561" y="964" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="572" y="979" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">model_id</text>
+        <rect x="708" y="969" width="22" height="12" rx="2" fill="none" stroke="#4f5d75" stroke-opacity="0.55" stroke-width="0.8"/>
+        <text x="719" y="978" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">FK</text>
+        <text x="948" y="979" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">bigint</text>
+        <text x="572" y="1001" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">config</text>
+        <text x="948" y="1001" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">json</text>
+        <rect x="561" y="1008" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="572" y="1023" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">success_rate</text>
+        <text x="948" y="1023" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">decimal(5,2)</text>
+        <text x="572" y="1045" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">call_count_7d</text>
+        <text x="948" y="1045" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">int</text>
+        <rect x="561" y="1052" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="572" y="1067" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">version</text>
+        <text x="948" y="1067" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(50)</text>
+        <text x="572" y="1089" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">created_by</text>
+        <text x="948" y="1089" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(100)</text>
+        <rect x="561" y="1096" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="572" y="1111" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">created_at</text>
+        <text x="948" y="1111" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">datetime</text>
+        <text x="572" y="1133" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">updated_at</text>
+        <text x="948" y="1133" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">datetime</text>
+        <rect x="560" y="1198" width="400" height="274" rx="6" fill="#f5f5f5"/>
+        <rect x="560" y="1198" width="400" height="274" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="560" y="1198" width="400" height="44" rx="6" fill="rgba(45,49,66,0.04)"/>
+        <rect x="560" y="1234" width="400" height="8" fill="rgba(45,49,66,0.04)"/>
+        <line x1="560" y1="1242" x2="960" y2="1242" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+        <text x="574" y="1215" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" letter-spacing="0.14em">TABLE</text>
+        <text x="574" y="1233" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Segoe UI', system-ui, sans-serif">agent_versions</text>
+        <text x="572" y="1257" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">id</text>
+        <rect x="708" y="1247" width="22" height="12" rx="2" fill="none" stroke="#bf4520" stroke-opacity="0.55" stroke-width="0.8"/>
+        <text x="719" y="1256" fill="#bf4520" font-size="7" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">PK</text>
+        <text x="948" y="1257" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">bigint</text>
+        <rect x="561" y="1264" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="572" y="1279" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">agent_id</text>
+        <rect x="708" y="1269" width="22" height="12" rx="2" fill="none" stroke="#4f5d75" stroke-opacity="0.55" stroke-width="0.8"/>
+        <text x="719" y="1278" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">FK</text>
+        <text x="948" y="1279" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">bigint</text>
+        <text x="572" y="1301" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">version</text>
+        <text x="948" y="1301" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(50)</text>
+        <rect x="561" y="1308" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="572" y="1323" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">config</text>
+        <text x="948" y="1323" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">json</text>
+        <text x="572" y="1345" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">changelog</text>
+        <text x="948" y="1345" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(500)</text>
+        <rect x="561" y="1352" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="572" y="1367" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">is_current</text>
+        <text x="948" y="1367" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">tinyint(1)</text>
+        <text x="572" y="1389" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">published_by</text>
+        <text x="948" y="1389" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(100)</text>
+        <rect x="561" y="1396" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="572" y="1411" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">published_at</text>
+        <text x="948" y="1411" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">datetime</text>
+        <text x="572" y="1433" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">created_at</text>
+        <text x="948" y="1433" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">datetime</text>
+        <rect x="561" y="1440" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="572" y="1455" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">updated_at</text>
+        <text x="948" y="1455" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">datetime</text>
+        <rect x="1060" y="100" width="400" height="406" rx="6" fill="#f5f5f5"/>
+        <rect x="1060" y="100" width="400" height="406" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="1060" y="100" width="400" height="44" rx="6" fill="rgba(45,49,66,0.04)"/>
+        <rect x="1060" y="136" width="400" height="8" fill="rgba(45,49,66,0.04)"/>
+        <line x1="1060" y1="144" x2="1460" y2="144" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+        <text x="1074" y="117" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" letter-spacing="0.14em">TABLE</text>
+        <text x="1074" y="135" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Segoe UI', system-ui, sans-serif">knowledge_bases</text>
+        <text x="1072" y="159" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">id</text>
+        <rect x="1208" y="149" width="22" height="12" rx="2" fill="none" stroke="#bf4520" stroke-opacity="0.55" stroke-width="0.8"/>
+        <text x="1219" y="158" fill="#bf4520" font-size="7" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">PK</text>
+        <text x="1448" y="159" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">bigint</text>
+        <rect x="1061" y="166" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="1072" y="181" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">name</text>
+        <text x="1448" y="181" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(200)</text>
+        <text x="1072" y="203" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">description</text>
+        <text x="1448" y="203" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(500)</text>
+        <rect x="1061" y="210" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="1072" y="225" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">status</text>
+        <text x="1448" y="225" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(50)</text>
+        <text x="1072" y="247" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">document_count</text>
+        <text x="1448" y="247" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">int</text>
+        <rect x="1061" y="254" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="1072" y="269" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">segment_count</text>
+        <text x="1448" y="269" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">int</text>
+        <text x="1072" y="291" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">embedding_model</text>
+        <text x="1448" y="291" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(100)</text>
+        <rect x="1061" y="298" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="1072" y="313" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">chunk_method</text>
+        <text x="1448" y="313" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(20)</text>
+        <text x="1072" y="335" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">chunk_size</text>
+        <text x="1448" y="335" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">int</text>
+        <rect x="1061" y="342" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="1072" y="357" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">chunk_overlap</text>
+        <text x="1448" y="357" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">int</text>
+        <text x="1072" y="379" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">retrieval_strategy</text>
+        <text x="1448" y="379" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(20)</text>
+        <rect x="1061" y="386" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="1072" y="401" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">top_k</text>
+        <text x="1448" y="401" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">int</text>
+        <text x="1072" y="423" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">similarity_threshold</text>
+        <text x="1448" y="423" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">float</text>
+        <rect x="1061" y="430" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="1072" y="445" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">created_by</text>
+        <text x="1448" y="445" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(100)</text>
+        <text x="1072" y="467" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">created_at</text>
+        <text x="1448" y="467" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">datetime</text>
+        <rect x="1061" y="474" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="1072" y="489" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">updated_at</text>
+        <text x="1448" y="489" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">datetime</text>
+        <rect x="1060" y="554" width="400" height="362" rx="6" fill="#f5f5f5"/>
+        <rect x="1060" y="554" width="400" height="362" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="1060" y="554" width="400" height="44" rx="6" fill="rgba(45,49,66,0.04)"/>
+        <rect x="1060" y="590" width="400" height="8" fill="rgba(45,49,66,0.04)"/>
+        <line x1="1060" y1="598" x2="1460" y2="598" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+        <text x="1074" y="571" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" letter-spacing="0.14em">TABLE</text>
+        <text x="1074" y="589" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Segoe UI', system-ui, sans-serif">documents</text>
+        <text x="1072" y="613" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">id</text>
+        <rect x="1208" y="603" width="22" height="12" rx="2" fill="none" stroke="#bf4520" stroke-opacity="0.55" stroke-width="0.8"/>
+        <text x="1219" y="612" fill="#bf4520" font-size="7" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">PK</text>
+        <text x="1448" y="613" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">bigint</text>
+        <rect x="1061" y="620" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="1072" y="635" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">knowledge_base_id</text>
+        <rect x="1208" y="625" width="22" height="12" rx="2" fill="none" stroke="#4f5d75" stroke-opacity="0.55" stroke-width="0.8"/>
+        <text x="1219" y="634" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">FK</text>
+        <text x="1448" y="635" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">bigint</text>
+        <text x="1072" y="657" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">file_name</text>
+        <text x="1448" y="657" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(500)</text>
+        <rect x="1061" y="664" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="1072" y="679" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">file_type</text>
+        <text x="1448" y="679" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(50)</text>
+        <text x="1072" y="701" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">file_size</text>
+        <text x="1448" y="701" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(50)</text>
+        <rect x="1061" y="708" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="1072" y="723" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">minio_path</text>
+        <text x="1448" y="723" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(1000)</text>
+        <text x="1072" y="745" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">status</text>
+        <text x="1448" y="745" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(50)</text>
+        <rect x="1061" y="752" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="1072" y="767" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">segment_count</text>
+        <text x="1448" y="767" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">int</text>
+        <text x="1072" y="789" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">word_count</text>
+        <text x="1448" y="789" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">int</text>
+        <rect x="1061" y="796" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="1072" y="811" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">error_message</text>
+        <text x="1448" y="811" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">text</text>
+        <text x="1072" y="833" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">uploaded_by</text>
+        <text x="1448" y="833" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(100)</text>
+        <rect x="1061" y="840" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="1072" y="855" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">processed_at</text>
+        <text x="1448" y="855" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">datetime</text>
+        <text x="1072" y="877" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">created_at</text>
+        <text x="1448" y="877" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">datetime</text>
+        <rect x="1061" y="884" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="1072" y="899" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">updated_at</text>
+        <text x="1448" y="899" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">datetime</text>
+        <rect x="1060" y="964" width="400" height="274" rx="6" fill="#f5f5f5"/>
+        <rect x="1060" y="964" width="400" height="274" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="1060" y="964" width="400" height="44" rx="6" fill="rgba(45,49,66,0.04)"/>
+        <rect x="1060" y="1000" width="400" height="8" fill="rgba(45,49,66,0.04)"/>
+        <line x1="1060" y1="1008" x2="1460" y2="1008" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+        <text x="1074" y="981" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" letter-spacing="0.14em">TABLE</text>
+        <text x="1074" y="999" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Segoe UI', system-ui, sans-serif">segments</text>
+        <text x="1072" y="1023" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">id</text>
+        <rect x="1208" y="1013" width="22" height="12" rx="2" fill="none" stroke="#bf4520" stroke-opacity="0.55" stroke-width="0.8"/>
+        <text x="1219" y="1022" fill="#bf4520" font-size="7" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">PK</text>
+        <text x="1448" y="1023" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">bigint</text>
+        <rect x="1061" y="1030" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="1072" y="1045" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">knowledge_base_id</text>
+        <rect x="1208" y="1035" width="22" height="12" rx="2" fill="none" stroke="#4f5d75" stroke-opacity="0.55" stroke-width="0.8"/>
+        <text x="1219" y="1044" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">FK</text>
+        <text x="1448" y="1045" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">bigint</text>
+        <text x="1072" y="1067" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">document_id</text>
+        <rect x="1208" y="1057" width="22" height="12" rx="2" fill="none" stroke="#4f5d75" stroke-opacity="0.55" stroke-width="0.8"/>
+        <text x="1219" y="1066" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">FK</text>
+        <text x="1448" y="1067" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">bigint</text>
+        <rect x="1061" y="1074" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="1072" y="1089" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">position</text>
+        <text x="1448" y="1089" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">int</text>
+        <text x="1072" y="1111" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">content</text>
+        <text x="1448" y="1111" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">text</text>
+        <rect x="1061" y="1118" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="1072" y="1133" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">word_count</text>
+        <text x="1448" y="1133" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">int</text>
+        <text x="1072" y="1155" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">token_count</text>
+        <text x="1448" y="1155" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">int</text>
+        <rect x="1061" y="1162" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="1072" y="1177" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">hit_count</text>
+        <text x="1448" y="1177" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">int</text>
+        <text x="1072" y="1199" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">created_at</text>
+        <text x="1448" y="1199" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">datetime</text>
+        <rect x="1061" y="1206" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="1072" y="1221" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">updated_at</text>
+        <text x="1448" y="1221" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">datetime</text>
+        <rect x="1560" y="100" width="400" height="318" rx="6" fill="#f5f5f5"/>
+        <rect x="1560" y="100" width="400" height="318" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="1560" y="100" width="400" height="44" rx="6" fill="rgba(45,49,66,0.04)"/>
+        <rect x="1560" y="136" width="400" height="8" fill="rgba(45,49,66,0.04)"/>
+        <line x1="1560" y1="144" x2="1960" y2="144" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+        <text x="1574" y="117" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" letter-spacing="0.14em">TABLE</text>
+        <text x="1574" y="135" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Segoe UI', system-ui, sans-serif">prompts</text>
+        <text x="1572" y="159" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">id</text>
+        <rect x="1708" y="149" width="22" height="12" rx="2" fill="none" stroke="#bf4520" stroke-opacity="0.55" stroke-width="0.8"/>
+        <text x="1719" y="158" fill="#bf4520" font-size="7" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">PK</text>
+        <text x="1948" y="159" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">bigint</text>
+        <rect x="1561" y="166" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="1572" y="181" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">name</text>
+        <text x="1948" y="181" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(200)</text>
+        <text x="1572" y="203" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">description</text>
+        <text x="1948" y="203" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(500)</text>
+        <rect x="1561" y="210" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="1572" y="225" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">category</text>
+        <text x="1948" y="225" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(50)</text>
+        <text x="1572" y="247" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">tags</text>
+        <text x="1948" y="247" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">json</text>
+        <rect x="1561" y="254" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="1572" y="269" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">content</text>
+        <text x="1948" y="269" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">text</text>
+        <text x="1572" y="291" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">variables</text>
+        <text x="1948" y="291" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">json</text>
+        <rect x="1561" y="298" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="1572" y="313" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">version</text>
+        <text x="1948" y="313" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(50)</text>
+        <text x="1572" y="335" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">status</text>
+        <text x="1948" y="335" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(50)</text>
+        <rect x="1561" y="342" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="1572" y="357" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">created_by</text>
+        <text x="1948" y="357" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(100)</text>
+        <text x="1572" y="379" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">created_at</text>
+        <text x="1948" y="379" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">datetime</text>
+        <rect x="1561" y="386" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="1572" y="401" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">updated_at</text>
+        <text x="1948" y="401" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">datetime</text>
+        <rect x="1560" y="466" width="400" height="274" rx="6" fill="#f5f5f5"/>
+        <rect x="1560" y="466" width="400" height="274" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="1560" y="466" width="400" height="44" rx="6" fill="rgba(45,49,66,0.04)"/>
+        <rect x="1560" y="502" width="400" height="8" fill="rgba(45,49,66,0.04)"/>
+        <line x1="1560" y1="510" x2="1960" y2="510" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+        <text x="1574" y="483" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" letter-spacing="0.14em">TABLE</text>
+        <text x="1574" y="501" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Segoe UI', system-ui, sans-serif">prompt_versions</text>
+        <text x="1572" y="525" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">id</text>
+        <rect x="1708" y="515" width="22" height="12" rx="2" fill="none" stroke="#bf4520" stroke-opacity="0.55" stroke-width="0.8"/>
+        <text x="1719" y="524" fill="#bf4520" font-size="7" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">PK</text>
+        <text x="1948" y="525" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">bigint</text>
+        <rect x="1561" y="532" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="1572" y="547" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">prompt_id</text>
+        <rect x="1708" y="537" width="22" height="12" rx="2" fill="none" stroke="#4f5d75" stroke-opacity="0.55" stroke-width="0.8"/>
+        <text x="1719" y="546" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">FK</text>
+        <text x="1948" y="547" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">bigint</text>
+        <text x="1572" y="569" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">version</text>
+        <text x="1948" y="569" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(50)</text>
+        <rect x="1561" y="576" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="1572" y="591" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">content</text>
+        <text x="1948" y="591" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">text</text>
+        <text x="1572" y="613" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">changelog</text>
+        <text x="1948" y="613" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(500)</text>
+        <rect x="1561" y="620" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="1572" y="635" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">is_current</text>
+        <text x="1948" y="635" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">tinyint(1)</text>
+        <text x="1572" y="657" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">published_by</text>
+        <text x="1948" y="657" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(100)</text>
+        <rect x="1561" y="664" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="1572" y="679" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">published_at</text>
+        <text x="1948" y="679" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">datetime</text>
+        <text x="1572" y="701" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">created_at</text>
+        <text x="1948" y="701" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">datetime</text>
+        <rect x="1561" y="708" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="1572" y="723" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">updated_at</text>
+        <text x="1948" y="723" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">datetime</text>
+        <rect x="1560" y="788" width="400" height="340" rx="6" fill="#f5f5f5"/>
+        <rect x="1560" y="788" width="400" height="340" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="1560" y="788" width="400" height="44" rx="6" fill="rgba(45,49,66,0.04)"/>
+        <rect x="1560" y="824" width="400" height="8" fill="rgba(45,49,66,0.04)"/>
+        <line x1="1560" y1="832" x2="1960" y2="832" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+        <text x="1574" y="805" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" letter-spacing="0.14em">TABLE</text>
+        <text x="1574" y="823" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Segoe UI', system-ui, sans-serif">tools</text>
+        <text x="1572" y="847" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">id</text>
+        <rect x="1708" y="837" width="22" height="12" rx="2" fill="none" stroke="#bf4520" stroke-opacity="0.55" stroke-width="0.8"/>
+        <text x="1719" y="846" fill="#bf4520" font-size="7" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">PK</text>
+        <text x="1948" y="847" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">bigint</text>
+        <rect x="1561" y="854" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="1572" y="869" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">name</text>
+        <rect x="1708" y="859" width="22" height="12" rx="2" fill="none" stroke="#4f5d75" stroke-opacity="0.55" stroke-width="0.8"/>
+        <text x="1719" y="868" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">UQ</text>
+        <text x="1948" y="869" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(200)</text>
+        <text x="1572" y="891" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">description</text>
+        <text x="1948" y="891" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">text</text>
+        <rect x="1561" y="898" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="1572" y="913" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">type</text>
+        <text x="1948" y="913" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(50)</text>
+        <text x="1572" y="935" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">status</text>
+        <text x="1948" y="935" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(50)</text>
+        <rect x="1561" y="942" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="1572" y="957" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">config</text>
+        <text x="1948" y="957" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">json</text>
+        <text x="1572" y="979" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">function_definition</text>
+        <text x="1948" y="979" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">json</text>
+        <rect x="1561" y="986" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="1572" y="1001" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">call_count_7d</text>
+        <text x="1948" y="1001" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">int</text>
+        <text x="1572" y="1023" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">success_rate</text>
+        <text x="1948" y="1023" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">decimal(5,2)</text>
+        <rect x="1561" y="1030" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="1572" y="1045" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">avg_latency</text>
+        <text x="1948" y="1045" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">int</text>
+        <text x="1572" y="1067" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">created_by</text>
+        <text x="1948" y="1067" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">varchar(100)</text>
+        <rect x="1561" y="1074" width="398" height="22" fill="rgba(45,49,66,0.02)"/>
+        <text x="1572" y="1089" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">created_at</text>
+        <text x="1948" y="1089" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">datetime</text>
+        <text x="1572" y="1111" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace">updated_at</text>
+        <text x="1948" y="1111" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" text-anchor="end">datetime</text>
+        <line x1="40" y1="1492" x2="2000" y2="1492" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text x="40" y="1512" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" letter-spacing="0.18em">LEGEND</text>
+        <rect x="40" y="1520" width="16" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="64" y="1529" fill="#4f5d75" font-size="8.5" font-family="'Geist', 'Segoe UI', system-ui, sans-serif">Table</text>
+        <rect x="126" y="1520" width="16" height="10" rx="2" fill="rgba(191,69,32,0.04)" stroke="#bf4520" stroke-width="1"/>
+        <text x="150" y="1529" fill="#4f5d75" font-size="8.5" font-family="'Geist', 'Segoe UI', system-ui, sans-serif">Core table</text>
+        <text x="238" y="1529" fill="#4f5d75" font-size="8.5" font-family="'Geist', 'Segoe UI', system-ui, sans-serif">PK / FK / UQ  Constraint</text>
+        <text x="398" y="1529" fill="#4f5d75" font-size="8.5" font-family="'Geist', 'Segoe UI', system-ui, sans-serif">1 : N  Cardinality</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
