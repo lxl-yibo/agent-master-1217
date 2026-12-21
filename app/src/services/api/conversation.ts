@@ -1,8 +1,9 @@
 import { apiClient } from './client';
-import type { Conversation, ConversationTurn, TraceStep, PaginatedResponse } from '../types/common';
+import type { Conversation, ConversationTurn, TraceStep } from '../types/conversation';
+import type { PaginatedResponse } from '../types/common';
 
 export const apiConversationService = {
-  async getConversations(params?: any): Promise<PaginatedResponse<Conversation>> {
+  async getConversations(params?: Record<string, unknown>): Promise<PaginatedResponse<Conversation>> {
     return apiClient.get('/conversations', { params });
   },
 
@@ -19,7 +20,7 @@ export const apiConversationService = {
   },
 
   async exportConversation(id: string, format: 'json' | 'txt'): Promise<Blob> {
-    return apiClient.get(`/conversations/${id}/export`, {
+    return apiClient.get<Blob>(`/conversations/${id}/export`, {
       params: { format },
       responseType: 'blob',
     });

@@ -11,13 +11,16 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { analyticsService } from '@/services/analytics';
+import { USE_MOCK } from '@/services/config';
+import FeaturePlaceholder from '@/components/FeaturePlaceholder';
 import type { EvaluationStats } from '@/services/types/analytics';
 
 export default function AnalyticsEvaluation() {
   const [stats, setStats] = useState<EvaluationStats | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(USE_MOCK);
 
   useEffect(() => {
+    if (!USE_MOCK) return;
     loadStats();
   }, []);
 
@@ -33,8 +36,28 @@ export default function AnalyticsEvaluation() {
     }
   };
 
-  if (loading || !stats) {
+  if (!USE_MOCK) {
+    return (
+      <FeaturePlaceholder
+        title="效果评估"
+        description="查看Agent效果和用户满意度"
+        message="数据统计功能即将上线，当前环境暂未接入后端统计接口。"
+      />
+    );
+  }
+
+  if (loading) {
     return <div className="p-6">加载中...</div>;
+  }
+
+  if (!stats) {
+    return (
+      <FeaturePlaceholder
+        title="效果评估"
+        description="查看Agent效果和用户满意度"
+        message="暂无统计数据。"
+      />
+    );
   }
 
   const getTrendIcon = (trend: string) => {

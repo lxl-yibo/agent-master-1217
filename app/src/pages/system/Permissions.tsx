@@ -17,6 +17,8 @@ import { USE_MOCK } from '@/services/config'
 import { apiSystemService } from '@/services/api/system'
 import type { BackendPermission } from '@/services/api/system'
 import { mockSystemService } from '@/services/mock/system'
+import { useAuth } from '@/contexts/AuthContext'
+import { isBuiltinPermission } from '@/constants/permissions'
 
 const PAGE_SIZE = 5
 
@@ -24,21 +26,43 @@ const PAGE_SIZE = 5
 function getModuleTag(code: string) {
   const module = code.split(':')[0] || code
   const labels: Record<string, string> = {
-    agent: 'Agent', model: '模型', prompt: 'Prompt', knowledge: '知识库',
-    tool: '工具', conversation: '对话', analytics: '统计', system: '系统',
+    agent: 'Agent',
+    provider: '供应商',
+    model: '模型',
+    prompt: 'Prompt',
+    knowledge: '知识库',
+    tool: '工具',
+    user: '用户',
+    role: '角色',
+    permission: '权限',
+    conversation: '对话',
+    analytics: '统计',
+    api_key: 'API密钥',
+    audit: '审计',
+    alert: '告警',
+    system_setting: '系统配置',
+    system: '系统',
   }
   return labels[module] || module
 }
 
 const MODULE_COLORS: Record<string, string> = {
   agent: 'bg-blue-100 text-blue-700',
+  provider: 'bg-indigo-100 text-indigo-700',
   model: 'bg-purple-100 text-purple-700',
   prompt: 'bg-yellow-100 text-yellow-700',
   knowledge: 'bg-green-100 text-green-700',
   tool: 'bg-orange-100 text-orange-700',
+  user: 'bg-rose-100 text-rose-700',
+  role: 'bg-teal-100 text-teal-700',
+  permission: 'bg-red-100 text-red-700',
   conversation: 'bg-pink-100 text-pink-700',
   analytics: 'bg-cyan-100 text-cyan-700',
-  system: 'bg-red-100 text-red-700',
+  api_key: 'bg-lime-100 text-lime-700',
+  audit: 'bg-amber-100 text-amber-700',
+  alert: 'bg-fuchsia-100 text-fuchsia-700',
+  system_setting: 'bg-slate-100 text-slate-700',
+  system: 'bg-gray-100 text-gray-700',
 }
 
 function ModuleBadge({ code }: { code: string }) {
@@ -96,7 +120,9 @@ function PermissionFormDialog({ open, perm, onClose, onSaved }: {
               <Label>权限编码</Label>
               <Input value={form.code} onChange={e => setForm(f => ({ ...f, code: e.target.value }))}
                 placeholder="如: agent:read（模块:操作）" disabled={loading || !!perm} />
-              <p className="text-xs text-muted-foreground">格式建议：模块:操作，如 agent:read、model:create</p>
+              <p className="text-xs text-muted-foreground">
+                {perm ? '权限编码创建后不可修改' : '格式建议：模块:操作，如 agent:read、model:create'}
+              </p>
             </div>
             <div className="space-y-1">
               <Label>权限名称</Label>
@@ -122,6 +148,11 @@ function PermissionFormDialog({ open, perm, onClose, onSaved }: {
 
 // ---- 主页面 ----
 export default function SystemPermissions() {
+  const { hasPermission } = useAuth()
+  const canCreate = hasPermission('permission:create')
+  const canUpdate = hasPermission('permission:update')
+  const canDelete = hasPermission('permission:delete')
+
   const [perms, setPerms] = useState<BackendPermission[]>([])
   const [total, setTotal] = useState(0)
   const [loading, setLoading] = useState(true)
@@ -138,7 +169,7 @@ export default function SystemPermissions() {
     try {
       if (USE_MOCK) {
         const res = await mockSystemService.getPermissionsPaged({ page, pageSize: PAGE_SIZE, keyword: search || undefined })
-        setPerms(res.data as BackendPermission[])
+        setPerms(res.data as unknown as BackendPermission[])
         setTotal(res.total)
       } else {
         const res = await apiSystemService.searchPermissions({ page, page_size: PAGE_SIZE, keyword: search || undefined })
@@ -154,7 +185,7 @@ export default function SystemPermissions() {
   const handleSearch = (v: string) => { setSearch(v); setPage(1) }
 
   const handleDelete = async () => {
-    if (!deleteTarget) return
+    if (!deleteTarget || isBuiltinPermission(deleteTarget.code)) return
     try {
       if (USE_MOCK) await mockSystemService.deletePermission(String(deleteTarget.id))
       else await apiSystemService.deletePermission(deleteTarget.id)
@@ -177,9 +208,11 @@ export default function SystemPermissions() {
           <h1 className="text-3xl font-bold">权限管理</h1>
           <p className="text-muted-foreground mt-1">管理系统权限项，分配给角色使用</p>
         </div>
-        <Button onClick={() => { setEditPerm(null); setFormOpen(true) }}>
-          <Plus className="h-4 w-4 mr-2" />创建权限
-        </Button>
+        {canCreate && (
+          <Button onClick={() => { setEditPerm(null); setFormOpen(true) }}>
+            <Plus className="h-4 w-4 mr-2" />创建权限
+          </Button>
+        )}
       </div>
 
       {/* 统计卡片 */}
@@ -215,7 +248,7 @@ export default function SystemPermissions() {
                 <TableHead>权限编码</TableHead>
                 <TableHead>权限名称</TableHead>
                 <TableHead>描述</TableHead>
-                <TableHead className="w-24">操作</TableHead>
+                <TableHead className="w-32">操作</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -223,29 +256,43 @@ export default function SystemPermissions() {
                 <TableRow><TableCell colSpan={6} className="text-center py-8 text-muted-foreground">加载中...</TableCell></TableRow>
               ) : perms.length === 0 ? (
                 <TableRow><TableCell colSpan={6} className="text-center py-8 text-muted-foreground">暂无数据</TableCell></TableRow>
-              ) : perms.map(p => (
-                <TableRow key={p.id}>
-                  <TableCell className="text-muted-foreground text-sm">{p.id}</TableCell>
-                  <TableCell><ModuleBadge code={p.code} /></TableCell>
-                  <TableCell>
-                    <code className="text-xs bg-muted px-1.5 py-0.5 rounded">{p.code}</code>
-                  </TableCell>
-                  <TableCell className="font-medium">{p.name}</TableCell>
-                  <TableCell className="text-muted-foreground text-sm">{p.description || '-'}</TableCell>
-                  <TableCell>
-                    <div className="flex items-center gap-1">
-                      <Button variant="ghost" size="sm" title="编辑"
-                        onClick={() => { setEditPerm(p); setFormOpen(true) }}>
-                        <Edit className="h-4 w-4" />
-                      </Button>
-                      <Button variant="ghost" size="sm" title="删除"
-                        onClick={() => { setDeleteTarget(p); setDeleteOpen(true) }}>
-                        <Trash2 className="h-4 w-4 text-red-500" />
-                      </Button>
-                    </div>
-                  </TableCell>
-                </TableRow>
-              ))}
+              ) : perms.map(p => {
+                const builtin = isBuiltinPermission(p.code)
+                return (
+                  <TableRow key={p.id}>
+                    <TableCell className="text-muted-foreground text-sm">{p.id}</TableCell>
+                    <TableCell><ModuleBadge code={p.code} /></TableCell>
+                    <TableCell>
+                      <div className="flex items-center gap-1.5">
+                        <code className="text-xs bg-muted px-1.5 py-0.5 rounded">{p.code}</code>
+                        {builtin && (
+                          <Badge variant="secondary" className="text-xs" title="内置权限不可删除">内置</Badge>
+                        )}
+                      </div>
+                    </TableCell>
+                    <TableCell className="font-medium">{p.name}</TableCell>
+                    <TableCell className="text-muted-foreground text-sm">{p.description || '-'}</TableCell>
+                    <TableCell>
+                      <div className="flex items-center gap-1">
+                        {canUpdate && (
+                          <Button variant="ghost" size="sm" title="编辑"
+                            onClick={() => { setEditPerm(p); setFormOpen(true) }}>
+                            <Edit className="h-4 w-4" />
+                          </Button>
+                        )}
+                        {builtin ? (
+                          <span className="text-xs text-muted-foreground" title="内置权限不可删除">内置不可删除</span>
+                        ) : canDelete ? (
+                          <Button variant="ghost" size="sm" title="删除"
+                            onClick={() => { setDeleteTarget(p); setDeleteOpen(true) }}>
+                            <Trash2 className="h-4 w-4 text-red-500" />
+                          </Button>
+                        ) : null}
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                )
+              })}
             </TableBody>
           </Table>
           <Pagination page={page} total={total} pageSize={PAGE_SIZE} onChange={setPage} />

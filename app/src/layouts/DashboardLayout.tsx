@@ -1,21 +1,21 @@
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom'
-import { 
-  Bot, 
-  Settings, 
-  Database, 
-  FileText, 
-  LayoutDashboard, 
-  Brain, 
-  Wrench, 
-  MessageSquare, 
+import {
+  Bot,
+  Settings,
+  Database,
+  FileText,
+  LayoutDashboard,
+  Brain,
+  Wrench,
+  MessageSquare,
   BarChart3,
   ChevronRight,
   ChevronDown,
   User,
   LogOut,
-  Home
+  Home,
 } from 'lucide-react'
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -25,46 +25,70 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { useState } from 'react'
+import { useAuth } from '@/contexts/AuthContext'
+
+interface MenuItem {
+  path: string
+  icon: typeof LayoutDashboard
+  label: string
+  permission?: string
+}
+
+interface SystemMenuItem {
+  path: string
+  label: string
+  permission: string
+}
+
+const ALL_MENU_ITEMS: MenuItem[] = [
+  { path: '/', icon: LayoutDashboard, label: '工作台' },
+  { path: '/agents', icon: Bot, label: 'Agent管理', permission: 'agent:list' },
+  { path: '/models', icon: Brain, label: '模型管理', permission: 'model:list' },
+  { path: '/prompts', icon: FileText, label: 'Prompt管理', permission: 'prompt:list' },
+  { path: '/knowledge', icon: Database, label: '知识库', permission: 'knowledge:list' },
+  { path: '/tools', icon: Wrench, label: '工具管理', permission: 'tool:list' },
+  { path: '/conversations', icon: MessageSquare, label: '对话日志', permission: 'conversation:list' },
+  { path: '/analytics', icon: BarChart3, label: '数据统计', permission: 'analytics:view' },
+]
+
+const ALL_SYSTEM_MENU_ITEMS: SystemMenuItem[] = [
+  { path: '/system/users', label: '用户管理', permission: 'user:list' },
+  { path: '/system/roles', label: '角色管理', permission: 'role:list' },
+  { path: '/system/permissions', label: '权限管理', permission: 'permission:list' },
+  { path: '/system/api-keys', label: 'API密钥', permission: 'api_key:list' },
+  { path: '/system/audit', label: '审计日志', permission: 'audit:list' },
+  { path: '/system/alerts', label: '告警规则', permission: 'alert:list' },
+  { path: '/system/settings', label: '系统配置', permission: 'system_setting:read' },
+]
 
 export default function DashboardLayout() {
   const location = useLocation()
   const navigate = useNavigate()
-  const [systemMenuOpen, setSystemMenuOpen] = useState(false)
+  const { user, roles, hasPermission, logout } = useAuth()
+  const [systemMenuOpen, setSystemMenuOpen] = useState(location.pathname.startsWith('/system'))
 
-  const menuItems = [
-    { path: '/', icon: LayoutDashboard, label: '工作台' },
-    { path: '/agents', icon: Bot, label: 'Agent管理' },
-    { path: '/models', icon: Brain, label: '模型管理' },
-    { path: '/prompts', icon: FileText, label: 'Prompt管理' },
-    { path: '/knowledge', icon: Database, label: '知识库' },
-    { path: '/tools', icon: Wrench, label: '工具管理' },
-    { path: '/conversations', icon: MessageSquare, label: '对话日志' },
-    { path: '/analytics', icon: BarChart3, label: '数据统计' },
-  ]
-
-  const systemMenuItems = [
-    { path: '/system/users', label: '用户管理' },
-    { path: '/system/roles', label: '角色管理' },
-    { path: '/system/permissions', label: '权限管理' },
-    { path: '/system/api-keys', label: 'API密钥' },
-    { path: '/system/audit', label: '审计日志' },
-    { path: '/system/alerts', label: '告警规则' },
-    { path: '/system/settings', label: '系统配置' },
-  ]
+  const menuItems = ALL_MENU_ITEMS.filter((item) => !item.permission || hasPermission(item.permission))
+  const systemMenuItems = ALL_SYSTEM_MENU_ITEMS.filter((item) => hasPermission(item.permission))
+  const showSystemGroup = systemMenuItems.length > 0
 
   const isSystemPath = location.pathname.startsWith('/system')
+
+  const roleLabel =
+    roles.map((r) => r.name).join('、') || (user?.is_superuser ? '超级管理员' : '普通用户')
+  const username = user?.username || '未登录'
+  const avatarText = username.slice(0, 1).toUpperCase()
 
   // 生成面包屑
   const getBreadcrumbs = () => {
     const paths = location.pathname.split('/').filter(Boolean)
     const breadcrumbs = [{ label: '首页', path: '/' }]
-    
+
     let currentPath = ''
     paths.forEach((path, index) => {
       currentPath += `/${path}`
-      const menuItem = menuItems.find(item => item.path === currentPath)
-      const systemItem = systemMenuItems.find(item => item.path === currentPath)
-      
+      const menuItem = ALL_MENU_ITEMS.find((item) => item.path === currentPath)
+      const systemItem = ALL_SYSTEM_MENU_ITEMS.find((item) => item.path === currentPath)
+
       if (menuItem) {
         breadcrumbs.push({ label: menuItem.label, path: currentPath })
       } else if (systemItem) {
@@ -77,7 +101,7 @@ export default function DashboardLayout() {
         breadcrumbs.push({ label: path, path: currentPath })
       }
     })
-    
+
     return breadcrumbs
   }
 
@@ -103,18 +127,18 @@ export default function DashboardLayout() {
         {/* Navigation Menu */}
         <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
           <div className="text-xs font-semibold text-gray-400 px-3 mb-2">平台功能</div>
-          
+
           {menuItems.map((item) => {
             const Icon = item.icon
-            const isActive = location.pathname === item.path || 
+            const isActive = location.pathname === item.path ||
               (item.path !== '/' && location.pathname.startsWith(item.path))
             return (
               <Link key={item.path} to={item.path}>
                 <div
                   className={`
                     relative flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all cursor-pointer
-                    ${isActive 
-                      ? 'bg-blue-500 text-white' 
+                    ${isActive
+                      ? 'bg-blue-500 text-white'
                       : 'text-gray-700 hover:bg-gray-100'
                     }
                   `}
@@ -128,57 +152,59 @@ export default function DashboardLayout() {
               </Link>
             )
           })}
-          
+
           {/* System Menu with Submenu */}
-          <div className="pt-4">
-            <div className="text-xs font-semibold text-gray-400 px-3 mb-2">系统设置</div>
-            <div>
-              <div
-                className={`
-                  relative flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all cursor-pointer
-                  ${isSystemPath 
-                    ? 'bg-blue-500 text-white' 
-                    : 'text-gray-700 hover:bg-gray-100'
-                  }
-                `}
-                onClick={() => setSystemMenuOpen(!systemMenuOpen)}
-              >
-                {isSystemPath && (
-                  <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-blue-600 rounded-r-full" />
-                )}
-                <Settings className="h-5 w-5 flex-shrink-0" />
-                <span className="text-sm font-medium flex-1">系统管理</span>
-                {systemMenuOpen ? (
-                  <ChevronDown className="h-4 w-4" />
-                ) : (
-                  <ChevronRight className="h-4 w-4" />
+          {showSystemGroup && (
+            <div className="pt-4">
+              <div className="text-xs font-semibold text-gray-400 px-3 mb-2">系统设置</div>
+              <div>
+                <div
+                  className={`
+                    relative flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all cursor-pointer
+                    ${isSystemPath
+                      ? 'bg-blue-500 text-white'
+                      : 'text-gray-700 hover:bg-gray-100'
+                    }
+                  `}
+                  onClick={() => setSystemMenuOpen(!systemMenuOpen)}
+                >
+                  {isSystemPath && (
+                    <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-blue-600 rounded-r-full" />
+                  )}
+                  <Settings className="h-5 w-5 flex-shrink-0" />
+                  <span className="text-sm font-medium flex-1">系统管理</span>
+                  {systemMenuOpen ? (
+                    <ChevronDown className="h-4 w-4" />
+                  ) : (
+                    <ChevronRight className="h-4 w-4" />
+                  )}
+                </div>
+
+                {systemMenuOpen && (
+                  <div className="mt-1 ml-8 space-y-1">
+                    {systemMenuItems.map((item) => {
+                      const isActive = location.pathname === item.path
+                      return (
+                        <Link key={item.path} to={item.path}>
+                          <div
+                            className={`
+                              px-3 py-2 rounded-lg text-sm transition-all cursor-pointer
+                              ${isActive
+                                ? 'bg-blue-500 text-white'
+                                : 'text-gray-600 hover:bg-gray-100'
+                              }
+                            `}
+                          >
+                            {item.label}
+                          </div>
+                        </Link>
+                      )
+                    })}
+                  </div>
                 )}
               </div>
-              
-              {systemMenuOpen && (
-                <div className="mt-1 ml-8 space-y-1">
-                  {systemMenuItems.map((item) => {
-                    const isActive = location.pathname === item.path
-                    return (
-                      <Link key={item.path} to={item.path}>
-                        <div
-                          className={`
-                            px-3 py-2 rounded-lg text-sm transition-all cursor-pointer
-                            ${isActive 
-                              ? 'bg-blue-500 text-white' 
-                              : 'text-gray-600 hover:bg-gray-100'
-                            }
-                          `}
-                        >
-                          {item.label}
-                        </div>
-                      </Link>
-                    )
-                  })}
-                </div>
-              )}
             </div>
-          </div>
+          )}
         </nav>
 
         {/* User Area at Bottom */}
@@ -187,14 +213,13 @@ export default function DashboardLayout() {
             <DropdownMenuTrigger asChild>
               <div className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-gray-100 cursor-pointer transition-all">
                 <Avatar className="h-9 w-9 border-2 border-gray-200">
-                  <AvatarImage src="https://api.dicebear.com/7.x/avataaars/svg?seed=admin" />
                   <AvatarFallback className="bg-gradient-to-br from-blue-500 to-purple-600 text-white">
-                    管
+                    {avatarText}
                   </AvatarFallback>
                 </Avatar>
                 <div className="flex-1 min-w-0">
-                  <div className="text-sm font-medium text-gray-900 truncate">管理员</div>
-                  <div className="text-xs text-gray-500 truncate">admin@example.com</div>
+                  <div className="text-sm font-medium text-gray-900 truncate">{username}</div>
+                  <div className="text-xs text-gray-500 truncate">{roleLabel}</div>
                 </div>
                 <ChevronRight className="h-4 w-4 text-gray-400" />
               </div>
@@ -211,12 +236,9 @@ export default function DashboardLayout() {
                 <span>账户设置</span>
               </DropdownMenuItem>
               <DropdownMenuSeparator />
-              <DropdownMenuItem 
+              <DropdownMenuItem
                 className="text-red-600"
-                onClick={() => {
-                  import('@/services/auth').then(({ authService }) => authService.logout());
-                  navigate('/login');
-                }}
+                onClick={() => { void logout() }}
               >
                 <LogOut className="mr-2 h-4 w-4" />
                 <span>退出登录</span>
@@ -237,7 +259,7 @@ export default function DashboardLayout() {
                 {index === breadcrumbs.length - 1 ? (
                   <span className="text-gray-900 font-medium">{crumb.label}</span>
                 ) : (
-                  <Link 
+                  <Link
                     to={crumb.path}
                     className="text-gray-500 hover:text-gray-900 transition-colors"
                   >

@@ -3,27 +3,37 @@ export interface Conversation {
   agentId: string
   agentName: string
   userId: string
-  status: 'active' | 'completed' | 'error'
+  userName: string
+  status: 'active' | 'completed' | 'failed' | 'error'
   turnCount: number
-  totalTokens: number
-  totalCost: number
-  totalDuration: number
-  satisfaction?: 'positive' | 'negative' | null
+  tokenUsage: number
+  cost: number
+  duration: number
+  satisfaction?: number | null
   startedAt: string
   endedAt?: string
-}
-
-export interface ConversationDetail extends Conversation {
-  turns: ConversationTurn[]
-  annotation?: ConversationAnnotation
+  tags?: string[]
+  errorMessage?: string
 }
 
 export interface ConversationTurn {
   id: string
+  conversationId?: string
   role: 'user' | 'assistant'
   content: string
   timestamp: string
+  tokenCount?: number
+  toolCalls?: ToolCallRecord[]
   trace?: TurnTrace
+}
+
+export interface ToolCallRecord {
+  toolId: string
+  toolName: string
+  input: unknown
+  output: unknown
+  duration: number
+  status: string
 }
 
 export interface TurnTrace {
@@ -35,10 +45,30 @@ export interface TurnTrace {
 }
 
 export interface TraceStep {
-  type: 'receive' | 'retrieval' | 'tool_call' | 'prompt_build' | 'llm_call' | 'response'
+  id?: string
+  turnId?: string
+  type: 'receive' | 'retrieval' | 'tool_call' | 'tool' | 'prompt_build' | 'llm_call' | 'llm' | 'response'
   name: string
+  input?: unknown
+  output?: unknown
+  startTime?: string
+  endTime?: string
   duration: number
-  detail: Record<string, unknown>
+  tokenUsage?: { prompt: number; completion: number; total: number }
+  metadata?: {
+    knowledgeBaseId?: string
+    topK?: number
+    toolId?: string
+    toolName?: string
+    [key: string]: unknown
+  }
+  status?: 'success' | 'failed' | string
+  detail?: Record<string, unknown>
+}
+
+export interface ConversationDetail extends Conversation {
+  turns: ConversationTurn[]
+  annotation?: ConversationAnnotation
 }
 
 export interface ConversationAnnotation {

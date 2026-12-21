@@ -9,10 +9,12 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Loader2, Search } from 'lucide-react';
 import { knowledgeService } from '@/services/knowledge';
 import type { KnowledgeBaseRead, RetrievalTestResult } from '@/services/knowledge';
+import { useAuth } from '@/contexts/AuthContext';
 
 export default function KnowledgeTest() {
   const { id } = useParams<{ id: string }>();
   const kbId = Number(id);
+  const { hasPermission } = useAuth();
 
   const [kb, setKb] = useState<KnowledgeBaseRead | null>(null);
   const [query, setQuery] = useState('');
@@ -94,10 +96,12 @@ export default function KnowledgeTest() {
                   <Input type="number" min={0} max={1} step={0.05} value={threshold} onChange={e => setThreshold(Number(e.target.value))} />
                 </div>
               </div>
-              <Button className="w-full" onClick={handleSearch} disabled={loading || !query.trim()}>
-                {loading ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Search className="h-4 w-4 mr-2" />}
-                {loading ? '检索中...' : '开始检索'}
-              </Button>
+              {hasPermission('knowledge:retrieval_test') && (
+                <Button className="w-full" onClick={handleSearch} disabled={loading || !query.trim()}>
+                  {loading ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Search className="h-4 w-4 mr-2" />}
+                  {loading ? '检索中...' : '开始检索'}
+                </Button>
+              )}
             </CardContent>
           </Card>
         </div>

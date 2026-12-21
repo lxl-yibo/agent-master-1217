@@ -7,9 +7,11 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { knowledgeService } from '@/services/knowledge';
+import { useAuth } from '@/contexts/AuthContext';
 
 export default function KnowledgeCreate() {
   const navigate = useNavigate();
+  const { hasPermission } = useAuth();
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
@@ -48,9 +50,11 @@ export default function KnowledgeCreate() {
         </div>
         <div className="flex gap-2">
           <Button variant="outline" onClick={() => navigate('/knowledge')}>取消</Button>
-          <Button form="kb-form" type="submit" disabled={loading}>
-            {loading ? '创建中...' : '创建'}
-          </Button>
+          {hasPermission('knowledge:create') && (
+            <Button form="kb-form" type="submit" disabled={loading}>
+              {loading ? '创建中...' : '创建'}
+            </Button>
+          )}
         </div>
       </div>
 

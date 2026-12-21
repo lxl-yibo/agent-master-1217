@@ -10,11 +10,13 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { knowledgeService } from '@/services/knowledge';
 import type { KnowledgeBaseRead } from '@/services/knowledge';
 import Pagination from '@/components/Pagination';
+import { useAuth } from '@/contexts/AuthContext';
 
 const PAGE_SIZE = 5;
 
 export default function KnowledgeList() {
   const navigate = useNavigate();
+  const { hasPermission } = useAuth();
   const [kbs, setKbs] = useState<KnowledgeBaseRead[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -74,9 +76,11 @@ export default function KnowledgeList() {
           <h1 className="text-3xl font-bold">知识库管理</h1>
           <p className="text-muted-foreground mt-1">管理RAG知识库和文档</p>
         </div>
-        <Button onClick={() => navigate('/knowledge/create')}>
-          <Plus className="h-4 w-4 mr-2" />创建知识库
-        </Button>
+        {hasPermission('knowledge:create') && (
+          <Button onClick={() => navigate('/knowledge/create')}>
+            <Plus className="h-4 w-4 mr-2" />创建知识库
+          </Button>
+        )}
       </div>
 
       <div className="grid gap-4 md:grid-cols-4">
@@ -127,7 +131,10 @@ export default function KnowledgeList() {
                 <TableRow><TableCell colSpan={7} className="text-center">暂无数据</TableCell></TableRow>
               ) : kbs.map((kb) => (
                 <TableRow key={kb.id}>
-                  <TableCell className="font-medium cursor-pointer hover:text-primary" onClick={() => navigate(`/knowledge/${kb.id}`)}>
+                  <TableCell
+                    className={hasPermission('knowledge:read') ? 'font-medium cursor-pointer hover:text-primary' : 'font-medium'}
+                    onClick={() => { if (hasPermission('knowledge:read')) navigate(`/knowledge/${kb.id}`) }}
+                  >
                     <div>
                       <div>{kb.name}</div>
                       <div className="text-sm text-muted-foreground">{kb.description}</div>
@@ -140,15 +147,21 @@ export default function KnowledgeList() {
                   <TableCell>{new Date(kb.updated_at).toLocaleDateString('zh-CN')}</TableCell>
                   <TableCell>
                     <div className="flex items-center gap-2">
-                      <Button variant="ghost" size="sm" onClick={() => navigate(`/knowledge/${kb.id}`)}>
-                        <FileText className="h-4 w-4" />
-                      </Button>
-                      <Button variant="ghost" size="sm" onClick={() => navigate(`/knowledge/${kb.id}`)}>
-                        <Settings className="h-4 w-4" />
-                      </Button>
-                      <Button variant="ghost" size="sm" onClick={() => { setKbToDelete(kb.id); setDeleteDialogOpen(true); }}>
-                        <Trash2 className="h-4 w-4 text-destructive" />
-                      </Button>
+                      {hasPermission('knowledge:read') && (
+                        <>
+                          <Button variant="ghost" size="sm" onClick={() => navigate(`/knowledge/${kb.id}`)}>
+                            <FileText className="h-4 w-4" />
+                          </Button>
+                          <Button variant="ghost" size="sm" onClick={() => navigate(`/knowledge/${kb.id}`)}>
+                            <Settings className="h-4 w-4" />
+                          </Button>
+                        </>
+                      )}
+                      {hasPermission('knowledge:delete') && (
+                        <Button variant="ghost" size="sm" onClick={() => { setKbToDelete(kb.id); setDeleteDialogOpen(true); }}>
+                          <Trash2 className="h-4 w-4 text-destructive" />
+                        </Button>
+                      )}
                     </div>
                   </TableCell>
                 </TableRow>

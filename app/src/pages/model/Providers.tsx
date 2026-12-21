@@ -10,12 +10,14 @@ import { Plus, Trash2, Zap, Edit, Eye, EyeOff } from 'lucide-react';
 import { modelService } from '@/services/model';
 import type { ProviderRead } from '@/services/model';
 import Pagination from '@/components/Pagination';
+import { useAuth } from '@/contexts/AuthContext';
 
 const PAGE_SIZE = 5;
 
 const PROVIDER_TYPES = ['openai', 'anthropic', 'aliyun', 'azure', 'local', 'custom'];
 
 export default function ModelProviders() {
+  const { hasPermission } = useAuth();
   const [providers, setProviders] = useState<ProviderRead[]>([]);
   const [loading, setLoading] = useState(true);
   const [total, setTotal] = useState(0);
@@ -27,6 +29,7 @@ export default function ModelProviders() {
   const [testingId, setTestingId] = useState<number | null>(null);
   const [form, setForm] = useState({ name: '', type: 'openai', endpoint: '', api_key: '', description: '' });
   const [apiKeyVisible, setApiKeyVisible] = useState(false);
+  const canSave = editingProvider ? hasPermission('provider:update') : hasPermission('provider:create');
 
   useEffect(() => { loadProviders(); }, [page]);
 
@@ -83,7 +86,7 @@ export default function ModelProviders() {
     try {
       await modelService.testProviderConnection(id);
       alert('连接测试成功');
-    } catch (error) {
+    } catch {
       alert('连接测试失败');
     } finally {
       setTestingId(null);
@@ -107,9 +110,11 @@ export default function ModelProviders() {
           <h1 className="text-3xl font-bold">供应商管理</h1>
           <p className="text-muted-foreground mt-1">配置和管理模型供应商</p>
         </div>
-        <Button onClick={() => { setEditingProvider(null); setForm({ name: '', type: 'openai', endpoint: '', api_key: '', description: '' }); setFormOpen(true); }}>
-          <Plus className="mr-2 h-4 w-4" />添加供应商
-        </Button>
+        {hasPermission('provider:create') && (
+          <Button onClick={() => { setEditingProvider(null); setForm({ name: '', type: 'openai', endpoint: '', api_key: '', description: '' }); setFormOpen(true); }}>
+            <Plus className="mr-2 h-4 w-4" />添加供应商
+          </Button>
+        )}
       </div>
 
       <Card>
@@ -139,15 +144,21 @@ export default function ModelProviders() {
                   <TableCell>{getStatusBadge(provider.status)}</TableCell>
                   <TableCell>
                     <div className="flex items-center gap-2">
-                      <Button variant="ghost" size="sm" onClick={() => handleTest(provider.id)} disabled={testingId === provider.id}>
-                        <Zap className="h-4 w-4" />
-                      </Button>
-                      <Button variant="ghost" size="sm" onClick={() => handleEdit(provider)}>
-                        <Edit className="h-4 w-4" />
-                      </Button>
-                      <Button variant="ghost" size="sm" onClick={() => { setProviderToDelete(provider.id); setDeleteDialogOpen(true); }}>
-                        <Trash2 className="h-4 w-4 text-destructive" />
-                      </Button>
+                      {hasPermission('provider:test') && (
+                        <Button variant="ghost" size="sm" onClick={() => handleTest(provider.id)} disabled={testingId === provider.id}>
+                          <Zap className="h-4 w-4" />
+                        </Button>
+                      )}
+                      {hasPermission('provider:update') && (
+                        <Button variant="ghost" size="sm" onClick={() => handleEdit(provider)}>
+                          <Edit className="h-4 w-4" />
+                        </Button>
+                      )}
+                      {hasPermission('provider:delete') && (
+                        <Button variant="ghost" size="sm" onClick={() => { setProviderToDelete(provider.id); setDeleteDialogOpen(true); }}>
+                          <Trash2 className="h-4 w-4 text-destructive" />
+                        </Button>
+                      )}
                     </div>
                   </TableCell>
                 </TableRow>
@@ -205,7 +216,7 @@ export default function ModelProviders() {
             </div>
             <div className="flex gap-2 justify-end">
               <Button variant="outline" onClick={() => setFormOpen(false)}>取消</Button>
-              <Button onClick={handleSubmit}>保存</Button>
+              {canSave && <Button onClick={handleSubmit}>保存</Button>}
             </div>
           </CardContent>
         </Card>

@@ -7,6 +7,8 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { systemService } from '@/services/system';
 import type { SystemSettings } from '@/services/types/system';
+import { USE_MOCK } from '@/services/config';
+import FeaturePlaceholder from '@/components/FeaturePlaceholder';
 
 export default function SystemSettings() {
   const [settings, setSettings] = useState<SystemSettings | null>(null);
@@ -21,6 +23,8 @@ export default function SystemSettings() {
   };
 
   useEffect(() => {
+    if (!USE_MOCK) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     loadSettings();
   }, []);
 
@@ -33,6 +37,16 @@ export default function SystemSettings() {
       console.error('保存失败:', error);
     }
   };
+
+  if (!USE_MOCK) {
+    return (
+      <FeaturePlaceholder
+        title="系统配置"
+        description="管理系统基本设置"
+        message="系统配置功能即将上线，当前环境暂未接入后端接口。"
+      />
+    );
+  }
 
   if (!settings) {
     return <div className="p-6">加载中...</div>;

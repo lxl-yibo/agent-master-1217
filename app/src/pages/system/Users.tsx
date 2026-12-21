@@ -15,9 +15,10 @@ import {
 import Pagination from '@/components/Pagination'
 import { USE_MOCK } from '@/services/config'
 import { apiSystemService } from '@/services/api/system'
-import type { BackendUser, BackendRole } from '@/services/api/system'
+import type { BackendUser } from '@/services/api/system'
 import { mockSystemService } from '@/services/mock/system'
 import type { User } from '@/services/types/system'
+import { useAuth } from '@/contexts/AuthContext'
 
 const PAGE_SIZE = 5
 
@@ -87,28 +88,80 @@ function CreateUserDialog({ open, onClose, onCreated }: { open: boolean; onClose
   )
 }
 
-// ---- 分配角色弹窗（仅真实后端） ----
+// ---- 分配角色弹窗 ----
+interface RoleOption {
+  id: string | number
+  code: string
+  name: string
+}
+
 function AssignRolesDialog({ open, userId, onClose, onSaved }: {
-  open: boolean; userId: number | null; onClose: () => void; onSaved: () => void
+  open: boolean; userId: string | number | null; onClose: () => void; onSaved: () => void
 }) {
-  const [allRoles, setAllRoles] = useState<BackendRole[]>([])
-  const [selectedIds, setSelectedIds] = useState<number[]>([])
+  const [allRoles, setAllRoles] = useState<RoleOption[]>([])
+  const [selectedIds, setSelectedIds] = useState<Array<string | number>>([])
   const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
 
   useEffect(() => {
-    if (!open || !userId) return
-    apiSystemService.getRoles().then(setAllRoles)
-    apiSystemService.getUser(userId).then(u => setSelectedIds(u.roles.map(r => r.id)))
+    if (!open || userId === null) return
+    let cancelled = false
+
+    const load = async () => {
+      setLoading(true); setError('')
+      try {
+        if (USE_MOCK) {
+          const [roles, user] = await Promise.all([
+            mockSystemService.getRoles(),
+            mockSystemService.getUser(String(userId)),
+          ])
+          if (cancelled) return
+          const options: RoleOption[] = roles.map((r) => {
+            const mr = r as unknown as { name: string; displayName?: string }
+            return { id: r.id, code: mr.name, name: mr.displayName || mr.name }
+          })
+          setAllRoles(options)
+          const roleCode = (user as unknown as { roleId?: string; role?: string }).roleId
+            || (user as unknown as { role?: string }).role
+            || ''
+          const matched = options.find((o) => o.id === roleCode || o.code === roleCode)
+          setSelectedIds(matched ? [matched.id] : [])
+        } else {
+          const [roles, user] = await Promise.all([
+            apiSystemService.getRoles(),
+            apiSystemService.getUser(userId as number),
+          ])
+          if (cancelled) return
+          setAllRoles(roles.map((r) => ({ id: r.id, code: r.code, name: r.name })))
+          setSelectedIds(user.roles.map((r) => r.id))
+        }
+      } catch (err: unknown) {
+        if (!cancelled) setError(err instanceof Error ? err.message : '加载角色失败')
+      } finally {
+        if (!cancelled) setLoading(false)
+      }
+    }
+
+    void load()
+    return () => { cancelled = true }
   }, [open, userId])
 
-  const toggle = (id: number) =>
+  const toggle = (id: string | number) =>
     setSelectedIds(p => p.includes(id) ? p.filter(x => x !== id) : [...p, id])
 
   const handleSave = async () => {
-    if (!userId) return
-    setLoading(true)
-    try { await apiSystemService.assignUserRoles(userId, selectedIds); onSaved(); onClose() }
-    finally { setLoading(false) }
+    if (userId === null) return
+    setLoading(true); setError('')
+    try {
+      if (USE_MOCK) {
+        await mockSystemService.assignUserRoles(String(userId), selectedIds.map(String))
+      } else {
+        await apiSystemService.assignUserRoles(userId as number, selectedIds as number[])
+      }
+      onSaved(); onClose()
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : '保存失败')
+    } finally { setLoading(false) }
   }
 
   if (!open) return null
@@ -117,15 +170,21 @@ function AssignRolesDialog({ open, userId, onClose, onSaved }: {
       <Card className="w-full max-w-sm shadow-2xl">
         <CardHeader><CardTitle>分配角色</CardTitle></CardHeader>
         <CardContent>
-          <div className="space-y-2 max-h-60 overflow-y-auto mb-4">
-            {allRoles.map(r => (
-              <label key={r.id} className="flex items-center gap-2 cursor-pointer">
-                <input type="checkbox" checked={selectedIds.includes(r.id)} onChange={() => toggle(r.id)} />
-                <span>{r.name}</span>
-                <span className="text-xs text-muted-foreground">({r.code})</span>
-              </label>
-            ))}
-          </div>
+          {loading && allRoles.length === 0 ? (
+            <p className="text-sm text-muted-foreground mb-4">加载中...</p>
+          ) : (
+            <div className="space-y-2 max-h-60 overflow-y-auto mb-4">
+              {allRoles.length === 0 && <p className="text-sm text-muted-foreground">暂无角色数据</p>}
+              {allRoles.map(r => (
+                <label key={r.id} className="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" checked={selectedIds.includes(r.id)} onChange={() => toggle(r.id)} />
+                  <span>{r.name}</span>
+                  <span className="text-xs text-muted-foreground">({r.code})</span>
+                </label>
+              ))}
+            </div>
+          )}
+          {error && <p className="text-sm text-red-500 mb-3">{error}</p>}
           <div className="flex justify-end gap-2">
             <Button variant="outline" onClick={onClose} disabled={loading}>取消</Button>
             <Button onClick={handleSave} disabled={loading}>{loading ? '保存中...' : '保存'}</Button>
@@ -138,6 +197,13 @@ function AssignRolesDialog({ open, userId, onClose, onSaved }: {
 
 // ---- 主页面 ----
 export default function SystemUsers() {
+  const { hasPermission, user: currentUser } = useAuth()
+  const canCreate = hasPermission('user:create')
+  const canDelete = hasPermission('user:delete')
+  const canAssign = hasPermission('user:assign_role')
+    && hasPermission('role:list')
+    && hasPermission('user:read')
+
   const [users, setUsers] = useState<UserRow[]>([])
   const [total, setTotal] = useState(0)
   const [loading, setLoading] = useState(true)
@@ -148,7 +214,7 @@ export default function SystemUsers() {
   const [deleteOpen, setDeleteOpen] = useState(false)
   const [deleteTarget, setDeleteTarget] = useState<UserRow | null>(null)
   const [assignOpen, setAssignOpen] = useState(false)
-  const [assignUserId, setAssignUserId] = useState<number | null>(null)
+  const [assignUserId, setAssignUserId] = useState<string | number | null>(null)
 
   const load = useCallback(async () => {
     setLoading(true)
@@ -181,6 +247,9 @@ export default function SystemUsers() {
     finally { setDeleteOpen(false); setDeleteTarget(null) }
   }
 
+  const isSelf = (u: UserRow) =>
+    currentUser !== null && (String(u.id) === String(currentUser.id) || u.username === currentUser.username)
+
   const activeCount = users.filter(u => u.isActive).length
 
   return (
@@ -190,9 +259,11 @@ export default function SystemUsers() {
           <h1 className="text-3xl font-bold">用户管理</h1>
           <p className="text-muted-foreground mt-1">管理系统用户账号</p>
         </div>
-        <Button onClick={() => setCreateOpen(true)}>
-          <Plus className="h-4 w-4 mr-2" />添加用户
-        </Button>
+        {canCreate && (
+          <Button onClick={() => setCreateOpen(true)}>
+            <Plus className="h-4 w-4 mr-2" />添加用户
+          </Button>
+        )}
       </div>
 
       <div className="grid gap-4 md:grid-cols-3">
@@ -246,16 +317,21 @@ export default function SystemUsers() {
                   </TableCell>
                   <TableCell>
                     <div className="flex items-center gap-1">
-                      {!USE_MOCK && (
+                      {canAssign && (
                         <Button variant="ghost" size="sm" title="分配角色"
-                          onClick={() => { setAssignUserId(u.id as number); setAssignOpen(true) }}>
+                          onClick={() => { setAssignUserId(u.id); setAssignOpen(true) }}>
                           <ShieldCheck className="h-4 w-4" />
                         </Button>
                       )}
-                      <Button variant="ghost" size="sm" title="删除"
-                        onClick={() => { setDeleteTarget(u); setDeleteOpen(true) }}>
-                        <Trash2 className="h-4 w-4 text-red-500" />
-                      </Button>
+                      {canDelete && !isSelf(u) && (
+                        <Button variant="ghost" size="sm" title="删除"
+                          onClick={() => { setDeleteTarget(u); setDeleteOpen(true) }}>
+                          <Trash2 className="h-4 w-4 text-red-500" />
+                        </Button>
+                      )}
+                      {isSelf(u) && (
+                        <span className="text-xs text-muted-foreground" title="不能删除当前登录用户">当前账号</span>
+                      )}
                     </div>
                   </TableCell>
                 </TableRow>

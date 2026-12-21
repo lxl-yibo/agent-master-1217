@@ -3,11 +3,11 @@ import type { ProviderRead, ModelRead, PageResult } from '../api/model';
 const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
 const mockProviders: ProviderRead[] = [
-  { id: 1, name: 'OpenAI', type: 'openai', status: 'connected', endpoint: 'https://api.openai.com/v1', description: 'OpenAI官方API', model_count: 5 },
-  { id: 2, name: 'Anthropic', type: 'anthropic', status: 'connected', endpoint: 'https://api.anthropic.com', description: 'Anthropic Claude系列', model_count: 3 },
-  { id: 3, name: '阿里云百炼', type: 'aliyun', status: 'disconnected', endpoint: 'https://dashscope.aliyuncs.com', description: '阿里云大模型服务', model_count: 4 },
-  { id: 4, name: 'Azure OpenAI', type: 'azure', status: 'connected', endpoint: 'https://xxx.openai.azure.com', description: 'Azure托管OpenAI', model_count: 2 },
-  { id: 5, name: '本地模型', type: 'local', status: 'disconnected', endpoint: 'http://localhost:11434', description: 'Ollama本地模型', model_count: 1 },
+  { id: 1, name: 'OpenAI', type: 'openai', status: 'connected', endpoint: 'https://api.openai.com/v1', description: 'OpenAI官方API', model_count: 5, api_key: 'sk-openai-****' },
+  { id: 2, name: 'Anthropic', type: 'anthropic', status: 'connected', endpoint: 'https://api.anthropic.com', description: 'Anthropic Claude系列', model_count: 3, api_key: 'sk-anthropic-****' },
+  { id: 3, name: '阿里云百炼', type: 'aliyun', status: 'disconnected', endpoint: 'https://dashscope.aliyuncs.com', description: '阿里云大模型服务', model_count: 4, api_key: null },
+  { id: 4, name: 'Azure OpenAI', type: 'azure', status: 'connected', endpoint: 'https://xxx.openai.azure.com', description: 'Azure托管OpenAI', model_count: 2, api_key: null },
+  { id: 5, name: '本地模型', type: 'local', status: 'disconnected', endpoint: 'http://localhost:11434', description: 'Ollama本地模型', model_count: 1, api_key: null },
 ];
 
 const mockModels: ModelRead[] = [
@@ -39,14 +39,14 @@ export const mockModelService = {
     return p;
   },
 
-  async createProvider(data: any): Promise<ProviderRead> {
+  async createProvider(data: { name: string; type: string; endpoint: string; api_key?: string | null; description?: string | null }): Promise<ProviderRead> {
     await delay(400);
-    const newP: ProviderRead = { id: mockProviders.length + 1, name: data.name, type: data.type, status: 'disconnected', endpoint: data.endpoint, description: data.description || null, model_count: 0 };
+    const newP: ProviderRead = { id: mockProviders.length + 1, name: data.name, type: data.type, status: 'disconnected', endpoint: data.endpoint, description: data.description || null, model_count: 0, api_key: data.api_key || null };
     mockProviders.push(newP);
     return newP;
   },
 
-  async updateProvider(id: number, data: any): Promise<ProviderRead> {
+  async updateProvider(id: number, data: Partial<ProviderRead>): Promise<ProviderRead> {
     await delay(300);
     const idx = mockProviders.findIndex(p => p.id === id);
     if (idx === -1) throw new Error('Provider not found');
@@ -60,7 +60,8 @@ export const mockModelService = {
     if (idx !== -1) mockProviders.splice(idx, 1);
   },
 
-  async testProviderConnection(id: number): Promise<Record<string, any>> {
+  async testProviderConnection(id: number): Promise<Record<string, unknown>> {
+    void id;
     await delay(1000);
     return { success: true, message: '连接成功', latency_ms: 120 };
   },
@@ -83,7 +84,7 @@ export const mockModelService = {
     return m;
   },
 
-  async createModel(data: any): Promise<ModelRead> {
+  async createModel(data: { name: string; model_id: string; provider_id: number; capabilities?: string[]; context_length?: number; input_price?: number; output_price?: number; currency?: string; is_default?: boolean; description?: string | null }): Promise<ModelRead> {
     await delay(400);
     const provider = mockProviders.find(p => p.id === data.provider_id);
     const newM: ModelRead = { id: mockModels.length + 1, name: data.name, model_id: data.model_id, provider_id: data.provider_id, provider_name: provider?.name || '', capabilities: data.capabilities || [], context_length: data.context_length || 4096, status: 'available', input_price: data.input_price || 0, output_price: data.output_price || 0, currency: data.currency || 'USD', is_default: data.is_default || false, description: data.description || null };
@@ -91,7 +92,7 @@ export const mockModelService = {
     return newM;
   },
 
-  async updateModel(id: number, data: any): Promise<ModelRead> {
+  async updateModel(id: number, data: Partial<ModelRead>): Promise<ModelRead> {
     await delay(300);
     const idx = mockModels.findIndex(m => m.id === id);
     if (idx === -1) throw new Error('Model not found');

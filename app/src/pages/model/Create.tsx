@@ -11,12 +11,15 @@ import { Switch } from '@/components/ui/switch';
 import { Badge } from '@/components/ui/badge';
 import { modelService } from '@/services/model';
 import type { ProviderRead } from '@/services/model';
+import { useAuth } from '@/contexts/AuthContext';
 
 const CAPABILITY_OPTIONS = ['chat', 'completion', 'embedding', 'image', 'audio', 'vision', 'function_calling'];
 
 export default function ModelCreate() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const { hasPermission } = useAuth();
+  const canSave = id ? hasPermission('model:update') : hasPermission('model:create');
   const [loading, setLoading] = useState(false);
   const [providers, setProviders] = useState<ProviderRead[]>([]);
   const [formData, setFormData] = useState({
@@ -107,9 +110,11 @@ export default function ModelCreate() {
         </div>
         <div className="flex gap-2">
           <Button type="button" variant="outline" onClick={() => navigate('/models')}>取消</Button>
-          <Button type="submit" disabled={loading}>
-            {loading ? '保存中...' : id ? '保存修改' : '添加模型'}
-          </Button>
+          {canSave && (
+            <Button type="submit" disabled={loading}>
+              {loading ? '保存中...' : id ? '保存修改' : '添加模型'}
+            </Button>
+          )}
         </div>
       </div>
 

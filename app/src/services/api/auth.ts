@@ -1,5 +1,6 @@
 import { API_BASE } from '../config'
-import { tokenStorage } from './client'
+import { apiClient, clearAuthStorage, tokenStorage } from './client'
+import type { AuthMe } from '../types/auth'
 
 export interface LoginRequest {
   username: string
@@ -26,20 +27,33 @@ async function rawPost<T>(path: string, body: unknown): Promise<T> {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
   })
-  const json = await res.json()
-  if (!res.ok || (json.code !== undefined && json.code !== 200 && json.code !== 0)) {
-    throw new Error(json.message || '请求失败')
+  let json: { code?: number; message?: string; data?: T } | null = null
+  try {
+    json = await res.json()
+  } catch {
+    // ignore empty body
   }
-  return json.data !== undefined ? json.data : json
+  if (!res.ok || (json?.code !== undefined && json.code !== 200 && json.code !== 0)) {
+    throw new Error(json?.message || '请求失败')
+  }
+  return json && json.data !== undefined ? (json.data as T) : (json as unknown as T)
 }
 
 async function rawGet<T>(path: string): Promise<T> {
   const res = await fetch(`${RAW_BASE}${path}`, {
     headers: { 'Content-Type': 'application/json' },
   })
-  const json = await res.json()
-  if (!res.ok) throw new Error(json.message || '请求失败')
-  return json.data !== undefined ? json.data : json
+  let json: { code?: number; message?: string; data?: T } | null = null
+  try {
+    json = await res.json()
+  } catch {
+    // ignore empty body
+  }
+  if (!res.ok) throw new Error(json?.message || '请求失败')
+  if (json?.code !== undefined && json.code !== 200 && json.code !== 0) {
+    throw new Error(json.message || '请求失败')
+  }
+  return json && json.data !== undefined ? (json.data as T) : (json as unknown as T)
 }
 
 export const apiAuthService = {
@@ -53,9 +67,16 @@ export const apiAuthService = {
     return result
   },
 
-  logout() {
-    tokenStorage.remove()
-    localStorage.removeItem('user')
+  async getMe(): Promise<AuthMe> {
+    return apiClient.get<AuthMe>('/auth/me')
+  },
+
+  async logout(): Promise<void> {
+    try {
+      await apiClient.post('/auth/logout')
+    } finally {
+      clearAuthStorage()
+    }
   },
 
   isLoggedIn(): boolean {

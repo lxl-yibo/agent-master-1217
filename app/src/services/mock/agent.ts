@@ -31,14 +31,14 @@ export const mockAgentService = {
     return agent;
   },
 
-  async createAgent(data: any): Promise<AgentRead> {
+  async createAgent(data: Pick<AgentRead, 'name' | 'type'> & Partial<Pick<AgentRead, 'description' | 'model_id' | 'config'>>): Promise<AgentRead> {
     await delay(400);
     const newAgent: AgentRead = { id: mockAgents.length + 1, name: data.name, description: data.description || null, type: data.type, status: 'draft', model_id: data.model_id || null, config: data.config || {}, success_rate: 0, call_count_7d: 0, version: 'v0.1', created_by: 'admin', created_at: new Date().toISOString(), updated_at: new Date().toISOString() };
     mockAgents.push(newAgent);
     return newAgent;
   },
 
-  async updateAgent(id: number, data: any): Promise<AgentRead> {
+  async updateAgent(id: number, data: Partial<AgentRead>): Promise<AgentRead> {
     await delay(300);
     const idx = mockAgents.findIndex(a => a.id === id);
     if (idx === -1) throw new Error('Agent not found');
@@ -69,6 +69,7 @@ export const mockAgentService = {
   },
 
   async publishAgent(id: number, changelog?: string): Promise<AgentRead> {
+    void changelog;
     await delay(400);
     const agent = mockAgents.find(a => a.id === id);
     if (!agent) throw new Error('Agent not found');

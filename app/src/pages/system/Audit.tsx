@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Download, Filter } from 'lucide-react';
+import { Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -21,6 +21,8 @@ import {
 } from '@/components/ui/select';
 import { systemService } from '@/services/system';
 import type { AuditLog } from '@/services/types/system';
+import { USE_MOCK } from '@/services/config';
+import FeaturePlaceholder from '@/components/FeaturePlaceholder';
 
 export default function SystemAudit() {
   const [logs, setLogs] = useState<AuditLog[]>([]);
@@ -30,13 +32,14 @@ export default function SystemAudit() {
   const [module, setModule] = useState('all');
 
   useEffect(() => {
+    if (!USE_MOCK) return;
     loadLogs();
   }, [search, action, module]);
 
   const loadLogs = async () => {
     try {
       setLoading(true);
-      const params: any = { pageSize: 50 };
+      const params: { pageSize: number; action?: string } = { pageSize: 50 };
       if (action !== 'all') params.action = action;
       
       const response = await systemService.getAuditLogs(params);
@@ -61,6 +64,16 @@ export default function SystemAudit() {
       setLoading(false);
     }
   };
+
+  if (!USE_MOCK) {
+    return (
+      <FeaturePlaceholder
+        title="审计日志"
+        description="查看系统操作记录"
+        message="审计日志功能即将上线，当前环境暂未接入后端接口。"
+      />
+    );
+  }
 
   const getActionBadge = (action: string) => {
     const variants: Record<string, 'default' | 'secondary' | 'destructive' | 'outline'> = {

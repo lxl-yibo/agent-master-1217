@@ -17,14 +17,17 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { analyticsService } from '@/services/analytics';
+import { USE_MOCK } from '@/services/config';
+import FeaturePlaceholder from '@/components/FeaturePlaceholder';
 import type { UsageStats } from '@/services/types/analytics';
 
 export default function AnalyticsUsage() {
   const [stats, setStats] = useState<UsageStats | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(USE_MOCK);
   const [period, setPeriod] = useState('7d');
 
   useEffect(() => {
+    if (!USE_MOCK) return;
     loadStats();
   }, [period]);
 
@@ -40,8 +43,28 @@ export default function AnalyticsUsage() {
     }
   };
 
-  if (loading || !stats) {
+  if (!USE_MOCK) {
+    return (
+      <FeaturePlaceholder
+        title="用量统计"
+        description="查看系统调用量和Token消耗"
+        message="数据统计功能即将上线，当前环境暂未接入后端统计接口。"
+      />
+    );
+  }
+
+  if (loading) {
     return <div className="p-6">加载中...</div>;
+  }
+
+  if (!stats) {
+    return (
+      <FeaturePlaceholder
+        title="用量统计"
+        description="查看系统调用量和Token消耗"
+        message="暂无统计数据。"
+      />
+    );
   }
 
   const getTrendIcon = (value: number) => {

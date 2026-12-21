@@ -4,8 +4,9 @@ import { ArrowLeft, Download, User, Bot } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { conversationService } from '@/services/conversation';
+import { USE_MOCK } from '@/services/config';
+import FeaturePlaceholder from '@/components/FeaturePlaceholder';
 import type { Conversation, ConversationTurn, TraceStep } from '@/services/types/conversation';
 
 export default function ConversationDetail() {
@@ -15,9 +16,10 @@ export default function ConversationDetail() {
   const [turns, setTurns] = useState<ConversationTurn[]>([]);
   const [selectedTurn, setSelectedTurn] = useState<string | null>(null);
   const [traceSteps, setTraceSteps] = useState<TraceStep[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(USE_MOCK);
 
   useEffect(() => {
+    if (!USE_MOCK) return;
     if (id) {
       loadConversation();
     }
@@ -62,8 +64,30 @@ export default function ConversationDetail() {
     }
   };
 
-  if (loading || !conversation) {
+  if (!USE_MOCK) {
+    return (
+      <FeaturePlaceholder
+        title="对话详情"
+        description="查看对话内容与链路追踪"
+        message="对话日志功能即将上线，当前环境暂未接入后端对话接口。"
+        action={<Button variant="outline" onClick={() => navigate('/conversations')}>返回列表</Button>}
+      />
+    );
+  }
+
+  if (loading) {
     return <div className="p-6">加载中...</div>;
+  }
+
+  if (!conversation) {
+    return (
+      <FeaturePlaceholder
+        title="对话详情"
+        description="查看对话内容与链路追踪"
+        message="未找到该对话记录。"
+        action={<Button variant="outline" onClick={() => navigate('/conversations')}>返回列表</Button>}
+      />
+    );
   }
 
   const getStatusBadge = (status: string) => {

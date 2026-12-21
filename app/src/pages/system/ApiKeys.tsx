@@ -30,6 +30,8 @@ import {
 } from '@/components/ui/alert-dialog';
 import { systemService } from '@/services/system';
 import type { ApiKey } from '@/services/types/system';
+import { USE_MOCK } from '@/services/config';
+import FeaturePlaceholder from '@/components/FeaturePlaceholder';
 
 export default function SystemApiKeys() {
   const [apiKeys, setApiKeys] = useState<ApiKey[]>([]);
@@ -40,13 +42,14 @@ export default function SystemApiKeys() {
   const [keyToDelete, setKeyToDelete] = useState<string | null>(null);
 
   useEffect(() => {
+    if (!USE_MOCK) return;
     loadApiKeys();
   }, [status]);
 
   const loadApiKeys = async () => {
     try {
       setLoading(true);
-      const params: any = { pageSize: 20 };
+      const params: { pageSize: number; status?: string } = { pageSize: 20 };
       if (status !== 'all') params.status = status;
       
       const response = await systemService.getApiKeys(params);
@@ -85,6 +88,16 @@ export default function SystemApiKeys() {
     }
     setVisibleKeys(newVisible);
   };
+
+  if (!USE_MOCK) {
+    return (
+      <FeaturePlaceholder
+        title="API Key管理"
+        description="管理API访问密钥"
+        message="API 密钥功能即将上线，当前环境暂未接入后端接口。"
+      />
+    );
+  }
 
   const maskKey = (key: string, visible: boolean) => {
     if (visible) return key;

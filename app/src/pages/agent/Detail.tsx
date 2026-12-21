@@ -7,10 +7,14 @@ import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { agentService } from '@/services/agent';
 import type { AgentRead, AgentVersionRead } from '@/services/agent';
+import { useAuth } from '@/contexts/AuthContext';
 
 export default function AgentDetail() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const { hasPermission } = useAuth();
+  const canStart = hasPermission('agent:start');
+  const canStop = hasPermission('agent:stop');
   const [agent, setAgent] = useState<AgentRead | null>(null);
   const [versions, setVersions] = useState<AgentVersionRead[]>([]);
   const [loading, setLoading] = useState(true);
@@ -74,16 +78,21 @@ export default function AgentDetail() {
           <Badge variant={statusVariants[agent.status] ?? 'outline'}>
             {statusLabels[agent.status] ?? agent.status}
           </Badge>
-          <Button variant="outline" size="sm" onClick={() => navigate(`/agents/${id}/edit`)}>
-            <Edit className="h-4 w-4 mr-2" />编辑
-          </Button>
-          <Button variant="outline" size="sm" onClick={handleToggleStatus}>
-            {agent.status === 'active' ? (
-              <><Pause className="h-4 w-4 mr-2" />停止</>
-            ) : (
-              <><Play className="h-4 w-4 mr-2" />启动</>
-            )}
-          </Button>
+          {hasPermission('agent:read') && hasPermission('agent:update') && (
+            <Button variant="outline" size="sm" onClick={() => navigate(`/agents/${id}/edit`)}>
+              <Edit className="h-4 w-4 mr-2" />编辑
+            </Button>
+          )}
+          {agent.status === 'active' && canStop && (
+            <Button variant="outline" size="sm" onClick={handleToggleStatus}>
+              <Pause className="h-4 w-4 mr-2" />停止
+            </Button>
+          )}
+          {agent.status !== 'active' && canStart && (
+            <Button variant="outline" size="sm" onClick={handleToggleStatus}>
+              <Play className="h-4 w-4 mr-2" />启动
+            </Button>
+          )}
         </div>
       </div>
 

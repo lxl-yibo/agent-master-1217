@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useLocation } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -7,9 +7,16 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Bot, User, Lock, RefreshCw } from 'lucide-react'
 import { authService } from '@/services/auth'
 import { USE_MOCK } from '@/services/config'
+import { useAuth } from '@/contexts/AuthContext'
+
+interface LocationState {
+  from?: { pathname?: string; search?: string; hash?: string }
+}
 
 export default function Login() {
   const navigate = useNavigate()
+  const location = useLocation()
+  const { user, loading: authLoading, refresh } = useAuth()
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [captchaInput, setCaptchaInput] = useState('')
@@ -20,6 +27,12 @@ export default function Login() {
   const [loading, setLoading] = useState(false)
   const [captchaLoading, setCaptchaLoading] = useState(false)
   const [error, setError] = useState('')
+
+  const stateFrom = (location.state as LocationState | null)?.from
+  const queryFrom = new URLSearchParams(location.search).get('from')
+  const redirectTo = stateFrom?.pathname
+    ? `${stateFrom.pathname}${stateFrom.search ?? ''}${stateFrom.hash ?? ''}`
+    : queryFrom || '/'
 
   const generateMockCaptcha = () => {
     const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
@@ -48,13 +61,15 @@ export default function Login() {
   }, [])
 
   useEffect(() => {
-    // 已登录则直接跳转
-    if (authService.isLoggedIn()) {
-      navigate('/', { replace: true })
-      return
-    }
     loadCaptcha()
-  }, [loadCaptcha, navigate])
+  }, [loadCaptcha])
+
+  useEffect(() => {
+    // 已登录则直接跳转（权限加载完成后）
+    if (!authLoading && user) {
+      navigate(redirectTo, { replace: true })
+    }
+  }, [authLoading, user, navigate, redirectTo])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -84,7 +99,13 @@ export default function Login() {
         captcha_key: captchaKey,
         captcha_code: captchaInput,
       })
-      navigate('/', { replace: true })
+      try {
+        await refresh()
+      } catch (err) {
+        await authService.logout().catch(() => undefined)
+        throw err
+      }
+      navigate(redirectTo, { replace: true })
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : '登录失败'
       setError(msg)

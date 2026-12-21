@@ -10,10 +10,13 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Switch } from '@/components/ui/switch';
 import { agentService } from '@/services/agent';
 import type { AgentRead } from '@/services/agent';
+import { useAuth } from '@/contexts/AuthContext';
 
 export default function AgentCreate() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const { hasPermission } = useAuth();
+  const canSave = id ? hasPermission('agent:update') : hasPermission('agent:create');
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
@@ -99,9 +102,11 @@ export default function AgentCreate() {
         </div>
         <div className="flex gap-2">
           <Button type="button" variant="outline" onClick={() => navigate('/agents')}>取消</Button>
-          <Button type="submit" disabled={loading}>
-            {loading ? '保存中...' : id ? '保存修改' : '创建 Agent'}
-          </Button>
+          {canSave && (
+            <Button type="submit" disabled={loading}>
+              {loading ? '保存中...' : id ? '保存修改' : '创建 Agent'}
+            </Button>
+          )}
         </div>
       </div>
 

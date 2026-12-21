@@ -7,6 +7,9 @@ import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { modelService } from '@/services/model';
 import type { ModelRead } from '@/services/model';
+import { API_BASE } from '@/services/config';
+import { tokenStorage, handleUnauthorized } from '@/services/api/client';
+import { showToast } from '@/lib/toast';
 
 export default function ModelTest() {
   const { id } = useParams<{ id: string }>();
@@ -28,7 +31,7 @@ export default function ModelTest() {
     toolResult?: {
       toolCallId: string;
       functionName: string;
-      result: any;
+      result: unknown;
     };
   }>>([]);
   const [input, setInput] = useState('');
@@ -93,15 +96,26 @@ export default function ModelTest() {
       };
 
       // 发送流式请求
-      const response = await fetch('http://localhost:8080/api/v1/chat/stream', {
+      const token = tokenStorage.get();
+      const response = await fetch(`${API_BASE}/chat/stream`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${localStorage.getItem('token') || ''}`
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
         body: JSON.stringify(requestBody),
         signal: controllerRef.current.signal
       });
+
+      if (response.status === 401) {
+        handleUnauthorized();
+        throw new Error('登录已过期，请重新登录');
+      }
+
+      if (response.status === 403) {
+        showToast('无权限执行该操作', 'error');
+        throw new Error('无权限执行该操作');
+      }
 
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
@@ -172,7 +186,10 @@ export default function ModelTest() {
       console.error('发送消息失败:', error);
       const errorMessage = {
         role: 'assistant' as const,
-        content: '抱歉，处理您的请求时出现错误。',
+        content:
+          error instanceof Error && (error.message === '无权限执行该操作' || error.message === '登录已过期，请重新登录')
+            ? error.message
+            : '抱歉，处理您的请求时出现错误。',
         type: 'text' as const
       };
       setMessages(prev => [...prev, errorMessage]);
@@ -338,7 +355,7 @@ export default function ModelTest() {
               onKeyPress={(e) => e.key === 'Enter' && handleSend()}
               disabled={sending}
             />
-            <Button onClick={handleSend} disabled={sending || !input.trim()}>
+            <Button onClick={handleSend} disabled={sending || !input.trim()} aria-label="发送">
               {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
             </Button>
           </div>

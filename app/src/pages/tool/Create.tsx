@@ -8,6 +8,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { toolService } from '@/services/tool';
+import { useAuth } from '@/contexts/AuthContext';
 
 interface ToolParameter {
   name: string; type: string; required: boolean; description: string;
@@ -15,6 +16,7 @@ interface ToolParameter {
 
 export default function ToolCreate() {
   const navigate = useNavigate();
+  const { hasPermission } = useAuth();
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     name: '', description: '', type: 'api',
@@ -33,7 +35,7 @@ export default function ToolCreate() {
         description: formData.description,
         parameters: {
           type: 'object',
-          properties: formData.parameters.reduce((acc, p) => { acc[p.name] = { type: p.type, description: p.description }; return acc; }, {} as Record<string, any>),
+          properties: formData.parameters.reduce((acc, p) => { acc[p.name] = { type: p.type, description: p.description }; return acc; }, {} as Record<string, { type: string; description: string }>),
           required: formData.parameters.filter((p) => p.required).map((p) => p.name),
         },
       };
@@ -54,7 +56,8 @@ export default function ToolCreate() {
   };
 
   const removeHeader = (key: string) => {
-    const { [key]: _, ...rest } = formData.config.headers;
+    const rest = { ...formData.config.headers };
+    delete rest[key];
     setFormData({ ...formData, config: { ...formData.config, headers: rest } });
   };
 
@@ -80,7 +83,9 @@ export default function ToolCreate() {
         </div>
         <div className="flex gap-2">
           <Button type="button" variant="outline" onClick={() => navigate('/tools')}>取消</Button>
-          <Button type="submit" disabled={loading}>{loading ? '创建中...' : '创建工具'}</Button>
+          {hasPermission('tool:create') && (
+            <Button type="submit" disabled={loading}>{loading ? '创建中...' : '创建工具'}</Button>
+          )}
         </div>
       </div>
 

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Search, MessageSquare, Eye } from 'lucide-react';
+import { Search, Eye } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -20,22 +20,25 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { conversationService } from '@/services/conversation';
+import { USE_MOCK } from '@/services/config';
+import FeaturePlaceholder from '@/components/FeaturePlaceholder';
 import type { Conversation } from '@/services/types/conversation';
 
 export default function ConversationList() {
   const [conversations, setConversations] = useState<Conversation[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(USE_MOCK);
   const [search, setSearch] = useState('');
   const [status, setStatus] = useState('all');
 
   useEffect(() => {
+    if (!USE_MOCK) return;
     loadConversations();
   }, [search, status]);
 
   const loadConversations = async () => {
     try {
       setLoading(true);
-      const params: any = { pageSize: 20 };
+      const params: { pageSize: number; search?: string; status?: string } = { pageSize: 20 };
       if (search) params.search = search;
       if (status !== 'all') params.status = status;
       
@@ -62,11 +65,21 @@ export default function ConversationList() {
     return <Badge variant={variants[status]}>{labels[status]}</Badge>;
   };
 
-  const getSatisfactionBadge = (score?: number) => {
+  const getSatisfactionBadge = (score?: number | null) => {
     if (!score) return null;
     const variant = score >= 4 ? 'default' : score >= 3 ? 'secondary' : 'destructive';
     return <Badge variant={variant}>{score}分</Badge>;
   };
+
+  if (!USE_MOCK) {
+    return (
+      <FeaturePlaceholder
+        title="对话日志"
+        description="查看和分析对话记录"
+        message="对话日志功能即将上线，当前环境暂未接入后端对话接口。"
+      />
+    );
+  }
 
   const totalCost = conversations.reduce((sum, c) => sum + c.cost, 0);
   const avgSatisfaction = conversations.filter(c => c.satisfaction).length > 0
@@ -171,7 +184,7 @@ export default function ConversationList() {
               ) : conversations.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={11} className="text-center">
-                    暂无数据
+                    暂无对话记录
                   </TableCell>
                 </TableRow>
               ) : (

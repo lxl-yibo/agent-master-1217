@@ -1,6 +1,7 @@
 import type { PaginatedResponse } from '../types/common';
 import type { User, Role, ApiKey, AuditLog, SystemAlert, SystemSettings } from '../types/system';
 import { mockUsers, mockRoles, mockApiKeys, mockAuditLogs, mockSystemAlerts, mockSystemSettings, mockPermissions } from './data/system';
+import { isBuiltinPermission, isBuiltinRole } from '@/constants/permissions';
 
 export const mockSystemService = {
   // 用户管理
@@ -51,27 +52,56 @@ export const mockSystemService = {
   },
 
   async createUser(data: Partial<User>): Promise<User> {
+    if (mockUsers.some((u) => u.username === data.username)) throw new Error('用户名已存在');
+    if (mockUsers.some((u) => u.email === data.email)) throw new Error('邮箱已存在');
     const newUser: User = {
       id: `user-${Date.now()}`,
       username: data.username || '',
       email: data.email || '',
       name: data.name || '',
       avatar: data.avatar || '',
+      roleId: data.roleId || '',
+      roleName: data.roleName || '',
       role: data.role || 'viewer',
       status: 'active',
       department: data.department || '',
       createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
     };
+    mockUsers.push(newUser);
     return newUser;
   },
 
   async updateUser(id: string, data: Partial<User>): Promise<User> {
     const user = await this.getUser(id);
-    return { ...user, ...data };
+    const updated = { ...user, ...data, updatedAt: new Date().toISOString() };
+    const idx = mockUsers.findIndex((u) => u.id === id);
+    if (idx >= 0) mockUsers[idx] = updated;
+    return updated;
   },
 
   async deleteUser(id: string): Promise<void> {
     await new Promise((resolve) => setTimeout(resolve, 500));
+    const idx = mockUsers.findIndex((u) => u.id === id);
+    if (idx >= 0) mockUsers.splice(idx, 1);
+  },
+
+  async assignUserRoles(userId: string, roleIds: string[]): Promise<User> {
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    const user = mockUsers.find((u) => u.id === userId);
+    if (!user) throw new Error('用户不存在');
+    const roles = roleIds.map((id) => mockRoles.find((r) => r.id === id));
+    if (roles.some((r) => !r)) throw new Error('角色不存在');
+    const first = roles[0] as (Role & { displayName?: string }) | undefined;
+    const updated = {
+      ...user,
+      role: first?.name || '',
+      roleId: first?.id || '',
+      roleName: first?.displayName || first?.name || '',
+    } as User;
+    const idx = mockUsers.findIndex((u) => u.id === userId);
+    if (idx >= 0) mockUsers[idx] = updated;
+    return updated;
   },
 
   // 角色管理
@@ -102,6 +132,7 @@ export const mockSystemService = {
   },
 
   async createRole(data: Partial<Role>): Promise<Role> {
+    if (mockRoles.some((r) => r.name === data.name)) throw new Error('角色编码已存在');
     const newRole: Role = {
       id: `role-${Date.now()}`,
       name: data.name || '',
@@ -109,19 +140,43 @@ export const mockSystemService = {
       description: data.description || '',
       permissions: data.permissions || [],
       userCount: 0,
+      isSystem: false,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     };
+    mockRoles.push(newRole);
     return newRole;
   },
 
   async updateRole(id: string, data: Partial<Role>): Promise<Role> {
     const role = await this.getRole(id);
-    return { ...role, ...data, updatedAt: new Date().toISOString() };
+    const updated = { ...role, ...data, updatedAt: new Date().toISOString() };
+    const idx = mockRoles.findIndex((r) => r.id === id);
+    if (idx >= 0) mockRoles[idx] = updated;
+    return updated;
   },
 
   async deleteRole(id: string): Promise<void> {
     await new Promise((resolve) => setTimeout(resolve, 500));
+    const role = mockRoles.find((r) => r.id === id);
+    if (!role) throw new Error('角色不存在');
+    if (isBuiltinRole(role.name)) throw new Error('内置角色不可删除');
+    mockRoles.splice(mockRoles.findIndex((r) => r.id === id), 1);
+  },
+
+  async assignRolePermissions(roleId: string, permissionIds: string[]): Promise<Role> {
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    const role = await this.getRole(roleId);
+    const perms = permissionIds.map((pid) => mockPermissions.find((p) => p.id === pid));
+    if (perms.some((p) => !p)) throw new Error('权限不存在');
+    const updated = {
+      ...role,
+      permissions: perms.map((p) => p!.code),
+      updatedAt: new Date().toISOString(),
+    } as unknown as Role;
+    const idx = mockRoles.findIndex((r) => r.id === roleId);
+    if (idx >= 0) mockRoles[idx] = updated;
+    return updated;
   },
 
   // API密钥管理
@@ -165,6 +220,7 @@ export const mockSystemService = {
   },
 
   async deleteApiKey(id: string): Promise<void> {
+    void id;
     await new Promise((resolve) => setTimeout(resolve, 500));
   },
 
@@ -219,10 +275,12 @@ export const mockSystemService = {
   },
 
   async acknowledgeAlert(id: string): Promise<void> {
+    void id;
     await new Promise((resolve) => setTimeout(resolve, 500));
   },
 
   async resolveAlert(id: string): Promise<void> {
+    void id;
     await new Promise((resolve) => setTimeout(resolve, 500));
   },
 
@@ -257,17 +315,29 @@ export const mockSystemService = {
 
   async createPermission(data: { code: string; name: string; description?: string }) {
     await new Promise(r => setTimeout(r, 300));
-    return { id: `perm-${Date.now()}`, code: data.code, name: data.name, description: data.description || null };
+    if (mockPermissions.some(p => p.code === data.code)) throw new Error('权限编码已存在');
+    const created = { id: `perm-${Date.now()}`, code: data.code, name: data.name, description: data.description || '' };
+    mockPermissions.push(created);
+    return created;
   },
 
   async updatePermission(id: string, data: { name?: string; description?: string }) {
     await new Promise(r => setTimeout(r, 300));
     const perm = mockPermissions.find(p => p.id === id);
     if (!perm) throw new Error('权限不存在');
-    return { ...perm, ...data };
+    Object.assign(perm, data);
+    return { ...perm };
   },
 
   async deletePermission(id: string): Promise<void> {
     await new Promise(r => setTimeout(r, 300));
+    const idx = mockPermissions.findIndex(p => p.id === id);
+    if (idx === -1) throw new Error('权限不存在');
+    const code = mockPermissions[idx].code;
+    if (isBuiltinPermission(code)) throw new Error('内置权限不可删除');
+    mockRoles.forEach(role => {
+      role.permissions = role.permissions.filter(p => p !== code);
+    });
+    mockPermissions.splice(idx, 1);
   },
 };

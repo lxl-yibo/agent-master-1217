@@ -1,10 +1,9 @@
-import { USE_MOCK } from './config'
 import { mockSystemService } from './mock/system'
-import { apiSystemService } from './api/system'
 
-// Mock 模式使用旧的 mock 服务（保持页面兼容）
-// 非 Mock 模式使用对接真实后端的 api 服务
-export const systemService = USE_MOCK ? mockSystemService : apiSystemService
+// 占位模块（API 密钥 / 审计日志 / 告警 / 系统配置）后端接口尚未实现：
+// Mock 模式由页面使用此服务展示演示数据，真实模式页面直接展示空态占位，不调用此服务；
+// RBAC 用户/角色/权限页直接分别调用 apiSystemService / mockSystemService。
+export const systemService = mockSystemService
 
 // 导出真实后端类型，供页面在非 mock 模式下使用
 export type {

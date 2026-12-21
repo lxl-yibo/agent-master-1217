@@ -7,6 +7,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Switch } from '@/components/ui/switch';
 import { systemService } from '@/services/system';
 import type { SystemAlert } from '@/services/types/system';
+import { USE_MOCK } from '@/services/config';
+import FeaturePlaceholder from '@/components/FeaturePlaceholder';
 
 export default function SystemAlerts() {
   const [alerts, setAlerts] = useState<SystemAlert[]>([]);
@@ -21,6 +23,8 @@ export default function SystemAlerts() {
   };
 
   useEffect(() => {
+    if (!USE_MOCK) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     loadAlerts();
   }, []);
 
@@ -41,6 +45,16 @@ export default function SystemAlerts() {
       console.error('解决告警失败:', error);
     }
   };
+
+  if (!USE_MOCK) {
+    return (
+      <FeaturePlaceholder
+        title="告警管理"
+        description="管理系统告警和规则"
+        message="告警管理功能即将上线，当前环境暂未接入后端接口。"
+      />
+    );
+  }
 
   const getSeverityBadge = (severity: string) => {
     const variants: Record<string, 'default' | 'destructive' | 'secondary'> = {

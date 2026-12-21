@@ -16,6 +16,7 @@ import {
 import { Plus, Trash2, Loader2, ArrowLeft, History } from 'lucide-react';
 import { promptService } from '@/services/prompt';
 import type { PromptVariableSchema } from '@/services/prompt';
+import { useAuth } from '@/contexts/AuthContext';
 
 const CATEGORIES = [
   { value: 'customer-service', label: '客服' },
@@ -34,7 +35,10 @@ const DEFAULT_CONTENT = `# 角色设定\n你是{{company}}的专业助手。\n\n
 export default function PromptCreate() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const { hasPermission } = useAuth();
   const isEdit = Boolean(id);
+  const canSave = isEdit ? hasPermission('prompt:update') : hasPermission('prompt:create');
+  const canPublish = canSave && hasPermission('prompt:publish');
 
   const [pageLoading, setPageLoading] = useState(isEdit);
   const [saving, setSaving] = useState(false);
@@ -180,18 +184,22 @@ export default function PromptCreate() {
           </div>
         </div>
         <div className="flex items-center gap-2">
-          {isEdit && (
+          {isEdit && hasPermission('prompt:read') && (
             <Button variant="ghost" size="sm" onClick={() => navigate(`/prompts/${id}/versions`)}>
               <History className="h-4 w-4 mr-1" />版本历史
             </Button>
           )}
-          <Button variant="outline" disabled={saving} onClick={handleSaveDraft}>
-            {saving ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : null}
-            保存草稿
-          </Button>
-          <Button disabled={saving} onClick={() => setPublishDialogOpen(true)}>
-            发布
-          </Button>
+          {canSave && (
+            <Button variant="outline" disabled={saving} onClick={handleSaveDraft}>
+              {saving ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : null}
+              保存草稿
+            </Button>
+          )}
+          {canPublish && (
+            <Button disabled={saving} onClick={() => setPublishDialogOpen(true)}>
+              发布
+            </Button>
+          )}
         </div>
       </div>
 

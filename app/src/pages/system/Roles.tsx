@@ -15,29 +15,52 @@ import {
 import Pagination from '@/components/Pagination'
 import { USE_MOCK } from '@/services/config'
 import { apiSystemService } from '@/services/api/system'
-import type { BackendRole, BackendPermission } from '@/services/api/system'
+import type { BackendRole } from '@/services/api/system'
 import { mockSystemService } from '@/services/mock/system'
 import type { Role } from '@/services/types/system'
+import { useAuth } from '@/contexts/AuthContext'
+import { getPermissionModule, isBuiltinRole, PERMISSION_MODULES } from '@/constants/permissions'
 
 const PAGE_SIZE = 5
+
+interface RolePermissionRow {
+  id: string | number
+  code: string
+  name: string
+  description?: string | null
+}
 
 interface RoleRow {
   id: string | number
   code: string
   name: string
   description: string | null
-  permissions: BackendPermission[]
+  permissions: RolePermissionRow[]
+  isBuiltin: boolean
   userCount?: number
 }
 
 function toRow(r: BackendRole): RoleRow {
-  return { id: r.id, code: r.code, name: r.name, description: r.description, permissions: r.permissions }
+  return {
+    id: r.id,
+    code: r.code,
+    name: r.name,
+    description: r.description,
+    permissions: r.permissions,
+    isBuiltin: isBuiltinRole(r.code),
+  }
 }
 function toRowMock(r: Role): RoleRow {
   const mr = r as unknown as { name: string; displayName?: string; permissions: string[]; userCount?: number }
+  const perms = (mr.permissions || []).map((p) => ({ id: p, code: p, name: p, description: null }))
   return {
-    id: r.id, code: mr.name, name: mr.displayName || mr.name,
-    description: r.description || null, permissions: [], userCount: mr.userCount,
+    id: r.id,
+    code: mr.name,
+    name: mr.displayName || mr.name,
+    description: r.description || null,
+    permissions: perms,
+    isBuiltin: isBuiltinRole(mr.name),
+    userCount: mr.userCount,
   }
 }
 
@@ -62,7 +85,7 @@ function RoleFormDialog({ open, role, onClose, onSaved }: {
     setLoading(true); setError('')
     try {
       if (USE_MOCK) {
-        if (role) await mockSystemService.updateRole(String(role.id), { name: form.name, description: form.description } as Role)
+        if (role) await mockSystemService.updateRole(String(role.id), { displayName: form.name, description: form.description })
         else await mockSystemService.createRole({ name: form.code, displayName: form.name, description: form.description } as Role)
       } else {
         if (role) await apiSystemService.updateRole(role.id as number, { name: form.name, description: form.description || undefined })
@@ -85,6 +108,7 @@ function RoleFormDialog({ open, role, onClose, onSaved }: {
               <Label>角色编码</Label>
               <Input value={form.code} onChange={e => setForm(f => ({ ...f, code: e.target.value }))}
                 placeholder="如: admin" disabled={loading || !!role} />
+              {role?.isBuiltin && <p className="text-xs text-muted-foreground">内置角色编码不可修改</p>}
             </div>
             <div className="space-y-1">
               <Label>角色名称</Label>
@@ -108,47 +132,131 @@ function RoleFormDialog({ open, role, onClose, onSaved }: {
   )
 }
 
-// ---- 分配权限弹窗（仅真实后端） ----
+// ---- 分配权限弹窗 ----
 function AssignPermissionsDialog({ open, role, onClose, onSaved }: {
   open: boolean; role: RoleRow | null; onClose: () => void; onSaved: () => void
 }) {
-  const [allPerms, setAllPerms] = useState<BackendPermission[]>([])
-  const [selectedIds, setSelectedIds] = useState<number[]>([])
+  const [allPerms, setAllPerms] = useState<RolePermissionRow[]>([])
+  const [selectedIds, setSelectedIds] = useState<Array<string | number>>([])
+  const [keyword, setKeyword] = useState('')
   const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
 
   useEffect(() => {
     if (!open || !role) return
-    apiSystemService.getPermissions().then(setAllPerms)
-    setSelectedIds(role.permissions.map(p => p.id))
+    let cancelled = false
+
+    const load = async () => {
+      setLoading(true); setError(''); setKeyword('')
+      try {
+        if (USE_MOCK) {
+          const perms = await mockSystemService.getPermissions()
+          if (cancelled) return
+          setAllPerms(perms)
+          setSelectedIds(perms.filter(p => role.permissions.some(rp => rp.code === p.code)).map(p => p.id))
+        } else {
+          const perms = await apiSystemService.getPermissions()
+          if (cancelled) return
+          setAllPerms(perms)
+          setSelectedIds(role.permissions.map(p => p.id))
+        }
+      } catch (err: unknown) {
+        if (!cancelled) setError(err instanceof Error ? err.message : '加载权限失败')
+      } finally {
+        if (!cancelled) setLoading(false)
+      }
+    }
+
+    void load()
+    return () => { cancelled = true }
   }, [open, role])
 
-  const toggle = (id: number) =>
+  const toggle = (id: string | number) =>
     setSelectedIds(p => p.includes(id) ? p.filter(x => x !== id) : [...p, id])
+
+  const kw = keyword.trim().toLowerCase()
+  const filtered = allPerms.filter(p =>
+    !kw || p.code.toLowerCase().includes(kw) || p.name.toLowerCase().includes(kw)
+  )
+
+  const groups: Array<{ key: string; label: string; perms: RolePermissionRow[] }> = []
+  for (const mod of PERMISSION_MODULES) {
+    const perms = filtered.filter(p => getPermissionModule(p.code)?.key === mod.key)
+    if (perms.length > 0) groups.push({ key: mod.key, label: mod.label, perms })
+  }
+  const otherPerms = filtered.filter(p => !getPermissionModule(p.code))
+  if (otherPerms.length > 0) groups.push({ key: 'other', label: '其他', perms: otherPerms })
+
+  const toggleGroup = (perms: RolePermissionRow[]) => {
+    const ids = perms.map(p => p.id)
+    const allSelected = ids.every(id => selectedIds.includes(id))
+    if (allSelected) setSelectedIds(prev => prev.filter(id => !ids.includes(id)))
+    else setSelectedIds(prev => Array.from(new Set([...prev, ...ids])))
+  }
 
   const handleSave = async () => {
     if (!role) return
-    setLoading(true)
-    try { await apiSystemService.assignRolePermissions(role.id as number, selectedIds); onSaved(); onClose() }
-    finally { setLoading(false) }
+    setLoading(true); setError('')
+    try {
+      if (USE_MOCK) {
+        await mockSystemService.assignRolePermissions(String(role.id), selectedIds.map(String))
+      } else {
+        await apiSystemService.assignRolePermissions(role.id as number, selectedIds as number[])
+      }
+      onSaved(); onClose()
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : '保存失败')
+    } finally { setLoading(false) }
   }
 
   if (!open) return null
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
-      <Card className="w-full max-w-sm shadow-2xl">
-        <CardHeader><CardTitle>分配权限 — {role?.name}</CardTitle></CardHeader>
+      <Card className="w-full max-w-2xl shadow-2xl">
+        <CardHeader>
+          <CardTitle className="flex items-center justify-between">
+            <span>分配权限 — {role?.name}</span>
+            <span className="text-sm font-normal text-muted-foreground">已选 {selectedIds.length} 项</span>
+          </CardTitle>
+        </CardHeader>
         <CardContent>
-          <div className="space-y-2 max-h-72 overflow-y-auto mb-4">
-            {allPerms.length === 0 && <p className="text-sm text-muted-foreground">暂无权限数据</p>}
-            {allPerms.map(p => (
-              <label key={p.id} className="flex items-center gap-2 cursor-pointer">
-                <input type="checkbox" checked={selectedIds.includes(p.id)} onChange={() => toggle(p.id)} />
-                <span className="text-sm">{p.name}</span>
-                <span className="text-xs text-muted-foreground">({p.code})</span>
-              </label>
-            ))}
+          <div className="relative mb-3">
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <Input placeholder="搜索权限编码、名称..." value={keyword}
+              onChange={e => setKeyword(e.target.value)} className="pl-9" />
           </div>
-          <div className="flex justify-end gap-2">
+          {loading && allPerms.length === 0 ? (
+            <p className="text-sm text-muted-foreground py-6 text-center">加载中...</p>
+          ) : filtered.length === 0 ? (
+            <p className="text-sm text-muted-foreground py-6 text-center">暂无匹配权限</p>
+          ) : (
+            <div className="max-h-80 overflow-y-auto space-y-3 pr-1">
+              {groups.map(group => {
+                const ids = group.perms.map(p => p.id)
+                const allSelected = ids.every(id => selectedIds.includes(id))
+                return (
+                  <div key={group.key} className="border rounded-lg p-3">
+                    <label className="flex items-center gap-2 font-medium text-sm mb-2 cursor-pointer">
+                      <input type="checkbox" checked={allSelected} onChange={() => toggleGroup(group.perms)} />
+                      {group.label}
+                      <span className="text-xs font-normal text-muted-foreground">({group.perms.length})</span>
+                    </label>
+                    <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 pl-1">
+                      {group.perms.map(p => (
+                        <label key={p.id} className="flex items-center gap-2 cursor-pointer">
+                          <input type="checkbox" checked={selectedIds.includes(p.id)} onChange={() => toggle(p.id)} />
+                          <span className="text-sm">{p.name}</span>
+                          <span className="text-xs text-muted-foreground">({p.code})</span>
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          )}
+          {error && <p className="text-sm text-red-500 mt-3">{error}</p>}
+          <div className="flex justify-end gap-2 mt-4">
             <Button variant="outline" onClick={onClose} disabled={loading}>取消</Button>
             <Button onClick={handleSave} disabled={loading}>{loading ? '保存中...' : '保存'}</Button>
           </div>
@@ -160,6 +268,12 @@ function AssignPermissionsDialog({ open, role, onClose, onSaved }: {
 
 // ---- 主页面 ----
 export default function SystemRoles() {
+  const { hasPermission } = useAuth()
+  const canCreate = hasPermission('role:create')
+  const canUpdate = hasPermission('role:update')
+  const canDelete = hasPermission('role:delete')
+  const canAssign = hasPermission('role:assign_permission') && hasPermission('permission:list')
+
   const [roles, setRoles] = useState<RoleRow[]>([])
   const [total, setTotal] = useState(0)
   const [loading, setLoading] = useState(true)
@@ -194,7 +308,7 @@ export default function SystemRoles() {
   const handleSearch = (v: string) => { setSearch(v); setPage(1) }
 
   const handleDelete = async () => {
-    if (!deleteTarget) return
+    if (!deleteTarget || deleteTarget.isBuiltin) return
     try {
       if (USE_MOCK) await mockSystemService.deleteRole(String(deleteTarget.id))
       else await apiSystemService.deleteRole(deleteTarget.id as number)
@@ -210,9 +324,11 @@ export default function SystemRoles() {
           <h1 className="text-3xl font-bold">角色管理</h1>
           <p className="text-muted-foreground mt-1">管理系统角色和权限分配</p>
         </div>
-        <Button onClick={() => { setEditRole(null); setFormOpen(true) }}>
-          <Plus className="h-4 w-4 mr-2" />创建角色
-        </Button>
+        {canCreate && (
+          <Button onClick={() => { setEditRole(null); setFormOpen(true) }}>
+            <Plus className="h-4 w-4 mr-2" />创建角色
+          </Button>
+        )}
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
@@ -241,11 +357,11 @@ export default function SystemRoles() {
             <TableHeader>
               <TableRow>
                 <TableHead className="w-16">ID</TableHead>
-                <TableHead className="w-32">编码</TableHead>
+                <TableHead className="w-36">编码</TableHead>
                 <TableHead>名称</TableHead>
                 <TableHead>描述</TableHead>
                 <TableHead className="w-20">权限数</TableHead>
-                <TableHead className="w-36">操作</TableHead>
+                <TableHead className="w-48">操作</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -256,26 +372,37 @@ export default function SystemRoles() {
               ) : roles.map(r => (
                 <TableRow key={r.id}>
                   <TableCell className="text-muted-foreground text-sm">{r.id}</TableCell>
-                  <TableCell><Badge variant="outline">{r.code}</Badge></TableCell>
+                  <TableCell>
+                    <Badge variant="outline">{r.code}</Badge>
+                    {r.isBuiltin && (
+                      <Badge variant="secondary" className="ml-1" title="内置角色不可删除">内置</Badge>
+                    )}
+                  </TableCell>
                   <TableCell className="font-medium">{r.name}</TableCell>
                   <TableCell className="text-muted-foreground text-sm">{r.description || '-'}</TableCell>
                   <TableCell>{r.permissions.length}</TableCell>
                   <TableCell>
                     <div className="flex items-center gap-1">
-                      <Button variant="ghost" size="sm" title="编辑"
-                        onClick={() => { setEditRole(r); setFormOpen(true) }}>
-                        <Edit className="h-4 w-4" />
-                      </Button>
-                      {!USE_MOCK && (
+                      {canUpdate && (
+                        <Button variant="ghost" size="sm" title="编辑"
+                          onClick={() => { setEditRole(r); setFormOpen(true) }}>
+                          <Edit className="h-4 w-4" />
+                        </Button>
+                      )}
+                      {canAssign && (
                         <Button variant="ghost" size="sm" title="分配权限"
                           onClick={() => { setAssignRole(r); setAssignOpen(true) }}>
                           分配权限
                         </Button>
                       )}
-                      <Button variant="ghost" size="sm" title="删除"
-                        onClick={() => { setDeleteTarget(r); setDeleteOpen(true) }}>
-                        <Trash2 className="h-4 w-4 text-red-500" />
-                      </Button>
+                      {r.isBuiltin ? (
+                        <span className="text-xs text-muted-foreground" title="内置角色不可删除">内置不可删除</span>
+                      ) : canDelete ? (
+                        <Button variant="ghost" size="sm" title="删除"
+                          onClick={() => { setDeleteTarget(r); setDeleteOpen(true) }}>
+                          <Trash2 className="h-4 w-4 text-red-500" />
+                        </Button>
+                      ) : null}
                     </div>
                   </TableCell>
                 </TableRow>
