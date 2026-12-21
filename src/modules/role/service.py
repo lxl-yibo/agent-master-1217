@@ -1,10 +1,11 @@
-from src.core.exceptions import BizException
-from src.modules.role.schema import RoleUpdate
-from src.modules.role.model import Role
-from src.modules.role.schema import RoleCreate
-from src.modules.permission.repository import PermissionRepository
-from src.modules.role.repository import RoleRepository
 from sqlalchemy.ext.asyncio import AsyncSession
+
+from src.core.exceptions import BizException
+from src.core.permission_catalog import BUILTIN_ROLE_CODES
+from src.modules.permission.repository import PermissionRepository
+from src.modules.role.model import Role
+from src.modules.role.repository import RoleRepository
+from src.modules.role.schema import RoleCreate, RoleUpdate
 
 
 class RoleService:
@@ -16,7 +17,7 @@ class RoleService:
         # 检查 code 是否已存在
         role = await self.repo.get_by_code(data.code)
         if role:
-            raise BizException(f"角色 {data.code}-{data.name} 已经存在")
+            raise BizException(code=400, message=f"角色编码 {data.code} 已存在")
 
         role = Role(**data.model_dump())
         role = await self.repo.create(role)
@@ -26,39 +27,41 @@ class RoleService:
         # 查不到抛异常
         role = await self.repo.get_by_id(role_id)
         if not role:
-            raise BizException(f"角色 {role_id} 不存在")
+            raise BizException(code=404, message=f"角色 {role_id} 不存在")
         return role
 
     async def list_roles(self) -> list[Role]:
         roles = await self.repo.get_all()
-        return roles
+        return list(roles)
 
     async def update_role(self, role_id: int, data: RoleUpdate) -> Role:
         # 查不到抛异常
         role = await self.get_role(role_id)
-        if not role:
-            raise BizException(f"角色 {role_id} 不存在")
         role.name = data.name or role.name
         role.description = data.description or role.description
         role = await self.repo.update(role)
         return role
 
     async def delete_role(self, role_id: int) -> None:
+        role = await self.get_role(role_id)
+        # 内置角色 admin / operator 禁止删除，数据库无变更
+        if role.code in BUILTIN_ROLE_CODES:
+            raise BizException(code=400, message=f"内置角色 {role.code} 不可删除")
+        # 显式清理关联表（不依赖 SQLite 外键级联）
+        await self.repo.clear_user_roles(role_id)
+        await self.repo.clear_role_permissions(role_id)
         await self.repo.delete_by_id(role_id)
-        return None
 
     async def assign_permissions(self, role_id: int, permission_ids: list[int]) -> Role:
-        # 这是本节的重点方法！
         # 1. 查找角色，不存在抛异常
         role = await self.get_role(role_id)
-        if not role:
-            raise BizException(f"角色 {role_id} 不存在")
-        # 2. 根据 permission_ids 批量查询 Permission 对象
-        permission_list = await self.permission_repo.get_by_ids(permission_ids)
+        # 2. 去重后批量查询 Permission 对象
+        unique_ids = list(dict.fromkeys(permission_ids))
+        permission_list = await self.permission_repo.get_by_ids(unique_ids)
 
-        # 3. 校验：如果查到的数量 != 传入的数量，说明有无效 ID，抛异常
-        if len(permission_list) != len(permission_ids):
-            raise BizException(f"权限 ID 列表中包含无效 ID")
+        # 3. 校验：如果查到的数量 != 传入的数量，说明有无效 ID，整体失败不做部分成功
+        if len(permission_list) != len(unique_ids):
+            raise BizException(code=40003, message="有部分权限不存在")
 
         # 4. 直接替换角色的权限列表：role.permissions = permission_list
         role.permissions = permission_list

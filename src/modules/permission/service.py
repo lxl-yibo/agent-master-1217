@@ -1,15 +1,19 @@
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.modules.permission.schema import PermissionUpdate
-from src.core.exceptions import ERR_PERM_NOT_FOUND, ERR_PERM_NOT_FOUND_MSG
-from src.core.exceptions import BizException
+from src.core.exceptions import (
+    BizException,
+    ERR_PERM_NOT_FOUND,
+    ERR_PERM_NOT_FOUND_MSG,
+)
+from src.core.permission_catalog import get_builtin_permission_codes
 from src.modules.permission.model import Permission
 from src.modules.permission.repository import PermissionRepository
-from src.modules.permission.schema import PermissionCreate
+from src.modules.permission.schema import PermissionCreate, PermissionUpdate
 
 
 class PermissionService:
-    def __init__(self,db: AsyncSession) -> None:
+    def __init__(self, db: AsyncSession) -> None:
+        self.db = db
         self.repo = PermissionRepository(db)
 
     async def create_permission(self, data: PermissionCreate) -> Permission:
@@ -19,13 +23,13 @@ class PermissionService:
             raise BizException(code=30001, message="权限码已存在")
 
         # 2. 创建 Permission 对象
-        perm = Permission(code=data.code,name=data.name,description=data.description)
-        # 3. 调用 repo.create() 保存； 数据库保存后，perm对象中还会有 id 字段
+        perm = Permission(code=data.code, name=data.name, description=data.description)
+        # 3. 调用 repo.create() 保存；数据库保存后，perm 对象中还会有 id 字段
         await self.repo.create(perm)
         return perm
 
     async def get_permission(self, permission_id: int) -> Permission:
-        # 查不到抛 BizException(code=404)
+        # 查不到抛 BizException
         perm = await self.repo.get_by_id(permission_id)
         if not perm:
             raise BizException(code=ERR_PERM_NOT_FOUND, message=ERR_PERM_NOT_FOUND_MSG)
@@ -35,14 +39,13 @@ class PermissionService:
     async def list_permissions(self) -> list[Permission]:
         # 调用 repo.get_all()
         perms = await self.repo.get_all()
-        return perms
-
+        return list(perms)
 
     async def update_permission(self, permission_id: int, data: PermissionUpdate) -> Permission:
         # 1. 查找权限，不存在抛异常
         perm = await self.get_permission(permission_id)
 
-        # 2. 只更新 data 中非 None 的字段
+        # 2. 只更新 data 中非 None 的字段（内置权限的 name/description 允许编辑）
         if data.name:
             perm.name = data.name
         if data.description:
@@ -51,15 +54,16 @@ class PermissionService:
         # 3. 调用 repo.update()
         return await self.repo.update(perm)
 
-
     async def delete_permission(self, permission_id: int) -> None:
-        # # 1. 查找权限，不存在抛异常
-        # perm = await self.get_permission(permission_id)
-        #
-        # # 2. 调用 repo.delete()
-        # await self.repo.delete(perm)
-        # 直接删除
-        #
+        # 1. 查找权限，不存在抛异常
+        perm = await self.get_permission(permission_id)
+
+        # 2. 内置权限点禁止删除，数据库无变更
+        if perm.code in get_builtin_permission_codes():
+            raise BizException(code=400, message=f"内置权限 {perm.code} 不可删除")
+
+        # 3. 显式清理 role_permissions 关联后删除权限
+        await self.repo.clear_role_permissions(permission_id)
         await self.repo.delete_by_id(permission_id)
 
     async def search_page(self, offset: int,

@@ -6,6 +6,7 @@
 # }
 from pydantic import BaseModel, Field
 
+
 class LoginRequest(BaseModel):
     username: str
     password: str
@@ -16,3 +17,24 @@ class LoginRequest(BaseModel):
 class TokenResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"
+
+
+class RoleBrief(BaseModel):
+    """当前用户角色简要信息（/auth/me 使用）。"""
+
+    id: int
+    code: str
+    name: str
+    model_config = {"from_attributes": True}
+
+
+class MeResponse(BaseModel):
+    """GET /auth/me 响应数据。"""
+
+    id: int
+    username: str
+    email: str
+    is_active: bool
+    is_superuser: bool
+    roles: list[RoleBrief] = Field(default_factory=list)
+    permissions: list[str] = Field(default_factory=list)

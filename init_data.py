@@ -1,8 +1,15 @@
 import asyncio
 from datetime import datetime
-from sqlalchemy import func, select, insert as sa_insert
+from sqlalchemy import delete, func, select, insert as sa_insert
 
 from src.core.base_model import Base
+from src.core.permission_catalog import (
+    BUILTIN_ROLE_CODES,
+    DEPRECATED_PERMISSION_CODES,
+    OPERATOR_READONLY_PERMISSIONS,
+    PERMISSION_CATALOG,
+    get_builtin_permission_codes,
+)
 from src.infra.database import AsyncSessionLocal, engine
 from src.modules.user.model import User, user_roles
 from src.modules.role.model import Role, role_permissions
@@ -26,21 +33,6 @@ import src.modules.agent.model  # noqa: F401
 ROLE_DEFS = [
     ("admin", "管理员", "系统管理员,拥有全部权限"),
     ("operator", "运营人员", "日常业务操作人员"),
-]
-
-PERM_DEFS = [
-    ("user:list", "查看用户", "用户列表与详情查询"),
-    ("user:create", "创建用户", ""),
-    ("user:update", "修改用户", ""),
-    ("user:delete", "删除用户", ""),
-    ("role:list", "查看角色", ""),
-    ("role:assign", "分配角色", ""),
-    ("permission:list", "查看权限", ""),
-    ("agent:*", "Agent管理", "Agent 的增删改查与版本管理"),
-    ("model:*", "模型管理", ""),
-    ("prompt:*", "Prompt管理", ""),
-    ("knowledge:*", "知识库管理", ""),
-    ("tool:*", "工具管理", ""),
 ]
 
 ADMIN_CREDENTIALS = ("admin", "123456", "admin@example.com")
@@ -455,42 +447,157 @@ async def _count(db, model) -> int:
     return (await db.execute(select(func.count()).select_from(model))).scalar() or 0
 
 
-async def seed_auth(db) -> None:
-    """初始化用户/角色/权限"""
-    if await _count(db, User):
-        return
-    roles: dict[str, Role] = {}
-    for code, name, desc in ROLE_DEFS:
-        role = Role(code=code, name=name, description=desc)
-        db.add(role)
-        roles[code] = role
-    await db.flush()
+async def sync_permissions_and_roles(session) -> None:
+    """幂等同步权限目录与内置角色（admin/operator）及默认管理员用户。
 
-    for code, name, desc in PERM_DEFS:
-        db.add(Permission(code=code, name=name, description=desc or None))
-    await db.flush()
+    - upsert 69 个内置权限点（已存在则更新 name/description）；
+    - 清理 7 个废弃通配/旧权限码（先删除 role_permissions 关联）；
+    - 内置角色不存在则创建，不覆盖自定义角色；
+    - admin 角色绑定全部 69 个内置权限点，operator 绑定 18 个只读权限点；
+    - admin 用户不存在才创建，不重复创建。
+    """
+    # 1. upsert 权限目录
+    existing_perms = (await session.execute(select(Permission))).scalars().all()
+    existing_by_code = {perm.code: perm for perm in existing_perms}
+    for perm_def in PERMISSION_CATALOG:
+        existing = existing_by_code.get(perm_def.code)
+        if existing:
+            existing.name = perm_def.name
+            existing.description = perm_def.description
+        else:
+            session.add(
+                Permission(
+                    code=perm_def.code,
+                    name=perm_def.name,
+                    description=perm_def.description,
+                )
+            )
+    await session.flush()
 
-    viewer_perms = {"user:list", "role:list", "permission:list"}
-    perm_rows = (await db.execute(select(Permission.code, Permission.id))).all()
-    perm_id_map = {row[0]: row[1] for row in perm_rows}
-    for code, name, _ in ROLE_DEFS:
-        rid = roles[code].id
-        for pcode, _, _ in PERM_DEFS:
-            if code == "admin" or pcode in viewer_perms:
-                pid = perm_id_map[pcode]
-                await db.execute(sa_insert(role_permissions).values(role_id=rid, permission_id=pid))
-
-    username, password, email = ADMIN_CREDENTIALS
-    admin_user = User(
-        username=username,
-        email=email,
-        hashed_password=hash_password(password),
-        is_superuser=True,
+    # 2. 清理废弃权限码（先删 role_permissions 关联，再删权限记录）
+    deprecated_ids = list(
+        (
+            await session.execute(
+                select(Permission.id).where(Permission.code.in_(DEPRECATED_PERMISSION_CODES))
+            )
+        )
+        .scalars()
+        .all()
     )
-    db.add(admin_user)
-    await db.flush()
-    await db.execute(sa_insert(user_roles).values(user_id=admin_user.id, role_id=roles["admin"].id))
-    print(f"[auth] 创建用户 [{username}/{password}], 角色 {len(ROLE_DEFS)}, 权限 {len(PERM_DEFS)}")
+    if deprecated_ids:
+        await session.execute(
+            delete(role_permissions).where(
+                role_permissions.c.permission_id.in_(deprecated_ids)
+            )
+        )
+        await session.execute(delete(Permission).where(Permission.id.in_(deprecated_ids)))
+        await session.flush()
+
+    # 3. 内置角色不存在则创建（不覆盖自定义角色，也不覆盖已有内置角色名称/描述）
+    existing_roles = (
+        (
+            await session.execute(
+                select(Role).where(Role.code.in_(list(BUILTIN_ROLE_CODES)))
+            )
+        )
+        .scalars()
+        .all()
+    )
+    roles_by_code: dict[str, Role] = {role.code: role for role in existing_roles}
+    for code, name, desc in ROLE_DEFS:
+        if code not in roles_by_code:
+            role = Role(code=code, name=name, description=desc)
+            session.add(role)
+            roles_by_code[code] = role
+    await session.flush()
+
+    # 4. 同步内置角色权限关联（admin 全量 69，operator 只读 18）
+    perm_rows = (await session.execute(select(Permission.code, Permission.id))).all()
+    perm_id_map: dict[str, int] = {row[0]: row[1] for row in perm_rows}
+
+    desired_by_role: dict[str, set[int]] = {
+        "admin": {
+            perm_id_map[code]
+            for code in get_builtin_permission_codes()
+            if code in perm_id_map
+        },
+        "operator": {
+            perm_id_map[code]
+            for code in OPERATOR_READONLY_PERMISSIONS
+            if code in perm_id_map
+        },
+    }
+    for role_code, desired_ids in desired_by_role.items():
+        role = roles_by_code[role_code]
+        existing_ids = set(
+            (
+                await session.execute(
+                    select(role_permissions.c.permission_id).where(
+                        role_permissions.c.role_id == role.id
+                    )
+                )
+            )
+            .scalars()
+            .all()
+        )
+        to_remove = existing_ids - desired_ids
+        to_add = desired_ids - existing_ids
+        if to_remove:
+            await session.execute(
+                delete(role_permissions).where(
+                    role_permissions.c.role_id == role.id,
+                    role_permissions.c.permission_id.in_(to_remove),
+                )
+            )
+        if to_add:
+            await session.execute(
+                sa_insert(role_permissions),
+                [
+                    {"role_id": role.id, "permission_id": permission_id}
+                    for permission_id in sorted(to_add)
+                ],
+            )
+    await session.flush()
+
+    # 5. admin 用户不存在才创建，并确保其绑定 admin 角色
+    admin_username, admin_password, admin_email = ADMIN_CREDENTIALS
+    admin_user = (
+        await session.execute(select(User).where(User.username == admin_username))
+    ).scalar_one_or_none()
+    if admin_user is None:
+        admin_user = User(
+            username=admin_username,
+            email=admin_email,
+            hashed_password=hash_password(admin_password),
+            is_superuser=True,
+            is_active=True,
+        )
+        session.add(admin_user)
+        await session.flush()
+        print(f"[auth] 创建默认管理员用户 [{admin_username}]")
+
+    admin_role_id = roles_by_code["admin"].id
+    admin_link = (
+        await session.execute(
+            select(user_roles.c.user_id).where(
+                user_roles.c.user_id == admin_user.id,
+                user_roles.c.role_id == admin_role_id,
+            )
+        )
+    ).first()
+    if admin_link is None:
+        await session.execute(
+            sa_insert(user_roles).values(user_id=admin_user.id, role_id=admin_role_id)
+        )
+    await session.flush()
+
+
+async def seed_auth(db) -> None:
+    """初始化/同步用户、角色、权限（幂等；已有用户时仍执行权限同步）。"""
+    await sync_permissions_and_roles(db)
+    print(
+        f"[auth] 权限同步完成: 角色 {len(ROLE_DEFS)}, 权限 {len(PERMISSION_CATALOG)}"
+    )
 
 
 async def seed_providers_and_models(db) -> None:

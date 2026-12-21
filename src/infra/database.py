@@ -1,4 +1,7 @@
+from typing import Any
+
 from src.core.config import get_settings
+from sqlalchemy import event
 from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker, AsyncSession
 
 settings = get_settings()
@@ -14,6 +17,19 @@ engine = create_async_engine(
     pool_pre_ping=True, # 连接池在获取连接时，会先测试连接是否可用
 
 )
+
+if engine.dialect.name == "sqlite":
+    @event.listens_for(engine.sync_engine, "connect")
+    def _enable_sqlite_foreign_keys(
+        dbapi_connection: Any, connection_record: Any
+    ) -> None:
+        """SQLite 连接开启外键约束作为兜底（业务代码仍显式清理关联表）。"""
+        cursor = dbapi_connection.cursor()
+        try:
+            cursor.execute("PRAGMA foreign_keys=ON")
+        finally:
+            cursor.close()
+
 
 
 # 2. 创建会话工厂
