@@ -173,7 +173,7 @@ npm run build     # tsc -b && vite build 构建成功
 | F-06 | 403 不退出登录并提示无权限 | `api-client.test.ts` 403 用例、`model-test-page.test.tsx` 403 用例 | 通过 |
 | F-07 | 401 清理登录态跳转 `/login` | `api-client.test.ts` 401 用例、`model-test-page.test.tsx` 401 用例 | 通过 |
 | F-08 | 退出登录清理本地并跳转登录 | `auth-context.test.tsx` logout 用例、`permissions.test.ts` Mock logout 用例 | 通过 |
-| F-09 | Mock 模式权限逻辑生效 | `app/.env.test` 启用 Mock，全部 62 个用例在 Mock 模式下执行通过 | 通过 |
+| F-09 | Mock 模式权限逻辑生效 | `app/.env.test` 启用 Mock，58 个 Mock 模式用例 + 4 个真实模式降级用例全部通过 | 通过 |
 | F-10 | `npm run build`、`npm run lint` 通过 | 构建成功；lint 0 errors（仅历史 Hook 依赖 warning） | 通过 |
 
 补充核对计划验收项：
