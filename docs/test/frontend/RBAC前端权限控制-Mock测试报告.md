@@ -20,7 +20,7 @@
 6. **RBAC 系统管理页**：用户/角色/权限管理页按钮级显隐、内置角色/内置权限保护、当前登录用户行隐藏删除提示、Mock CRUD 持久化与关联清理。
 7. **业务页面按钮与入口权限**：Agent、Prompt、知识库等页面操作按钮显隐、列表编辑按钮与路由所需权限条件一致、只读用户仅列表权限时标题/行不可点击且无查看入口。
 8. **工作台权限控制**：快捷新建入口按创建权限显隐、无 `agent:list` 隐藏 Agent 排行榜、真实模式不调用不存在的 `/dashboard/*` 接口。
-9. **真实模式占位降级**：数据统计与对话日志模块在真实模式展示空态占位、不发起不存在的后端请求。
+9. **真实模式占位降级**：数据统计、对话日志模块以及系统管理 4 个占位页（API 密钥/审计日志/告警/系统配置）在真实模式展示空态占位、不发起不存在的后端请求。
 10. **登录页衔接**：登录成功后刷新权限并返回原目标路径、已登录自动跳转、验证码错误拦截。
 11. **模型测试页直接 fetch 鉴权适配**：使用 `tokenStorage.get()` 与 `API_BASE`，403 不登出、401 清理并跳转登录。
 
@@ -190,7 +190,7 @@ npm run build     # tsc -b && vite build 构建成功
 4. **Mock RBAC 增改一致性**：`createUser`/`updateUser`/`createRole`/`updateRole` 写入/更新内存数组；角色编辑正确更新 `displayName`；删除自定义权限时清理角色权限关联。
 5. **真实模式占位模块降级**：数据统计（用量/费用/评估）与对话日志（列表/详情）在真实模式直接渲染「功能即将上线」空态占位，不调用后端不存在的 analytics/conversation 接口，避免 404 后永久停留在「加载中」。
 6. **Blob 导出路径修复**：`ApiClient` 支持 `responseType: 'blob'`，并保持 401/403 统一处理；`analytics.exportReport` 与 `conversation.exportConversation` 使用该能力。
-7. **Vitest 跨 Shell 稳定性**：`app/vitest.config.ts` 增加 `pool: 'vmThreads'`，修复 Git Bash 环境下 `Vitest failed to find the current suite` 问题，实测 `npm test` 10 文件 / 61 用例通过。
+7. **Vitest 跨 Shell 稳定性**：`app/vitest.config.ts` 增加 `pool: 'vmThreads'`，修复 Git Bash 环境下 `Vitest failed to find the current suite` 问题，实测 `npm test` 10 文件 / 62 用例通过。
 8. **仓库原有 TypeScript 构建错误**：原始仓库存在 165 条 `tsc` 错误（`mock/data/conversations.ts`、`mock/data/analytics.ts`、`mock/data/system.ts`、`services/types/*` 等类型与页面/数据不一致），已统一对齐类型与 Mock 数据，`npm run build` 通过。
 9. **仓库原有 ESLint 错误**：修复 45 条 error（`no-explicit-any`、未使用变量/导入、shadcn UI 文件的 `react-refresh/only-export-components`、侧边栏渲染期随机数等），`npm run lint` 0 errors。
 10. **Mock 权限数据与后端不一致**：原 Mock 权限数据仅 25 项旧编码，已更新为与后端一致的 69 项内置权限点；角色权限同步为 69 项/新权限码。
