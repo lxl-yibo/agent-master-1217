@@ -16,6 +16,7 @@ import { KnowledgeList, KnowledgeCreate, KnowledgeDetail, KnowledgeDocuments, Kn
 import { ToolList, ToolCreate, ToolDetail } from './pages/tool'
 import { ConversationList, ConversationDetail } from './pages/conversation'
 import { AnalyticsUsage, AnalyticsCosts, AnalyticsEvaluation } from './pages/analytics'
+import { AssistantChat } from './pages/assistant'
 import { SystemUsers, SystemRoles, SystemPermissions, SystemApiKeys, SystemAudit, SystemAlerts, SystemSettings } from './pages/system'
 
 function App() {
@@ -30,6 +31,9 @@ function App() {
           {/* Main App Routes - Inside DashboardLayout, protected by AuthGuard */}
           <Route path="/" element={<AuthGuard><DashboardLayout /></AuthGuard>}>
             <Route index element={<Dashboard />} />
+
+            {/* Assistant Routes */}
+            <Route path="assistant" element={<PermissionGuard permissions={['assistant:chat']}><AssistantChat /></PermissionGuard>} />
 
             {/* User Routes */}
             <Route path="profile" element={<Profile />} />

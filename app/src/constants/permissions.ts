@@ -10,7 +10,7 @@ export interface PermissionModule {
   permissions: PermissionDef[]
 }
 
-// 与后端 src/core/permission_catalog.py 保持一致的 69 个内置权限点
+// 与后端 src/core/permission_catalog.py 保持一致的 70 个内置权限点
 export const PERMISSION_MODULES: PermissionModule[] = [
   {
     key: 'agent',
@@ -127,6 +127,13 @@ export const PERMISSION_MODULES: PermissionModule[] = [
       { code: 'permission:create', name: '创建权限', description: '新建权限点' },
       { code: 'permission:update', name: '编辑权限', description: '更新权限名称/描述' },
       { code: 'permission:delete', name: '删除权限', description: '删除权限点' },
+    ],
+  },
+  {
+    key: 'assistant',
+    label: '智能助手',
+    permissions: [
+      { code: 'assistant:chat', name: '使用智能助手', description: '进入智能助手并发送对话' },
     ],
   },
   {

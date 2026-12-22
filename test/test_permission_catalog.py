@@ -7,10 +7,10 @@ from src.core.permission_catalog import (
 )
 
 
-def test_catalog_has_69_unique_codes():
+def test_catalog_has_70_unique_codes():
     codes = [item.code for item in PERMISSION_CATALOG]
-    assert len(PERMISSION_CATALOG) == 69
-    assert len(set(codes)) == 69
+    assert len(PERMISSION_CATALOG) == 70
+    assert len(set(codes)) == 70
     assert all(item.name for item in PERMISSION_CATALOG)
     assert all(item.description for item in PERMISSION_CATALOG)
 
@@ -44,6 +44,7 @@ def test_catalog_group_counts_and_order():
         "alert:list",
         "system_setting:read",
     ]
+    assert codes[-7] == "assistant:chat"
     assert "knowledge:retrieval_test" in codes
     assert "user:assign_role" in codes
     assert "role:assign_permission" in codes

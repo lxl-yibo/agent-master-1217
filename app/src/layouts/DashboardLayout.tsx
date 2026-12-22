@@ -8,6 +8,7 @@ import {
   Brain,
   Wrench,
   MessageSquare,
+  Sparkles,
   BarChart3,
   ChevronRight,
   ChevronDown,
@@ -42,6 +43,7 @@ interface SystemMenuItem {
 
 const ALL_MENU_ITEMS: MenuItem[] = [
   { path: '/', icon: LayoutDashboard, label: '工作台' },
+  { path: '/assistant', icon: Sparkles, label: '智能助手', permission: 'assistant:chat' },
   { path: '/agents', icon: Bot, label: 'Agent管理', permission: 'agent:list' },
   { path: '/models', icon: Brain, label: '模型管理', permission: 'model:list' },
   { path: '/prompts', icon: FileText, label: 'Prompt管理', permission: 'prompt:list' },

@@ -1,6 +1,6 @@
 """RBAC 权限目录单一数据源。
 
-集中定义 69 个内置权限点、内置角色编码、运营人员只读权限集合与
+集中定义 70 个内置权限点、内置角色编码、运营人员只读权限集合与
 已废弃权限码，供鉴权依赖与初始化同步逻辑复用。
 """
 
@@ -15,7 +15,7 @@ class PermissionDef(NamedTuple):
     description: str
 
 
-# 按 PRD §4.3.2 顺序与分组排列的 69 个内置权限点
+# 按 PRD §4.3.2 顺序与分组排列的 70 个内置权限点
 PERMISSION_CATALOG: tuple[PermissionDef, ...] = (
     # Agent（9）
     PermissionDef("agent:list", "查看Agent列表", "Agent 分页列表"),
@@ -89,6 +89,8 @@ PERMISSION_CATALOG: tuple[PermissionDef, ...] = (
     PermissionDef("permission:create", "创建权限", "新建权限点"),
     PermissionDef("permission:update", "编辑权限", "更新权限名称/描述"),
     PermissionDef("permission:delete", "删除权限", "删除权限点"),
+    # 智能助手 Assistant（1）
+    PermissionDef("assistant:chat", "使用智能助手", "进入智能助手并发送对话"),
     # 前端页面级权限（6，对应后端接口待实现模块）
     PermissionDef("conversation:list", "查看对话日志", "控制对话日志菜单与页面"),
     PermissionDef("analytics:view", "查看数据统计", "控制数据统计菜单与页面"),

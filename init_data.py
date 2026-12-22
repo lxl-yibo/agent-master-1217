@@ -1,4 +1,5 @@
 import asyncio
+import sys
 from datetime import datetime
 from sqlalchemy import delete, func, select, insert as sa_insert
 
@@ -701,18 +702,28 @@ async def seed_agents(db) -> None:
     print(f"[agent] 创建 Agent {len(AGENT_DEFS)} 个")
 
 
-async def main() -> None:
+async def main(sync_auth_only: bool = False) -> None:
+    """初始化数据。
+
+    - 默认：同步 RBAC 权限目录/内置角色，并补齐演示数据；
+    - sync_auth_only=True（`--auth-only`）：仅同步权限目录与内置角色，
+      供 bootstrap_db.py 在存量数据库上补齐鉴权数据，不触碰业务演示数据。
+    """
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
 
     async with AsyncSessionLocal() as db:
         await seed_auth(db)
-        await seed_providers_and_models(db)
-        await seed_prompts(db)
-        await seed_knowledge(db)
-        await seed_tools(db)
-        await seed_agents(db)
+        if not sync_auth_only:
+            await seed_providers_and_models(db)
+            await seed_prompts(db)
+            await seed_knowledge(db)
+            await seed_tools(db)
+            await seed_agents(db)
         await db.commit()
+
+    if sync_auth_only:
+        return
 
     # 统计汇总
     async with AsyncSessionLocal() as db:
@@ -734,4 +745,4 @@ async def main() -> None:
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    asyncio.run(main(sync_auth_only="--auth-only" in sys.argv))

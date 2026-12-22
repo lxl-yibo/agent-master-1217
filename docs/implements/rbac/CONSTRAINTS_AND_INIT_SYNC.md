@@ -122,7 +122,7 @@ JSONResponse(
 | 禁止删除 | `RoleService.delete_role` 在 `get_role` 之后判断 `role.code in BUILTIN_ROLE_CODES`，命中抛 `BizException(code=400, message=f"内置角色 {role.code} 不可删除")`，删除与清理逻辑均不执行，数据库无变更 |
 | `code` 不可修改 | `RoleUpdate` 仅含 `name: str | None` 与 `description: str | None` |
 | 名称/描述可编辑 | `RoleService.update_role` 按非空值更新 `name`（`data.name or role.name`）与 `description`（`data.description or role.description`） |
-| 权限分配 | `PUT /roles/{role_id}/permissions` 未对内置角色做额外拦截；但重新执行 `init_data.py` 同步时会把内置角色权限恢复为基线（admin 69 项、operator 18 项） |
+| 权限分配 | `PUT /roles/{role_id}/permissions` 未对内置角色做额外拦截；但重新执行 `init_data.py` 同步时会把内置角色权限恢复为基线（admin 70 项、operator 18 项） |
 | 删除关联清理 | 仅对非内置角色执行：`clear_user_roles(role_id)` → `clear_role_permissions(role_id)` → `delete_by_id(role_id)` |
 | 删除成功响应 | `ResponseSchema[None](data=None)` → `{"code": 200, "message": "success", "data": null}` |
 
@@ -130,7 +130,7 @@ JSONResponse(
 
 | 约束 | 实现 |
 |------|------|
-| 内置权限范围 | `get_builtin_permission_codes()`，即 `PERMISSION_CATALOG` 中 69 个权限码 |
+| 内置权限范围 | `get_builtin_permission_codes()`，即 `PERMISSION_CATALOG` 中 70 个权限码 |
 | 禁止删除 | `PermissionService.delete_permission` 查询到权限后判断 `perm.code in get_builtin_permission_codes()`，命中抛 `BizException(code=400, message=f"内置权限 {perm.code} 不可删除")`，不执行关联清理与删除 |
 | `code` 不可修改 | `PermissionUpdate` 仅含 `name: str | None` 与 `description: str | None` |
 | 名称/描述可编辑 | `PermissionService.update_permission` 对 `if data.name:` / `if data.description:` 做非空更新；内置权限同样允许编辑，但再次执行同步时会被目录定义覆盖为新 `name`/`description` |
@@ -212,6 +212,7 @@ JSONResponse(
 ### 3.1 入口与执行顺序
 
 - 命令：`python init_data.py`（使用项目虚拟环境解释器执行；脚本为异步 `asyncio.run(main())`）。
+- `--auth-only`：仅执行 `sync_permissions_and_roles` 权限同步与内置角色基线维护，跳过全部业务演示数据，供 `bootstrap_db.py` 在存量数据库上补齐鉴权数据。
 - `main()` 流程：
 
 ```mermaid
@@ -228,7 +229,7 @@ flowchart TD
     J --> K["统计各表数量并打印"]
 ```
 
-- `seed_auth(db)` 直接调用 `sync_permissions_and_roles(db)`，随后打印固定摘要：`[auth] 权限同步完成: 角色 2, 权限 69`（数字取自 `ROLE_DEFS` / `PERMISSION_CATALOG` 常量长度）。
+- `seed_auth(db)` 直接调用 `sync_permissions_and_roles(db)`，随后打印固定摘要：`[auth] 权限同步完成: 角色 2, 权限 70`（数字取自 `ROLE_DEFS` / `PERMISSION_CATALOG` 常量长度）。
 - **无论数据库是否已有用户，每次执行都会运行权限同步**；其余演示数据种子函数仅在对应表计数为 0 时写入（`seed_providers_and_models`、`seed_prompts`、`seed_knowledge`、`seed_tools`、`seed_agents`）。
 
 ### 3.2 内置角色与默认管理员定义
@@ -243,7 +244,7 @@ ADMIN_CREDENTIALS = ("admin", "123456", "admin@example.com")
 
 ### 3.3 `sync_permissions_and_roles(session)` 五步规则
 
-#### 步骤 1：upsert 69 个内置权限点
+#### 步骤 1：upsert 70 个内置权限点
 
 1. 查询 `Permission` 全部记录，按 `code` 建立映射；
 2. 遍历 `PERMISSION_CATALOG`：
@@ -271,7 +272,7 @@ ADMIN_CREDENTIALS = ("admin", "123456", "admin@example.com")
 
 1. 查询全部 `(Permission.code, Permission.id)` 建立映射；
 2. 计算目标集合：
-   - `admin`：全部内置权限码（69 项）对应的权限 ID；
+   - `admin`：全部内置权限码（70 项）对应的权限 ID；
    - `operator`：`OPERATOR_READONLY_PERMISSIONS`（18 项）对应的权限 ID；
 3. 对每个内置角色：
    - 查询当前 `role_permissions` 中该角色的 `permission_id` 集合 `existing_ids`；
@@ -297,18 +298,19 @@ ADMIN_CREDENTIALS = ("admin", "123456", "admin@example.com")
 
 | 数据对象 | 重复执行同步的行为 |
 |----------|--------------------|
-| 69 个内置权限点 | 按 `code` upsert；已存在仅更新 `name`/`description`，不重复插入 |
+| 70 个内置权限点 | 按 `code` upsert；已存在仅更新 `name`/`description`，不重复插入 |
 | 7 个废弃权限码 | 若存在则先删 `role_permissions` 关联再删权限记录；不存在则无操作 |
 | `admin` / `operator` 角色 | 不存在则创建；已存在保留原 `name`/`description`，不重复创建 |
-| 内置角色权限关联 | 按基线差量增删，结果恒为 admin=69、operator=18；重跑无重复 |
+| 内置角色权限关联 | 按基线差量增删，结果恒为 admin=70、operator=18；重跑无重复 |
 | 自定义角色 | 不创建、不删除、不修改其名称/描述/权限关联 |
-| 自定义权限 | 不删除、不修改；权限总数 = 69 + 自定义数量 |
+| 自定义权限 | 不删除、不修改；权限总数 = 70 + 自定义数量 |
 | `admin` 用户 | 不存在时创建；已存在不重复创建、不改动字段；确保 admin 角色关联存在 |
 
 ### 3.5 升级与变更流程
 
 - **新环境**：`python init_data.py` 完成建表、权限同步、内置角色、默认管理员与演示数据。
-- **已有环境升级**：再次执行 `python init_data.py`，幂等同步 69 项权限、清理废弃权限、恢复内置角色基线并确保默认管理员存在。
+- **一键启动**：`start.bat` 调用 `bootstrap_db.py`，在完成建库/迁移后自动执行 `python init_data.py --auth-only`，保证存量数据库的权限目录与内置角色基线与代码一致，不写入业务演示数据。
+- **已有环境升级**：再次执行 `python init_data.py`，幂等同步 70 项权限、清理废弃权限、恢复内置角色基线并确保默认管理员存在。
 - **权限目录升级**：修改 `src/core/permission_catalog.py` → 更新路由声明与 `test/test_api_permission_map.py` 期望映射 → 更新相关数量断言 → 执行 `python init_data.py` 同步。
 - **管理员密码提示**：默认管理员 `admin / 123456` 为演示凭据，已存在时同步不会重置密码。
 
@@ -316,5 +318,5 @@ ADMIN_CREDENTIALS = ("admin", "123456", "admin@example.com")
 
 | 测试用例 | 覆盖点 |
 |----------|--------|
-| `test/test_init_sync.py::test_sync_from_old_12_permissions_is_idempotent` | 从旧 12 项权限与内置角色出发连续同步两次：权限总数 69、7 个废弃码清除及其关联清理、admin 绑定 69 项、operator 绑定 18 项、自定义角色保留 `user:list` 且废弃 `agent:*` 关联被清理、不重复创建角色/admin 用户、`name`/`description` 以目录为准覆盖 |
+| `test/test_init_sync.py::test_sync_from_old_12_permissions_is_idempotent` | 从旧 12 项权限与内置角色出发连续同步两次：权限总数 70、7 个废弃码清除及其关联清理、admin 绑定 70 项、operator 绑定 18 项、自定义角色保留 `user:list` 且废弃 `agent:*` 关联被清理、不重复创建角色/admin 用户、`name`/`description` 以目录为准覆盖 |
 | `test/test_init_sync.py::test_sync_preserves_custom_role_and_custom_permission_and_existing_admin` | 自定义权限 `report:view` 与自定义角色 `analyst` 关联保留（权限总数 70）；已存在 admin 用户不重复创建、邮箱/密码不被覆盖，且确保绑定 `admin` 角色并保留原 `analyst` 角色关联 |

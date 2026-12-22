@@ -98,15 +98,15 @@ async def test_sync_from_old_12_permissions_is_idempotent(rbac_env):
             (await session.execute(select(Permission.code))).scalars().all()
         )
         assert all_codes == builtin
-        assert len(builtin) == 69
-        assert await _count(session, Permission) == 69
+        assert len(builtin) == 70
+        assert await _count(session, Permission) == 70
         assert all(c not in all_codes for c in ("agent:*", "model:*", "prompt:*", "knowledge:*", "tool:*", "user:update", "role:assign"))
 
-        # admin 绑定 69 项，operator 绑定 18 项只读
+        # admin 绑定 70 项，operator 绑定 18 项只读
         admin_codes = await _role_permission_codes(session, admin_role_id)
         operator_codes = await _role_permission_codes(session, operator_role_id)
         assert admin_codes == builtin
-        assert len(admin_codes) == 69
+        assert len(admin_codes) == 70
         assert operator_codes == OPERATOR_READONLY_PERMISSIONS
         assert len(operator_codes) == 18
 
@@ -137,7 +137,7 @@ async def test_sync_from_old_12_permissions_is_idempotent(rbac_env):
                 role_permissions,
                 role_permissions.c.role_id == admin_role_id,
             )
-            == 69
+            == 70
         )
         assert (
             await _count(
@@ -168,7 +168,7 @@ async def test_sync_from_old_12_permissions_is_idempotent(rbac_env):
         ).scalar_one()
         assert refreshed.name == expected_def.name
         assert refreshed.description == expected_def.description
-        assert await _count(session, Permission) == 69
+        assert await _count(session, Permission) == 70
         assert await _count(session, Role) == 3
         assert await _count(session, User) == 1
 
@@ -206,8 +206,8 @@ async def test_sync_preserves_custom_role_and_custom_permission_and_existing_adm
         await init_data.sync_permissions_and_roles(session)
         await session.commit()
 
-        # 自定义权限保留，总权限数 = 69 + 1
-        assert await _count(session, Permission) == 70
+        # 自定义权限保留，总权限数 = 70 + 1
+        assert await _count(session, Permission) == 71
         assert await session.get(Permission, custom_perm.id) is not None
         assert await _role_permission_codes(session, custom_role_id) == {"report:view"}
 

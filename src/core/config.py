@@ -30,6 +30,12 @@ class Settings(BaseSettings):
     LOG_LEVEL: str = "DEBUG"
     LOG_DIR: str = "logs"
 
+    # 智能助手（OpenAI 兼容接口）
+    OPENAI_API_KEY: str = ""
+    OPENAI_BASE_URL: str = "https://api.openai.com/v1"
+    OPENAI_MODEL: str = "gpt-4o-mini"
+    ASSISTANT_TIMEOUT_SECONDS: int = 60
+
     @property
     def DATABASE_URL(self) -> str:
         # 本地免 Docker 开发：直接使用 SQLite 文件库，无需安装 MySQL

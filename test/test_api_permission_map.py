@@ -90,6 +90,9 @@ EXPECTED_PERMISSION_MAP: dict[tuple[str, str], str | None] = {
     ("POST", "/api/v1/permissions"): "permission:create",
     ("PUT", "/api/v1/permissions/{permission_id}"): "permission:update",
     ("DELETE", "/api/v1/permissions/{permission_id}"): "permission:delete",
+    # Assistant
+    ("GET", "/api/v1/assistant/models"): "assistant:chat",
+    ("POST", "/api/v1/assistant/chat"): "assistant:chat",
     # Auth / Captcha / Health（公开或自服务）
     ("POST", "/api/v1/auth/login"): None,
     ("POST", "/api/v1/auth/logout"): None,

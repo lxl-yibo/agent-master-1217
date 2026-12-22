@@ -12,7 +12,7 @@
 
 本次测试覆盖「前端权限控制模块」与 RBAC 前端授权闭环：
 
-1. **权限目录与 Mock 角色档案**：69 个内置权限点、模块分组、`operator` 18 项只读集合、`viewer` 只读集合、内置角色/权限判断。
+1. **权限目录与 Mock 角色档案**：70 个内置权限点、模块分组、`operator` 18 项只读集合、`viewer` 只读集合、内置角色/权限判断。
 2. **认证上下文（`AuthContext` / `useAuth`）**：启动加载 `/auth/me`、超管/只读账号权限判断、`hasPermission` / `hasAllPermissions` / `hasAnyPermission`、`refresh`、`logout`、401 事件清理。
 3. **统一 API 客户端 401/403 处理**：成功响应解包、Authorization 头、401 清理并重定向、403 提示不登出、业务错误码透传、`responseType=blob` 二进制导出。
 4. **路由守卫与 403 页面**：`AuthGuard` 未登录跳转、`PermissionGuard` 单权限/多权限（全部满足）/任一权限、403 页面展示。
@@ -53,11 +53,11 @@ npm run build     # tsc -b && vite build 构建成功
 
 | 用例 | 预期 | 结果 |
 |------|------|------|
-| 内置权限点共 69 个且编码唯一 | 目录/常量/集合均为 69，无重复编码 | 通过 |
-| 模块分组数量符合后端目录 | agent 9 / provider 6 / model 5 / prompt 7 / knowledge 12 / tool 8 / user 5 / role 6 / permission 5 / page 6 | 通过 |
+| 内置权限点共 70 个且编码唯一 | 目录/常量/集合均为 70，无重复编码 | 通过 |
+| 模块分组数量符合后端目录 | agent 9 / provider 6 / model 5 / prompt 7 / knowledge 12 / tool 8 / user 5 / role 6 / permission 5 / assistant 1 / page 6 | 通过 |
 | 运营人员只读权限为 18 项且全部属于内置目录 | 长度 18，全部 `isBuiltinPermission` 为真 | 通过 |
 | 内置角色与内置权限判断正确 | `admin`/`operator` 为内置角色；`agent:list` 为内置权限；`custom:foo` 非内置 | 通过 |
-| Mock 默认角色为 admin | `getMe` 返回 `is_superuser: true`、69 项权限 | 通过 |
+| Mock 默认角色为 admin | `getMe` 返回 `is_superuser: true`、70 项权限 | 通过 |
 | 切换 operator | 返回 18 项只读权限、`is_superuser: false` | 通过 |
 | 切换 viewer | 返回 14 项页面只读权限，不含 `user:list` | 通过 |
 | Mock logout | 清理 `access_token` 与 `user` | 通过 |
@@ -69,7 +69,7 @@ npm run build     # tsc -b && vite build 构建成功
 |------|------|------|
 | Provider 外使用 `useAuth` | 抛出「useAuth 必须在 AuthProvider 内使用」 | 通过 |
 | 无 token 初始化 | loading 结束、user 为空、权限判断均为 false | 通过 |
-| 超管加载 | 用户 admin、69 项权限、`hasPermission` 恒真 | 通过 |
+| 超管加载 | 用户 admin、70 项权限、`hasPermission` 恒真 | 通过 |
 | 只读运营账号权限判断 | 18 项权限；单权限/全权限/任一权限判断正确 | 通过 |
 | `refresh()` 刷新授权 | 切换 Mock 角色后权限集合实时更新 | 通过 |
 | `auth:unauthorized` 事件 | 清理 user/roles/permissions | 通过 |

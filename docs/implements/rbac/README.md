@@ -9,9 +9,9 @@
 | 文档 | 内容 |
 |------|------|
 | [实现概览与架构](./README.md)（本文档） | 分层架构、数据模型、文件清单、关键设计要点 |
-| [权限目录说明](./PERMISSION_CATALOG.md) | 69 个内置权限点分组明细、内置角色、operator 只读 18 项、废弃权限码 |
+| [权限目录说明](./PERMISSION_CATALOG.md) | 70 个内置权限点分组明细、内置角色、operator 只读 18 项、废弃权限码 |
 | [鉴权执行流](./AUTH_FLOW.md) | 缺 token → 解码 → jti 黑名单 → 用户存在/启用 → 超管放行 → 多角色并集匹配 → 403 |
-| [接口权限映射表](./API_PERMISSION_MAP.md) | 全量 82 条路由的方法、路径、权限码与访问级别 |
+| [接口权限映射表](./API_PERMISSION_MAP.md) | 全量 84 条路由的方法、路径、权限码与访问级别 |
 | [认证接口契约](./AUTH_API_CONTRACT.md) | login / logout / me 请求响应示例、黑名单 TTL 与幂等规则、`/auth/me` 权限码规则 |
 | [管理约束与初始化同步](./CONSTRAINTS_AND_INIT_SYNC.md) | 内置数据保护、禁删自身、关联表清理、统一响应信封与错误码、`init_data.py` 同步规则 |
 | [RBAC 模块后端开发手册](./RBAC_MODULE_DEVELOPMENT_MANUAL.md) | `src/modules/rbac/` 独立子包的分层结构、授权规则、接口契约、扩展指南与排查手册 |
@@ -22,14 +22,14 @@
 
 本期后端实现了「用户 → 角色 → 权限码」的完整授权闭环，核心能力如下：
 
-1. **权限目录单一数据源**：`src/core/permission_catalog.py` 集中定义 69 个内置权限点、内置角色编码（`admin` / `operator`）、operator 只读 18 项权限集合与 7 个废弃权限码。
+1. **权限目录单一数据源**：`src/core/permission_catalog.py` 集中定义 70 个内置权限点、内置角色编码（`admin` / `operator`）、operator 只读 18 项权限集合与 7 个废弃权限码。
 2. **统一授权依赖**：`src/core/permissions.py` 提供 `require_permission(code)` 依赖工厂，核心判定委托 RBAC 子包 `src/modules/rbac/service.py`（`has_permission` / `collect_user_permission_codes`）；授权只在 FastAPI 依赖层实现，业务 Service / Repository 不感知鉴权。
 3. **认证能力补齐**：登录签发携带 `jti` 的 JWT；登出将 `jti` 写入 Redis 黑名单（TTL = 令牌剩余有效期）；新增 `GET /api/v1/auth/me` 返回用户信息、角色与权限码；保留 `GET /api/v1/users/me`。
-4. **全接口接入**：82 条业务/认证/验证码/健康检查/RBAC 自查路由中，72 条声明了权限码，4 条公开，6 条仅需登录。
+4. **全接口接入**：84 条业务/认证/验证码/健康检查/RBAC 自查路由中，74 条声明了权限码，4 条公开，6 条仅需登录。
 5. **统一响应与状态码**：`BizException` 新增可选 `http_status`（默认 200），认证失败返回 HTTP 401，授权失败返回 HTTP 403，响应体统一为 `{code, message, data}`。
 6. **即时生效**：每次请求从数据库读取 `users → roles → permissions`，不使用跨请求权限缓存；禁用用户、撤销角色/权限后下一次请求立即生效。
-7. **管理约束与初始化同步**：内置角色/内置权限不可删除、禁止删除当前登录用户自身、删除时显式清理关联表；`init_data.py` 幂等同步 69 项权限、内置角色基线权限与默认管理员。
-8. **RBAC 独立子包**：授权判定能力封装于 `src/modules/rbac/`（`model/repository/service/schema/api` 五层），提供 `/api/v1/rbac/me`、`/rbac/check`、`/rbac/menus` 自查接口与 15 项菜单授权目录；详见 [RBAC 模块后端开发手册](./RBAC_MODULE_DEVELOPMENT_MANUAL.md)。
+7. **管理约束与初始化同步**：内置角色/内置权限不可删除、禁止删除当前登录用户自身、删除时显式清理关联表；`init_data.py` 幂等同步 70 项权限、内置角色基线权限与默认管理员。
+8. **RBAC 独立子包**：授权判定能力封装于 `src/modules/rbac/`（`model/repository/service/schema/api` 五层），提供 `/api/v1/rbac/me`、`/rbac/check`、`/rbac/menus` 自查接口与 16 项菜单授权目录；详见 [RBAC 模块后端开发手册](./RBAC_MODULE_DEVELOPMENT_MANUAL.md)。
 
 不在本次范围：刷新令牌、会话管理、数据权限、多租户、动态菜单配置；前端权限控制属于前端范围，本文档仅描述后端边界。
 
@@ -61,7 +61,7 @@ flowchart LR
 
 | 组件 | 位置 | 职责 |
 |------|------|------|
-| 权限目录 | `src/core/permission_catalog.py` | 69 个内置权限点、内置角色编码、operator 只读集、废弃权限码与集合读取函数 |
+| 权限目录 | `src/core/permission_catalog.py` | 70 个内置权限点、内置角色编码、operator 只读集、废弃权限码与集合读取函数 |
 | 授权依赖 | `src/core/permissions.py`、`src/modules/rbac/service.py` | `require_permission` 依赖工厂（core）委托 `collect_user_permission_codes` / `has_permission`（rbac） |
 | 认证依赖 | `src/core/deps.py` | `get_current_user`、`get_logout_current_user`、`get_current_token_payload`、`PageParams` |
 | JWT 工具 | `src/utils/jwt_utils.py` | `oauth2_scheme`、`encode_jwt`、`verify_jwt`、`get_token_remaining_seconds`、`jti_blacklist_key` |
@@ -145,17 +145,17 @@ erDiagram
 
 | 文件 | 说明 |
 |------|------|
-| `src/core/permission_catalog.py` | 权限目录单一数据源：`PermissionDef`、`PERMISSION_CATALOG`（69 项）、`BUILTIN_ROLE_CODES`、`OPERATOR_READONLY_PERMISSIONS`（18 项）、`DEPRECATED_PERMISSION_CODES`（7 项）、`get_builtin_permission_codes()` |
+| `src/core/permission_catalog.py` | 权限目录单一数据源：`PermissionDef`、`PERMISSION_CATALOG`（70 项）、`BUILTIN_ROLE_CODES`、`OPERATOR_READONLY_PERMISSIONS`（18 项）、`DEPRECATED_PERMISSION_CODES`（7 项）、`get_builtin_permission_codes()` |
 | `src/core/permissions.py` | 重导出 `collect_user_permission_codes` / `has_permission`，`require_permission(code)` 依赖工厂委托 RBAC 子包判定 |
 | `src/modules/rbac/__init__.py` | RBAC 独立子包入口 |
-| `src/modules/rbac/model.py` | `user_roles`、`role_permissions` 关联表、`MenuDef`、15 项 `MENU_CATALOG` 菜单授权目录 |
+| `src/modules/rbac/model.py` | `user_roles`、`role_permissions` 关联表、`MenuDef`、16 项 `MENU_CATALOG` 菜单授权目录 |
 | `src/modules/rbac/schema.py` | 权限校验请求/结果、菜单访问、授权画像等 Pydantic 模型 |
 | `src/modules/rbac/repository.py` | 用户权限预加载、用户权限码/角色码/全量权限码查询 |
 | `src/modules/rbac/service.py` | `collect_user_permission_codes`、`has_permission`、`RbacService`（权限码/菜单/批量校验/授权画像） |
 | `src/modules/rbac/api.py` | `GET /rbac/me`、`POST /rbac/check`、`GET /rbac/menus` 自查接口 |
 | `test/conftest.py` | `rbac_env` 夹具：独立临时 SQLite + 独立 fakeredis + `httpx.AsyncClient`，通过 `dependency_overrides` 替换 `get_db` / `get_redis_client` |
 | `test/rbac_helpers.py` | 测试辅助：创建权限/用户、绑定角色、签发令牌、构造 Authorization 头 |
-| `test/test_permission_catalog.py` | 权限目录断言（69 项、分组顺序、内置角色、operator 只读集、废弃码） |
+| `test/test_permission_catalog.py` | 权限目录断言（70 项、分组顺序、内置角色、operator 只读集、废弃码） |
 | `test/test_exceptions_http_status.py` | `BizException` 默认 HTTP 200 与 401/403 统一信封 |
 | `test/test_jwt_rbac.py` | `jti/iat/exp` 签发、剩余有效期、黑名单 key、`oauth2_scheme.auto_error=False` |
 | `test/test_auth_deps.py` | `get_current_user` 各类 401 场景、合法令牌、角色权限预加载 |

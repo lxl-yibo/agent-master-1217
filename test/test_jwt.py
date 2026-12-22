@@ -19,9 +19,12 @@ def test_verify_jwt():
     assert payload2["username"] == "leifengyang"
 
 def test_my_token():
-    token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjIsInVzZXJuYW1lIjoibGVpZmVuZ3lhbmciLCJlbWFpbCI6ImxmeUBleGFtcGxlLmNvbSIsImV4cCI6MTc3Mzc1NDkyNiwiaWF0IjoxNzczNzUzMTI2fQ.h4haBMTRcL7TntSMNOjGSaMy_sL8ugPmxk3DJYiGlrw"
+    # 动态签发令牌，避免硬编码令牌过期导致用例随时间失效
+    token = encode_jwt(
+        {"sub": "2", "username": "leifengyang", "email": "lfy@example.com"}
+    )
     payload = verify_jwt(token)
     print(f"payload: {payload}")
     assert payload is not None
-    assert payload["sub"] == 2
+    assert payload["sub"] == "2"
 

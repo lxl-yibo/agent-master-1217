@@ -14,7 +14,7 @@ RBAC 子包负责「**登录成功的用户是否对某个操作或菜单有操�
 | 用户 → 角色 → 权限码关系查询（Repository） | 用户 / 角色 / 权限的增删改查 CRUD（分别归属 `user` / `role` / `permission` 模块） |
 | 有效权限码并集、超管放行、操作权限校验、菜单访问判定（Service） | 登录、验证码、JWT 签发、登出黑名单（`auth` / `captcha` 模块与 `src/core/deps.py`） |
 | 授权自查接口 `/api/v1/rbac/**`（API） | 数据权限、多租户、动态菜单配置 |
-| RBAC 关联表与菜单授权目录定义（Model） | 权限目录 69 项内置权限点的定义（`src/core/permission_catalog.py`） |
+| RBAC 关联表与菜单授权目录定义（Model） | 权限目录 70 项内置权限点的定义（`src/core/permission_catalog.py`） |
 
 ## 二、目录结构与分层职责
 
@@ -63,7 +63,7 @@ flowchart LR
 | `src/core/deps.py` | `get_current_user` 校验令牌后，通过 `RbacRepository.get_user_with_access` 预加载 `User.roles → Role.permissions` |
 | `src/modules/auth/service.py` | `GET /auth/me` 的权限码列表改为调用 `RbacService.get_permission_codes` |
 | `src/modules/role/model.py`、`src/modules/user/model.py` | `user_roles`、`role_permissions` 关联表统一由 `rbac/model.py` 定义，`role/model.py` 保留导入以兼容既有代码 |
-| `init_data.py` | 仍按 `permission_catalog` 同步 69 项权限与内置角色权限基线，不感知 `rbac` 子包内部实现 |
+| `init_data.py` | 仍按 `permission_catalog` 同步 70 项权限与内置角色权限基线，不感知 `rbac` 子包内部实现 |
 
 ## 三、数据模型
 
@@ -108,11 +108,12 @@ erDiagram
 
 ### 3.1 菜单授权目录
 
-`rbac/model.py:MENU_CATALOG` 定义 15 个菜单与权限码的映射（与前端 `app/src/layouts/DashboardLayout.tsx` 保持一致）：
+`rbac/model.py:MENU_CATALOG` 定义 16 个菜单与权限码的映射（与前端 `app/src/layouts/DashboardLayout.tsx` 保持一致）：
 
 | key | 标题 | 路由 | 分组 | 所需权限码 |
 |-----|------|------|------|------------|
 | `dashboard` | 工作台 | `/` | platform | 无（登录即可访问） |
+| `assistant` | 智能助手 | `/assistant` | platform | `assistant:chat` |
 | `agents` | Agent管理 | `/agents` | platform | `agent:list` |
 | `models` | 模型管理 | `/models` | platform | `model:list` |
 | `prompts` | Prompt管理 | `/prompts` | platform | `prompt:list` |

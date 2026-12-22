@@ -10,8 +10,8 @@
 
 | 指标 | 数量 | 说明 |
 |------|------|------|
-| 路由总数 | 82 | 不含 FastAPI 自动生成的 `/docs`、`/redoc`、`/openapi.json`（非 `APIRoute`） |
-| 声明权限码的路由 | 72 | 使用 `dependencies=[Depends(require_permission("..."))]`，无 token 返回 401，权限不足返回 403 |
+| 路由总数 | 84 | 不含 FastAPI 自动生成的 `/docs`、`/redoc`、`/openapi.json`（非 `APIRoute`） |
+| 声明权限码的路由 | 74 | 使用 `dependencies=[Depends(require_permission("..."))]`，无 token 返回 401，权限不足返回 403 |
 | 公开路由（无需登录） | 4 | `GET /health`、`GET /api/v1/captcha`、`POST /api/v1/captcha`、`POST /api/v1/auth/login` |
 | 仅需登录路由（自服务） | 6 | `POST /api/v1/auth/logout`、`GET /api/v1/auth/me`、`GET /api/v1/users/me`、`GET /api/v1/rbac/me`、`POST /api/v1/rbac/check`、`GET /api/v1/rbac/menus` |
 
@@ -152,13 +152,26 @@
 - 权限全量列表注册路径带尾斜杠：`GET /api/v1/permissions/`。
 - `/permissions/search` 声明在 `/{permission_id}` 之前。
 
-## 十一、RBAC 自服务 — 前缀 `/api/v1/rbac`
+## 十一、智能助手 — 前缀 `/api/v1/assistant`
+
+| 方法 | 完整路径 | 所需权限码 | 处理函数 | 接口说明 |
+|------|----------|------------|----------|----------|
+| GET | `/api/v1/assistant/models` | `assistant:chat` | `list_assistant_models` | 助手可用模型列表（仅 `status=available`，默认模型置前） |
+| POST | `/api/v1/assistant/chat` | `assistant:chat` | `chat` | 单次非流式大模型对话（MVP，无记忆/RAG/Tool/MCP） |
+
+实现说明：
+
+- 凭证优先级：平台模型所属供应商真实密钥（`api_key` 非空且非 `sk-demo-*`、`endpoint` 非空）> 环境变量 `OPENAI_API_KEY`（此时固定使用 `OPENAI_MODEL`，响应 `source="env"`）> 业务码 `52001`。
+- 业务错误：`52001` 未配置 Key、`52002` 模型不存在或不可用、`52003` 调用失败、`52004` 超时、`52005` 空回复；均返回 HTTP 200 + 业务码。
+- 系统提示词由服务端固定注入，`ChatMessage` 仅允许 `user` / `assistant` 角色；`messages` 长度 1~20 条、单条 1~4000 字，超出返回 422。
+
+## 十二、RBAC 自服务 — 前缀 `/api/v1/rbac`
 
 | 方法 | 完整路径 | 所需权限码 | 处理函数 | 接口说明 |
 |------|----------|------------|----------|----------|
 | GET | `/api/v1/rbac/me` | 仅需登录（无权限码） | `get_rbac_profile` | 当前用户授权画像（角色、权限码、菜单访问权限） |
 | POST | `/api/v1/rbac/check` | 仅需登录（无权限码） | `check_rbac_permissions` | 校验当前用户是否具备指定操作权限码 |
-| GET | `/api/v1/rbac/menus` | 仅需登录（无权限码） | `get_rbac_menus` | 当前用户 15 项菜单的访问权限 |
+| GET | `/api/v1/rbac/menus` | 仅需登录（无权限码） | `get_rbac_menus` | 当前用户 16 项菜单的访问权限 |
 
 实现说明：
 
@@ -166,9 +179,9 @@
 - `POST /rbac/check` 请求体 `{codes: string[], require_all: bool = true}`，返回 `{allowed, is_superuser, require_all, results}`；权限不足返回 HTTP 200 + `allowed=false`，未登录返回 401，空/空白权限码返回 422。
 - 接口契约与扩展说明见 [RBAC 模块后端开发手册](./RBAC_MODULE_DEVELOPMENT_MANUAL.md)。
 
-## 十二、公开路由与仅登录路由
+## 十三、公开路由与仅登录路由
 
-### 12.1 公开路由（无需登录、无权限码）
+### 13.1 公开路由（无需登录、无权限码）
 
 | 方法 | 完整路径 | 处理函数 | 模块 | 说明 |
 |------|----------|----------|------|------|
@@ -177,7 +190,7 @@
 | POST | `/api/v1/captcha` | `verify_captcha` | captcha | 验证验证码 |
 | POST | `/api/v1/auth/login` | `login` | auth | 用户登录 |
 
-### 12.2 仅需登录路由（无权限码，需携带有效 Bearer token）
+### 13.2 仅需登录路由（无权限码，需携带有效 Bearer token）
 
 | 方法 | 完整路径 | 认证依赖 | 处理函数 | 说明 |
 |------|----------|----------|----------|------|
@@ -188,15 +201,15 @@
 | POST | `/api/v1/rbac/check` | `get_current_user` | `check_rbac_permissions` | 当前用户操作权限校验（支持全部/任一模式） |
 | GET | `/api/v1/rbac/menus` | `get_current_user` | `get_rbac_menus` | 当前用户菜单访问权限 |
 
-### 12.3 访问级别汇总
+### 13.3 访问级别汇总
 
 | 访问级别 | 接口 |
 |----------|------|
 | 公开（无需登录） | `GET /health`、`GET /api/v1/captcha`、`POST /api/v1/captcha`、`POST /api/v1/auth/login` |
 | 仅需登录（自服务） | `POST /api/v1/auth/logout`、`GET /api/v1/auth/me`、`GET /api/v1/users/me`、`GET /api/v1/rbac/me`、`POST /api/v1/rbac/check`、`GET /api/v1/rbac/menus` |
-| 需要登录 + 权限码 | 上表 72 条业务及管理路由（Agent / Provider / Model / Prompt / Knowledge / Tool / User / Role / Permission） |
+| 需要登录 + 权限码 | 上表 74 条业务及管理路由（Agent / Provider / Model / Prompt / Knowledge / Tool / User / Role / Permission / Assistant） |
 
-## 十三、前端联动权限依赖（使用说明）
+## 十四、前端联动权限依赖（使用说明）
 
 以下组合来自 PRD §4.3.3，属于页面同时调用多个接口时的使用时依赖；**每个接口仍按上表独立校验**，后端不做组合权限判断：
 
@@ -208,10 +221,11 @@
 - 知识库测试页：`knowledge:read` + `knowledge:retrieval_test`。
 - 工具详情页：`tool:read`；「测试工具」需 `tool:test`。
 - 系统管理各页读取接口分别校验：用户 `user:list`、角色 `role:list`、权限 `permission:list`。
+- 智能助手页：菜单与路由需 `assistant:chat`，模型下拉与对话请求同样由 `assistant:chat` 保护。
 
 前端路由与菜单守卫只做体验层拦截，真正的权限边界始终以后端接口鉴权为准。
 
-## 十四、自动化校验
+## 十五、自动化校验
 
 `test/test_api_permission_map.py` 包含以下断言：
 

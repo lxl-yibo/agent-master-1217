@@ -39,7 +39,7 @@ describe('AuthProvider / useAuth', () => {
     expect(result.current.hasAnyPermission(['agent:list', 'model:list'])).toBe(false)
   })
 
-  it('有 token 时调用 getMe 加载超管用户与全部 69 项权限', async () => {
+  it('有 token 时调用 getMe 加载超管用户与全部 70 项权限', async () => {
     tokenStorage.set('mock-token')
     setMockRole('admin')
     const { result } = renderHook(() => useAuth(), { wrapper })
@@ -47,7 +47,7 @@ describe('AuthProvider / useAuth', () => {
     expect(result.current.user?.username).toBe('admin')
     expect(result.current.user?.is_superuser).toBe(true)
     expect(result.current.roles[0].code).toBe('admin')
-    expect(result.current.permissions.size).toBe(69)
+    expect(result.current.permissions.size).toBe(70)
     expect(result.current.hasPermission('any:code')).toBe(true)
     expect(result.current.hasAllPermissions(['agent:delete', 'unknown:code'])).toBe(true)
     expect(result.current.hasAnyPermission([])).toBe(false)

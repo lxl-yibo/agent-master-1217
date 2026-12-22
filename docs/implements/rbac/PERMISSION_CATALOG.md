@@ -10,7 +10,7 @@
 | 符号 | 类型 | 内容 |
 |------|------|------|
 | `PermissionDef` | `NamedTuple` | `code: str`、`name: str`、`description: str` |
-| `PERMISSION_CATALOG` | `tuple[PermissionDef, ...]` | 69 个内置权限点，按 PRD §4.3.2 顺序与分组排列 |
+| `PERMISSION_CATALOG` | `tuple[PermissionDef, ...]` | 70 个内置权限点，按 PRD §4.3.2 顺序与分组排列（含智能助手 `assistant:chat`） |
 | `BUILTIN_ROLE_CODES` | `set[str]` | `{"admin", "operator"}` |
 | `OPERATOR_READONLY_PERMISSIONS` | `set[str]` | operator 默认只读权限集合，共 18 项 |
 | `DEPRECATED_PERMISSION_CODES` | `set[str]` | 7 个已废弃的旧版粗粒度/通配权限码 |
@@ -28,11 +28,11 @@
 
 - 格式：`{模块}:{动作}`，全小写，多词动作使用下划线连接（如 `knowledge:doc_upload`、`user:assign_role`）。
 - **精确匹配，不支持通配符**（如 `agent:*` 已废弃，不参与鉴权）。
-- 模块名使用业务域单数形式：`agent`、`provider`、`model`、`prompt`、`knowledge`、`tool`、`user`、`role`、`permission`、`conversation`、`analytics`、`api_key`、`audit`、`alert`、`system_setting`。
+- 模块名使用业务域单数形式：`agent`、`provider`、`model`、`prompt`、`knowledge`、`tool`、`user`、`role`、`permission`、`assistant`、`conversation`、`analytics`、`api_key`、`audit`、`alert`、`system_setting`。
 - `permissions.code` 在数据库有唯一约束；通过 `POST /api/v1/permissions` 创建自定义权限时，服务层先按 `code` 查重，重复返回业务码 `30001`「权限码已存在」。
 - 自定义权限码可创建、编辑名称/描述、删除；**自定义权限码不会自动保护任何接口**，仅作为后续扩展或数据储备。
 
-## 三、69 个内置权限点分组明细
+## 三、70 个内置权限点分组明细
 
 > 目录顺序即 `PERMISSION_CATALOG` 元组顺序。
 
@@ -49,8 +49,9 @@
 | 用户管理 User | 5 | `user:list/read/create/delete/assign_role` |
 | 角色管理 Role | 6 | `role:list/read/create/update/delete/assign_permission` |
 | 权限管理 Permission | 5 | `permission:list/read/create/update/delete` |
+| 智能助手 Assistant | 1 | `assistant:chat` |
 | 前端页面级权限 | 6 | `conversation:list`、`analytics:view`、`api_key:list`、`audit:list`、`alert:list`、`system_setting:read` |
-| **合计** | **69** | — |
+| **合计** | **70** | — |
 
 ### 3.2 Agent（9）
 
@@ -160,7 +161,13 @@
 | `permission:update` | 编辑权限 | 更新权限名称/描述 |
 | `permission:delete` | 删除权限 | 删除权限点 |
 
-### 3.11 前端页面级权限（6）
+### 3.11 智能助手 Assistant（1）
+
+| 权限编码 | 名称 | 说明 |
+|----------|------|------|
+| `assistant:chat` | 使用智能助手 | 进入智能助手并发送对话（`GET /assistant/models`、`POST /assistant/chat`） |
+
+### 3.12 前端页面级权限（6）
 
 | 权限编码 | 名称 | 说明 |
 |----------|------|------|
@@ -177,7 +184,7 @@
 
 | 角色 code | 名称 | 说明（`init_data.py:ROLE_DEFS`） | 默认绑定权限 |
 |-----------|------|----------------------------------|--------------|
-| `admin` | 管理员 | 系统管理员,拥有全部权限 | 全部 69 个内置权限点 |
+| `admin` | 管理员 | 系统管理员,拥有全部权限 | 全部 70 个内置权限点 |
 | `operator` | 运营人员 | 日常业务操作人员 | 18 个只读权限点（见下节） |
 
 约束与行为：
@@ -239,4 +246,4 @@
 4. 如涉及数量或集合变化，更新 `test/test_permission_catalog.py`、`test/test_init_sync.py` 相关断言；
 5. 重新执行 `python init_data.py`，使 `permissions` 表与内置角色权限基线同步。
 
-> 当前目录固定为 69 项；`test/test_permission_catalog.py::test_catalog_has_69_unique_codes` 与 `test_init_sync.py` 会直接断言 69 及其分组。
+> 当前目录固定为 70 项；`test/test_permission_catalog.py::test_catalog_has_70_unique_codes` 与 `test_init_sync.py` 会直接断言 70 及其分组。

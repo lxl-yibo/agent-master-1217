@@ -61,6 +61,7 @@ class MenuDef(NamedTuple):
 # 与前端 DashboardLayout 菜单保持一致；None 表示登录后即可访问
 MENU_CATALOG: tuple[MenuDef, ...] = (
     MenuDef("dashboard", "工作台", "/", "platform"),
+    MenuDef("assistant", "智能助手", "/assistant", "platform", "assistant:chat"),
     MenuDef("agents", "Agent管理", "/agents", "platform", "agent:list"),
     MenuDef("models", "模型管理", "/models", "platform", "model:list"),
     MenuDef("prompts", "Prompt管理", "/prompts", "platform", "prompt:list"),

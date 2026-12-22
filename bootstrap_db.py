@@ -7,6 +7,10 @@
 3. 迁移版本落后         -> 执行 alembic upgrade head
 4. 迁移失败（脏状态）   -> 备份旧库后重建
 
+存量数据库在完成上述处理后，统一执行 `init_data.py --auth-only` 幂等同步
+RBAC 权限目录与内置角色（admin/operator）权限基线，避免旧库权限码缺失导致
+接口鉴权始终 403。该步骤不写入业务演示数据。
+
 只依赖标准库，可在虚拟环境未激活时由 start.bat 用解释器直接调用。
 """
 from __future__ import annotations
@@ -64,6 +68,12 @@ def build_fresh() -> None:
     log("数据库初始化完成")
 
 
+def sync_auth() -> None:
+    """幂等同步 RBAC 权限目录与内置角色权限基线（不改动业务演示数据）。"""
+    log("同步 RBAC 权限目录与内置角色 ...")
+    run("init_data.py", "--auth-only")
+
+
 def rebuild_from_backup() -> None:
     """迁移失败时备份旧库并重建"""
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
@@ -91,12 +101,14 @@ def main() -> int:
             build_fresh()
         else:
             run("-m", "alembic", "stamp", "head")
+            sync_auth()
         return 0
 
     # 情况 3：正常升级
     result = run("-m", "alembic", "upgrade", "head", check=False)
     if result.returncode == 0:
         log("数据库已是最新版本")
+        sync_auth()
         return 0
 
     # 情况 4：升级失败，说明库结构与迁移记录不一致

@@ -18,11 +18,11 @@ import {
 } from '@/services/mock/auth'
 import { tokenStorage } from '@/services/api/client'
 
-describe('权限目录常量（与后端 69 项内置权限点一致）', () => {
-  it('内置权限点共 69 个且编码唯一', () => {
-    expect(PERMISSION_CATALOG).toHaveLength(69)
-    expect(BUILTIN_PERMISSION_CODES).toHaveLength(69)
-    expect(BUILTIN_PERMISSION_CODE_SET.size).toBe(69)
+describe('权限目录常量（与后端 70 项内置权限点一致）', () => {
+  it('内置权限点共 70 个且编码唯一', () => {
+    expect(PERMISSION_CATALOG).toHaveLength(70)
+    expect(BUILTIN_PERMISSION_CODES).toHaveLength(70)
+    expect(BUILTIN_PERMISSION_CODE_SET.size).toBe(70)
   })
 
   it('模块分组数量符合后端目录', () => {
@@ -37,6 +37,7 @@ describe('权限目录常量（与后端 69 项内置权限点一致）', () => 
       user: 5,
       role: 6,
       permission: 5,
+      assistant: 1,
       page: 6,
     })
   })
@@ -61,13 +62,13 @@ describe('权限目录常量（与后端 69 项内置权限点一致）', () => 
 })
 
 describe('Mock 认证服务角色档案', () => {
-  it('默认角色为 admin，getMe 返回超管与全部 69 项权限', async () => {
+  it('默认角色为 admin，getMe 返回超管与全部 70 项权限', async () => {
     tokenStorage.set('mock-token')
     expect(getMockRole()).toBe('admin')
     const me = await mockAuthService.getMe()
     expect(me.is_superuser).toBe(true)
     expect(me.username).toBe('admin')
-    expect(me.permissions).toHaveLength(69)
+    expect(me.permissions).toHaveLength(70)
     expect(me.roles[0].code).toBe('admin')
   })
 

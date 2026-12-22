@@ -59,10 +59,11 @@ def test_menu_catalog_has_unique_keys_paths_and_known_permissions() -> None:
     keys = [menu.key for menu in MENU_CATALOG]
     paths = [menu.path for menu in MENU_CATALOG]
 
-    assert len(keys) == len(set(keys)) == 15
-    assert len(paths) == len(set(paths)) == 15
+    assert len(keys) == len(set(keys)) == 16
+    assert len(paths) == len(set(paths)) == 16
     assert {
         "dashboard",
+        "assistant",
         "agents",
         "users",
         "roles",
@@ -72,6 +73,10 @@ def test_menu_catalog_has_unique_keys_paths_and_known_permissions() -> None:
     for menu in MENU_CATALOG:
         if menu.required_permission is not None:
             assert menu.required_permission in builtin
+
+    assistant_menu = next(menu for menu in MENU_CATALOG if menu.key == "assistant")
+    assert assistant_menu.path == "/assistant"
+    assert assistant_menu.required_permission == "assistant:chat"
 
 
 def test_collect_user_permission_codes_unions_roles_and_deduplicates() -> None:
