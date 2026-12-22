@@ -3,9 +3,7 @@ from typing import NoReturn
 from fastapi import Depends
 from fastapi.params import Query
 from redis.asyncio.client import Redis
-from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy.orm import selectinload
 
 from src.core.exceptions import (
     BizException,
@@ -14,7 +12,7 @@ from src.core.exceptions import (
 )
 from src.infra.database import get_db
 from src.infra.redis_cache import get_redis_client
-from src.modules.role.model import Role
+from src.modules.rbac.repository import RbacRepository
 from src.modules.user.model import User
 from src.utils.jwt_utils import jti_blacklist_key, oauth2_scheme, verify_jwt
 
@@ -54,13 +52,7 @@ def _extract_user_id(payload: dict) -> int:
 
 async def _load_user_with_permissions(db: AsyncSession, user_id: int) -> User | None:
     """按用户 ID 查询用户，并显式预加载 roles → permissions（避免异步懒加载）。"""
-    stmt = (
-        select(User)
-        .options(selectinload(User.roles).selectinload(Role.permissions))
-        .where(User.id == user_id)
-    )
-    result = await db.execute(stmt)
-    return result.scalar_one_or_none()
+    return await RbacRepository(db).get_user_with_access(user_id)
 
 
 def _validate_user(user: User | None) -> User:

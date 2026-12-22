@@ -1,6 +1,6 @@
 # 接口权限映射表
 
-> 对应代码：各模块 `api.py`（`src/modules/*/api.py`）与 `src/core/permissions.py`
+> 对应代码：各模块 `api.py`（`src/modules/*/api.py`）、`src/core/permissions.py` 与 `src/modules/rbac/`
 > 全量映射校验：`test/test_api_permission_map.py:EXPECTED_PERMISSION_MAP`
 > 路由统一定义在 `/api/v1` 前缀下（`src/main.py` 注册 `include_router(..., prefix="/api/v1")`），健康检查 `/health` 除外。
 
@@ -10,10 +10,10 @@
 
 | 指标 | 数量 | 说明 |
 |------|------|------|
-| 路由总数 | 79 | 不含 FastAPI 自动生成的 `/docs`、`/redoc`、`/openapi.json`（非 `APIRoute`） |
+| 路由总数 | 82 | 不含 FastAPI 自动生成的 `/docs`、`/redoc`、`/openapi.json`（非 `APIRoute`） |
 | 声明权限码的路由 | 72 | 使用 `dependencies=[Depends(require_permission("..."))]`，无 token 返回 401，权限不足返回 403 |
 | 公开路由（无需登录） | 4 | `GET /health`、`GET /api/v1/captcha`、`POST /api/v1/captcha`、`POST /api/v1/auth/login` |
-| 仅需登录路由（自服务） | 3 | `POST /api/v1/auth/logout`、`GET /api/v1/auth/me`、`GET /api/v1/users/me` |
+| 仅需登录路由（自服务） | 6 | `POST /api/v1/auth/logout`、`GET /api/v1/auth/me`、`GET /api/v1/users/me`、`GET /api/v1/rbac/me`、`POST /api/v1/rbac/check`、`GET /api/v1/rbac/menus` |
 
 > 说明：权限声明的读取方式为遍历 `route.dependant.dependencies`，读取依赖函数上的 `required_permission` 属性（由 `require_permission` 工厂通过 `setattr` 写入）。`test/test_api_permission_map.py::test_route_permission_map_matches_prd` 断言实际路由集合与下方期望映射完全一致，且未声明权限码的路由其权限列表为空。
 
@@ -152,9 +152,23 @@
 - 权限全量列表注册路径带尾斜杠：`GET /api/v1/permissions/`。
 - `/permissions/search` 声明在 `/{permission_id}` 之前。
 
-## 十一、公开路由与仅登录路由
+## 十一、RBAC 自服务 — 前缀 `/api/v1/rbac`
 
-### 11.1 公开路由（无需登录、无权限码）
+| 方法 | 完整路径 | 所需权限码 | 处理函数 | 接口说明 |
+|------|----------|------------|----------|----------|
+| GET | `/api/v1/rbac/me` | 仅需登录（无权限码） | `get_rbac_profile` | 当前用户授权画像（角色、权限码、菜单访问权限） |
+| POST | `/api/v1/rbac/check` | 仅需登录（无权限码） | `check_rbac_permissions` | 校验当前用户是否具备指定操作权限码 |
+| GET | `/api/v1/rbac/menus` | 仅需登录（无权限码） | `get_rbac_menus` | 当前用户 15 项菜单的访问权限 |
+
+实现说明：
+
+- 三个接口仅依赖 `get_current_user`，只返回/判断当前登录用户自身授权信息，因此不声明权限码。
+- `POST /rbac/check` 请求体 `{codes: string[], require_all: bool = true}`，返回 `{allowed, is_superuser, require_all, results}`；权限不足返回 HTTP 200 + `allowed=false`，未登录返回 401，空/空白权限码返回 422。
+- 接口契约与扩展说明见 [RBAC 模块后端开发手册](./RBAC_MODULE_DEVELOPMENT_MANUAL.md)。
+
+## 十二、公开路由与仅登录路由
+
+### 12.1 公开路由（无需登录、无权限码）
 
 | 方法 | 完整路径 | 处理函数 | 模块 | 说明 |
 |------|----------|----------|------|------|
@@ -163,23 +177,26 @@
 | POST | `/api/v1/captcha` | `verify_captcha` | captcha | 验证验证码 |
 | POST | `/api/v1/auth/login` | `login` | auth | 用户登录 |
 
-### 11.2 仅需登录路由（无权限码，需携带有效 Bearer token）
+### 12.2 仅需登录路由（无权限码，需携带有效 Bearer token）
 
 | 方法 | 完整路径 | 认证依赖 | 处理函数 | 说明 |
 |------|----------|----------|----------|------|
 | POST | `/api/v1/auth/logout` | `get_logout_current_user` + `get_current_token_payload` | `logout` | 退出登录：jti 写入黑名单，重复登出幂等成功 |
 | GET | `/api/v1/auth/me` | `get_current_user` | `get_me` | 获取当前用户信息、角色与权限码 |
 | GET | `/api/v1/users/me` | `get_current_user` | `get_me` | 获取当前登录用户基本信息（保留既有接口） |
+| GET | `/api/v1/rbac/me` | `get_current_user` | `get_rbac_profile` | 当前用户角色、权限码与菜单访问画像 |
+| POST | `/api/v1/rbac/check` | `get_current_user` | `check_rbac_permissions` | 当前用户操作权限校验（支持全部/任一模式） |
+| GET | `/api/v1/rbac/menus` | `get_current_user` | `get_rbac_menus` | 当前用户菜单访问权限 |
 
-### 11.3 访问级别汇总
+### 12.3 访问级别汇总
 
 | 访问级别 | 接口 |
 |----------|------|
 | 公开（无需登录） | `GET /health`、`GET /api/v1/captcha`、`POST /api/v1/captcha`、`POST /api/v1/auth/login` |
-| 仅需登录（自服务） | `POST /api/v1/auth/logout`、`GET /api/v1/auth/me`、`GET /api/v1/users/me` |
+| 仅需登录（自服务） | `POST /api/v1/auth/logout`、`GET /api/v1/auth/me`、`GET /api/v1/users/me`、`GET /api/v1/rbac/me`、`POST /api/v1/rbac/check`、`GET /api/v1/rbac/menus` |
 | 需要登录 + 权限码 | 上表 72 条业务及管理路由（Agent / Provider / Model / Prompt / Knowledge / Tool / User / Role / Permission） |
 
-## 十二、前端联动权限依赖（使用说明）
+## 十三、前端联动权限依赖（使用说明）
 
 以下组合来自 PRD §4.3.3，属于页面同时调用多个接口时的使用时依赖；**每个接口仍按上表独立校验**，后端不做组合权限判断：
 
@@ -194,7 +211,7 @@
 
 前端路由与菜单守卫只做体验层拦截，真正的权限边界始终以后端接口鉴权为准。
 
-## 十三、自动化校验
+## 十四、自动化校验
 
 `test/test_api_permission_map.py` 包含以下断言：
 

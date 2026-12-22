@@ -2,15 +2,13 @@ from datetime import datetime
 
 from loguru import logger
 from redis.asyncio.client import Redis
-from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.core.exceptions import BizException
-from src.core.permissions import collect_user_permission_codes
 from src.modules.auth.schema import LoginRequest, MeResponse, RoleBrief, TokenResponse
 from src.modules.captcha.schema import CaptchaVerifyRequest
 from src.modules.captcha.service import CaptchaService
-from src.modules.permission.model import Permission
+from src.modules.rbac.service import RbacService
 from src.modules.user.model import User
 from src.modules.user.repository import UserRepository
 from src.utils.jwt_utils import (
@@ -29,6 +27,7 @@ class AuthService:
         self.redis = redis
         self.captcha_svc = CaptchaService(redis)
         self.user_repo = UserRepository(db)
+        self.rbac_svc = RbacService(db)
 
     async def login(self, data: LoginRequest) -> TokenResponse:
         # 1. 校验验证码
@@ -87,14 +86,7 @@ class AuthService:
             for role in user.roles
         ]
 
-        if user.is_superuser:
-            # 超管返回数据库中的全部权限码（含内置与自定义），去重排序
-            result = await self.db.execute(
-                select(Permission.code).distinct().order_by(Permission.code)
-            )
-            permission_codes = list(result.scalars().all())
-        else:
-            permission_codes = sorted(collect_user_permission_codes(user))
+        permission_codes = await self.rbac_svc.get_permission_codes(user)
 
         return MeResponse(
             id=user.id,

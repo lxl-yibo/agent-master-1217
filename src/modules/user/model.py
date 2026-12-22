@@ -1,11 +1,12 @@
+import datetime
 from typing import List
 
 from sqlalchemy import String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from src.modules.role.model import Role, user_roles
 from src.core.base_model import BaseModel
-import datetime
+from src.modules.rbac.model import user_roles
+from src.modules.role.model import Role
 
 
 class User(BaseModel):

@@ -2,7 +2,8 @@
 
 > 对应测试目录：`test/`
 > 详细执行报告见 [RBAC 授权功能单元测试报告](./RBAC_UNIT_TEST_REPORT.md)（由 `rbac-test-agent` 产出，本文件仅做导航与摘要，不覆盖该报告）。
-> 编写日期：2026-12-21
+> RBAC 独立子包（`src/modules/rbac/`）的测试用例与测试报告另见 `docs/test/backend/RBAC模块-单元测试用例.md`、`docs/test/backend/RBAC模块-单元测试报告.md`。
+> 编写日期：2026-12-21（2026-12-22 补充 RBAC 子包测试说明）
 
 ## 一、测试环境与隔离
 
@@ -35,6 +36,12 @@
   test/test_rbac_constraints.py \
   test/test_init_sync.py \
   test/test_rbac_management_api.py -v
+
+# RBAC 子包新增测试（2026-12-22）
+.venv/Scripts/python.exe -m pytest \
+  test/test_rbac_service.py \
+  test/test_rbac_repository.py \
+  test/test_rbac_api.py -v
 
 # 全量回归
 .venv/Scripts/python.exe -m pytest -q
@@ -72,14 +79,25 @@
 | `test/test_file_uploader.py` | 既有测试，依赖本地 MinIO 服务 |
 | `test_api.http`（仓库根目录） | 手工接口调试文件，非 pytest 用例 |
 
+### 3.3 RBAC 子包新增测试（2026-12-22，3 个文件，共 24 项用例）
+
+| 文件 | 用例数 | 覆盖范围 |
+|------|--------|----------|
+| `test/test_rbac_service.py` | 10 | 菜单目录唯一性与权限码合法性、权限并集去重、超管绕过、精确匹配、全部/任一模式批量校验、菜单访问判定、超管全量权限码、授权画像 |
+| `test/test_rbac_repository.py` | 4 | 用户权限预加载、用户权限码去重排序、全量权限码排序、用户角色码查询 |
+| `test/test_rbac_api.py` | 10 | `/api/v1/rbac/me`、`/rbac/check`、`/rbac/menus` 的认证 401、普通用户/无角色/超管响应、批量校验、即时生效、参数校验 |
+
+> 详细用例与报告见 `docs/test/backend/RBAC模块-单元测试用例.md` 与 `docs/test/backend/RBAC模块-单元测试报告.md`。
+
 ## 四、结果概览
 
-本节数据与 [RBAC 授权功能单元测试报告](./RBAC_UNIT_TEST_REPORT.md) 一致；文档编写时（2026-12-21）在项目环境复跑结果亦相同。
+本节数据来自实际执行输出：2026-12-21 的 12 个 RBAC/认证测试文件结果见 [RBAC 授权功能单元测试报告](./RBAC_UNIT_TEST_REPORT.md)，2026-12-22 补充的 RBAC 子包测试结果见 `docs/test/backend/RBAC模块-单元测试报告.md`。
 
 | 范围 | 结果 | 说明 |
 |------|------|------|
 | 新增 12 个 RBAC / 认证测试文件 | **60 passed，0 failed** | 权限目录 6、异常 4、JWT 6、auth_deps 9、auth_login 6、auth_logout 5、auth_me 5、require_permission 6、api_permission_map 3、rbac_constraints 7、init_sync 2、rbac_management_api 1 |
-| 全量回归 `pytest -q` | **67 passed，2 failed**（共 69 项） | 2 个失败均为既有基线问题，与本次 RBAC 改动无关 |
+| RBAC 子包新增测试（3 个文件，2026-12-22） | **24 passed，0 failed** | `test_rbac_service.py` 10、`test_rbac_repository.py` 4、`test_rbac_api.py` 10 |
+| 全量回归 `pytest -q`（2026-12-22） | **91 passed，2 failed**（共 93 项） | 24 项 RBAC 子包新增用例全部通过；2 个失败仍为既有基线问题，与本次改动无关 |
 
 既有基线失败说明：
 
@@ -105,7 +123,7 @@
 | RBAC-07 | 全部受保护接口无 token 均 401 | `test_api_permission_map.py::test_route_permission_map_matches_prd`、`test_all_protected_routes_return_401_without_token` | 通过 |
 | RBAC-08 | 权限目录同步幂等、69 项、旧通配权限清理 | `test_init_sync.py`（2 项）、`test_permission_catalog.py`（6 项） | 通过 |
 | RBAC-09 | 内置数据保护与关联清理 | `test_rbac_constraints.py`（7 项） | 通过 |
-| RBAC-10 | 回归测试 `pytest` 全部通过 | 全量 `pytest -q`：67 passed，2 failed | **部分达成**：新增 60 项全部通过；2 个失败为既有基线问题（MinIO 不可用、旧硬编码 token 过期），与本次改动无关 |
+| RBAC-10 | 回归测试 `pytest` 全部通过 | 全量 `pytest -q`：91 passed，2 failed（共 93 项） | **部分达成**：新增 84 项（原 60 项 + RBAC 子包 24 项）全部通过；2 个失败为既有基线问题（MinIO 不可用、旧硬编码 token 过期），与本次改动无关 |
 
 ### 5.2 认证模块验收（`docs/design/plans/认证模块-plan.md`）
 
@@ -138,7 +156,7 @@
 | B-13 | 权限目录同步幂等、69 项、废弃通配清理、admin 全量 | `test_init_sync.py`、`test_permission_catalog.py` | 通过 |
 | B-14 | 内置角色/权限与自身删除保护 | `test_rbac_constraints.py` | 通过 |
 | B-15 | 非公开/非自服务接口无 token 均 401 | `test_api_permission_map.py::test_all_protected_routes_return_401_without_token` | 通过 |
-| B-16 | 既有测试回归 `pytest` 全部通过 | 全量回归 67 passed，2 failed（既有基线） | 部分达成（同 RBAC-10） |
+| B-16 | 既有测试回归 `pytest` 全部通过 | 全量回归 91 passed，2 failed（既有基线，共 93 项） | 部分达成（同 RBAC-10） |
 | B-17 | 删除后关联表无残留孤立记录 | `test_rbac_constraints.py` | 通过 |
 | B-18 | 既有登录业务码 10001~10004 保持 HTTP 200 | `test_auth_login.py` | 通过 |
 

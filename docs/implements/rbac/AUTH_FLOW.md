@@ -1,6 +1,6 @@
 # 鉴权执行流
 
-> 对应代码：`src/core/deps.py`、`src/core/permissions.py`、`src/utils/jwt_utils.py`、`src/core/exceptions.py`
+> 对应代码：`src/core/deps.py`、`src/core/permissions.py`、`src/modules/rbac/service.py`、`src/modules/rbac/repository.py`、`src/utils/jwt_utils.py`、`src/core/exceptions.py`
 > 相关测试：`test/test_auth_deps.py`、`test/test_require_permission.py`、`test/test_jwt_rbac.py`、`test/test_auth_logout.py`
 
 ## 一、依赖一览
@@ -12,7 +12,7 @@
 | `get_logout_current_user` | `src/core/deps.py` | 登出专用认证依赖；校验签名/过期、用户存在与启用，但**不检查 jti 黑名单**，用于满足重复登出幂等 |
 | `get_current_token_payload` | `src/core/deps.py` | 仅解码并校验 JWT（签名/过期），返回 payload；供登出读取 `jti`、`exp` |
 | `require_permission(code)` | `src/core/permissions.py` | 权限校验依赖工厂；内部依赖 `get_current_user`，返回权限检查函数 |
-| `collect_user_permission_codes(user)` | `src/core/permissions.py` | 合并 `user.roles → role.permissions` 的权限码并集去重 |
+| `collect_user_permission_codes(user)` | `src/modules/rbac/service.py`（`src/core/permissions.py` 重导出） | 合并 `user.roles → role.permissions` 的权限码并集去重 |
 
 ## 二、受保护接口鉴权总流程
 
@@ -54,7 +54,7 @@ flowchart TD
 4. **提取用户 ID**（`_extract_user_id`）：
    - `int(payload.get("sub"))`；`sub` 缺失、为 `None` 或非数字字符串（`TypeError`/`ValueError`）→ 默认 401 信封。
 5. **查询用户并预加载权限**（`_load_user_with_permissions`）：
-   - `select(User).options(selectinload(User.roles).selectinload(Role.permissions)).where(User.id == user_id)`；
+   - 委托 `RbacRepository.get_user_with_access(user_id)` 执行 `select(User).options(selectinload(User.roles).selectinload(Role.permissions)).where(User.id == user_id)`；
    - 显式 `selectinload` 避免异步会话下访问 `roles` / `permissions` 触发懒加载错误；
    - 查询不到 → HTTP 401，`code=401`，`message="用户不存在"`。
 6. **账号启用校验**（`_validate_user`）：
@@ -68,9 +68,7 @@ def require_permission(code: str) -> Callable[..., Awaitable[User]]:
     async def permission_checker(
         current_user: User = Depends(get_current_user),
     ) -> User:
-        if current_user.is_superuser:
-            return current_user
-        if code in collect_user_permission_codes(current_user):
+        if has_permission(current_user, code):
             return current_user
         raise BizException(
             code=ERROR_CODE_403,
@@ -81,6 +79,8 @@ def require_permission(code: str) -> Callable[..., Awaitable[User]]:
     setattr(permission_checker, "required_permission", code)
     return permission_checker
 ```
+
+> `has_permission(user, code)` 定义在 `src/modules/rbac/service.py`：`user.is_superuser` 为真直接返回 `True`，否则判断 `code` 是否属于 `collect_user_permission_codes(user)` 收集的角色权限并集。
 
 判定顺序与语义：
 

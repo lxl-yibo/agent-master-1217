@@ -96,6 +96,10 @@ EXPECTED_PERMISSION_MAP: dict[tuple[str, str], str | None] = {
     ("GET", "/api/v1/auth/me"): None,
     ("GET", "/api/v1/captcha"): None,
     ("POST", "/api/v1/captcha"): None,
+    # RBAC 自服务（仅需登录，自查授权信息）
+    ("GET", "/api/v1/rbac/me"): None,
+    ("POST", "/api/v1/rbac/check"): None,
+    ("GET", "/api/v1/rbac/menus"): None,
     ("GET", "/health"): None,
 }
 
